@@ -135,7 +135,9 @@
     }else if(i.id==='loft'&&owned){
       extra='<div class="de-special"><div><b>店主的二楼</b><small>进屋看看房间，把新添的家具摆好。</small></div><button class="de-btn" data-de-tab="home">上楼回家</button></div>';
     }else if(i.id==='parking'&&owned){
-      extra='<div class="de-special"><div><b>街坊来往</b><small>周伯可以在新车位停靠，来小馆交接邮包。</small></div><button class="de-btn" data-de-route="post">去邮局找周伯</button></div>';
+      extra='<div class="de-special"><div><b>车位预约</b><small>挑一位街坊来停靠，也可以去邮局交接邮包。</small></div><button class="de-btn" data-alley="parking">翻预约牌</button><button class="de-btn" data-de-route="post">去邮局找周伯</button></div>';
+    }else if(i.id==='balcony'&&owned){
+      extra='<div class="de-special"><div><b>阳台香草园</b><small>移盆、浇水、剪叶，送去后厨。</small></div><button class="de-btn" data-alley="garden">照看花盆</button></div>';
     }else if((i.id==='plant'||i.id==='flowerbox')&&owned){
       extra='<div class="de-special"><div><b>街坊来往</b><small>花铺的小林请你一起照料花苗。</small></div><button class="de-btn" data-de-route="florist">去花铺找小林</button></div>';
     }

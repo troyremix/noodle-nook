@@ -215,6 +215,7 @@
   }
   function moving(g,s,t,effect){
     const m=describe(s),{r,line,oval,poly}=brush(g);
+    if(s.alley?.market?.stage==='show')window.AlleyArt?.streetMovie(g,s,t,true);
     cat(g,58,244,t,effect?.kind==='cat'&&effect.until>t);
     const steaming=!m.closed;
     if(steaming)for(let j=0;j<8;j++){

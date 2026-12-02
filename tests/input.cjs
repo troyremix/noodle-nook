@@ -38,7 +38,7 @@ window.drawPlatedBowl=()=>{};
 const env={window,document,performance:{now:()=>time},matchMedia:()=>({matches:false}),AbortController,
  requestAnimationFrame:fn=>{frames.set(++serial,fn);return serial},cancelAnimationFrame:id=>frames.delete(id),
  setInterval:(fn,ms)=>{repeats.set(++serial,{fn,ms,due:time+ms});return serial},clearInterval:id=>repeats.delete(id)};
-const context=vm.createContext(env);for(const f of ['estate.js','menu.js','events.js','specials.js','game.js','wok.js','kitchen.js'])vm.runInContext(src(f),context,{filename:f});
+const context=vm.createContext(env);for(const f of ['estate.js','menu.js','events.js','specials.js','alley.js','game.js','wok.js','kitchen.js'])vm.runInContext(src(f),context,{filename:f});
 let bar;
 window.NoodleBar={mount(options){bar=options},unmount(){bar=null}};
 const g=window.NoodleGame,ui=window.NoodleKitchen,host=new Node();let receipt;

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {prepareBar,prepareSides} = require('./helpers.cjs');
-const files = ['estate','menu','events','specials','game'];
+const files = ['estate','menu','events','specials','alley','game'];
 const source = files.map(name=>fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8')).join('\n');
 const program = new vm.Script(source);
 const plain = value => JSON.parse(JSON.stringify(value));

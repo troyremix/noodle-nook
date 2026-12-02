@@ -146,6 +146,11 @@
     if(!canvas)return;canvas.width=96;canvas.height=96;
     const g=canvas.getContext('2d');if(!g)return;
     g.imageSmoothingEnabled=false;glass(g,id,recipeFor(id),prep?{ready:true,...prep}:null);
+    if(prep?.herb){
+      const {polygon,line}=brushes(g),purple=prep.herb==='shiso';
+      for(const dir of [-1,1]){polygon([[62,25],[62+dir*3,16],[62+dir*13,10],[62+dir*12,18],[62+dir*5,24]],purple?'#8a496a':'#438566');
+        line(62,25,62+dir*10,14,purple?'#d390a2':'#9ec283')}
+    }
   };
   const SW=320,SH=150,stations=[29,66,103],coaster={x:217,y:106};
   function bottle(g,x,y,color,index,selected,tilt=0){

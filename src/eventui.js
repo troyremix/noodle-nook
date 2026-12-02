@@ -231,7 +231,7 @@
     let text;
     if(e.status==='completed')text=`另收委托酬谢 <b>+${e.reward} 枚</b>${e.souvenir?`，收下「${safe(e.souvenir)}」`:''}。`;
     else if(e.status==='expired')text='约定桌次已到，本次委托结束。';
-    else if(e.deferred)text='这桌照招牌出餐，委托顺延一桌。还剩 '+e.remaining+' 桌。';
+    else if(e.deferred)text='这桌照'+(r.riderBonus?'路餐':'招牌')+'出餐，委托顺延一桌。还剩 '+e.remaining+' 桌。';
     else text=`${e.advanced?'这桌计入委托':'这桌未达成委托条件'}，进度 ${e.progress} / ${e.target}，还剩 ${e.remaining} 桌。`;
     return `<aside class="ev-receipt" style="${colors(e.id)}"><strong>街坊委托 · ${safe(e.title)}</strong><span>${text}</span></aside>`;
   }

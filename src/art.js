@@ -215,7 +215,8 @@
   }
   window.drawPlatedBowl=function(canvas,recipe={}){
     canvas.width=270;canvas.height=118;
-    const b=brushes(canvas.getContext('2d')),id=vessels[recipe.topping]?recipe.topping:'plain',s=vessels[id];
+    const b=brushes(canvas.getContext('2d')),id=vessels[recipe.topping]?recipe.topping:'plain';
+    const glaze=window.AlleyLife?.glazes[recipe.glaze],s=glaze?{...vessels[id],...glaze}:vessels[id];
     const {cx,cy,rx,ry}=s,{thickness=3,oil=3,stock=50,cuts=[],softness=1}=recipe;
     counter(b,id);
     // The utensils and rests are arranged differently at each place setting.
@@ -240,6 +241,11 @@
     heap(b,id,cx-4,cy-1);
     for(let i=0;i<(id==='plain'?19:6);i++)b.rect(cx-28+(i*13)%57,cy-10+(i*7)%22,3,2,i%2?'#527044':'#96a94e');
     if(recipe.egg){b.oval(cx+rx*.53,cy-1,12,7,'#b58751');b.oval(cx+rx*.53,cy-2,11,7,'#fff0c1');b.oval(cx+rx*.54,cy-3,5,4,'#e6a735')}
+    if(recipe.herb==='scallion'){
+      for(let i=0;i<16;i++){const x=cx-27+i*11%54,y=cy-9+i*7%18;b.oval(x,y,3,2,'#44744c');b.oval(x,y,1,1,'#bad17d')}
+    }else if(recipe.herb==='shiso'){
+      for(const d of [-1,1]){const x=cx+15;b.poly([[x,cy],[x+6*d,cy-9],[x+11*d,cy-10],[x+17*d,cy-14],[x+14*d,cy-5],[x+6*d,cy+2]],'#813e61');b.line(x,cy,x+14*d,cy-10,1,'#cd8a99')}
+    }
     for(let i=0;i<2;i++){const X=cx-12+i*35,Y=cy-ry-6+i*2;b.line(X,Y+4,X-2,Y+1,1,'#e8dec6');b.line(X-2,Y+1,X,Y-3,1,'#e8dec6')}
   };
 })();

@@ -7,6 +7,7 @@
   const menu = window.NoodleMenu;
   const events = window.StreetEvents;
   const specials = window.HouseSpecials;
+  const alley = window.AlleyLife;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -201,7 +202,7 @@
       version: 1, day: 1, phase: 'order', step: 0, servedToday: 0,
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
-      kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,
+      kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,alley:alley.empty(),
       seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
@@ -250,6 +251,10 @@
       specials.restore(loaded,record,restoreReceipt);
       menu.restore(record,loaded,guestsByDay[(loaded.day-1)%7][index],specials.find(loaded.houseSpecials,loaded.signatureOrderId)?.recipe.topping);
       events.restore(loaded,record);
+      alley.restore(loaded,record.alley);
+      const cycle=alley.combos[loaded.alley.job];
+      if(loaded.phase==='cooking'&&record.menuTicket?.rider===true&&cycle&&loaded.menuTicket?.topping===cycle.topping&&loaded.menuTicket?.drink===cycle.drink)loaded.menuTicket.rider=true;
+      if(['served','summary','ending'].includes(loaded.phase)&&loaded.receipt?.riderBonus&&loaded.menuTicket)loaded.menuTicket.rider=true;
       return loaded;
     } catch { return fresh(); }
   }
@@ -268,7 +273,10 @@
   function remember(id, title, text) {
     if (state.album.some(memory => memory.id === id)) return;
     const memory={ id, day: state.day, title, text, upgrades: [...state.upgrades], lampLit: state.lampLit };
-    if(id.startsWith('close-')){memory.estate=estate.get(state);memory.streetBoard=specials.street(state.houseSpecials)}
+    if(id.startsWith('close-')){
+      memory.estate=estate.get(state);memory.streetBoard=specials.street(state.houseSpecials);
+      memory.alley=alley.snapshot(state);memory.totalServed=state.totalServed;
+    }
     state.album.push(memory);
     // Keep the opening week and personal milestones when a long-running shop fills its journal.
     const extraDays = state.album.filter(m => m.day > 7 && m.id.startsWith('close-'));
@@ -313,7 +321,7 @@
       if (rain && state.extraSoup) reply += ' 苏姨笑着谢过你添的热汤。';
     }
     if(id==='post' && state.estate.neighbors.post.day===day){
-      quote='车停在你新划的车位上，邮包交到你手里就放心了。'+(rain?'雨还没停，给我来一碗热汤面。':'老样子，来碗葱油拌面！');
+      quote=(alley.present(state)?'刚在邮站把邮包交给你，这回我也能坐下来吃口热的。':'车停在你新划的车位上，邮包交到你手里就放心了。')+(rain?'雨还没停，给我来一碗热汤面。':'老样子，来碗葱油拌面！');
     }else if(id==='carver' && state.estate.neighbors.florist.day===day){
       quote='刚才多亏你帮我理花苗。给你的那束花放在门前真好看！今天想吃'+dishes[dishId].name+'。';
     }
@@ -332,7 +340,8 @@
     return slot==='right-seat'?'树下':slot==='porch-seat'?'门前':'窗边';
   }
   function currentTicket(guest){
-    const ticket={...menu.ticket(state,guest),...events.request(state.eventLedger.current)};
+    const errand=events.request(state.eventLedger.current);
+    const ticket={...menu.ticket(state,guest),...errand,...alley.riderOrder(state,guest.signatureId,errand)};
     if(guest.signatureId)ticket.topping=specials.find(state.houseSpecials,guest.signatureId).recipe.topping?.id||null;
     return ticket;
   }
@@ -350,11 +359,13 @@
       dish.steps[1].detail += ' 另一只灶上的煎蛋正好熟了，卧在面上。';
       dish.price += 2;
     }
-    const order = menu.describe(state.phase==='order' ? currentTicket(guest) : state.menuTicket,dish.price,special?.recipe.topping);
+    const ticket=state.phase==='order'?currentTicket(guest):state.menuTicket;
+    const order = menu.describe(ticket,dish.price,special?.recipe.topping);
     if (state.phase==='order' && order.drink?.alcohol && !special) {
       guest.quote = '花店打烊啦，今天慢慢吃。老板，来碗'+dish.name+'，再给我调一杯'+order.drink.name+'吧。';
     }
     if(state.phase==='order'){
+      if(ticket?.rider)guest.quote+=' 骑行队托我捎一份「'+alley.combos[state.alley.job].name+'」，装好我给他们带到集合点。';
       const remark=events.conflicts(state.eventLedger.current,special?.recipe)?'街坊委托留给下一桌，这一桌照招牌做。':events.orderRemark(state.eventLedger.current);
       if(remark)guest.quote+=' '+remark;
     }
@@ -376,6 +387,8 @@
   }
   function openDay() {
     state.day += 1; state.servedToday = 0; state.earnedToday = 0;state.eventLedger.bonusToday=0;
+    alley.newDay(state);
+    if(state.day===3)remember('alley-film-invite','老唐捎来的片盒','老唐把片盒搁在窗边：“今晚打烊，把凳子搬到街上，咱们放场电影！”');
     nextOrder();
   }
   function action(actionName, param) {
@@ -384,6 +397,20 @@
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'garden':case 'parking':case 'garnish':case 'night': {
+        const result=actionName==='garnish'?alley.garnish(state,param):
+          alley[actionName](state,param?.cmd,param?.value);
+        if(!result.ok)return fail(result.message);
+        if(result.memory){
+          remember(result.memory.id,result.memory.title,result.memory.text);
+          if(result.photo){
+            state.album.find(m=>m.id===result.memory.id).screening=result.photo;
+            const closing=state.album.find(m=>m.id==='close-'+state.day);
+            if(closing)closing.alley=alley.snapshot(state);
+          }
+        }
+        message=result.message;break;
+      }
       case 'writeSpecial':case 'postSpecial':case 'hangPlaque': {
         const result=specials.act(state,actionName,param);
         if(!result.ok)return fail(result.message);
@@ -459,6 +486,7 @@
         if(state.menuTicket?.drink&&!state.bar.ready)return fail('客人还点了饮品，去饮品台调好再上桌。');
         const { guest, dish } = get();
         const receipt=menu.settle(judgeBowl(guest,dish,k),state);
+        alley.settle(state,receipt);
         receipt.saleNumber=state.totalServed+1;
         state.receipt=receipt; state.receipts=[receipt,...state.receipts].slice(0,6);
         state.lastReward = receipt.total;

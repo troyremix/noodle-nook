@@ -320,7 +320,7 @@
     if(modern){
       art.neighbors(g,state);
       for(const item of layout.filter(z=>z.view==='street'&&!['loft','awning','balcony'].includes(z.id)).sort((a,b)=>a.y-b.y)){
-        const vehicle=state.estate.neighbors?.post?.day===day;
+        const vehicle=state.estate.neighbors?.post?.day===day&&!window.AlleyLife?.present(state);
         art.paintItem(g,item.id,item.x*W,item.y*H,item.variant,{vehicle,lit:state.lampLit,glow:evening,scale:item.id==='table'?1.08:1});
       }
     }
@@ -349,7 +349,8 @@
       for(let i=0;i<48;i++){const x=rand()*W,y=rand()*H;if((x>95 && x<400) && (y>90 && y<237))continue;l(x,y,x-1,y+3,'rgba(222,227,205,.48)');}
     }
     const event=state.events?.current;
-    if(event&&['offered','active'].includes(event.status))window.StreetStoryArt?.scene(g,event.id);
+    if(event&&['offered','active'].includes(event.status)&&!(event.id==='cinema'&&state.alley?.market?.wall))window.StreetStoryArt?.scene(g,event.id);
+    window.AlleyArt?.street(g,state,layout);
     const board=state.streetBoard;
     if(board&&typeof board.name==='string'&&board.name){
       // A freestanding chalkboard sits out on the paving; the earned plaque hangs under the awning.
@@ -382,5 +383,6 @@
       }
     }
     window.StreetLife.lighting(g,state);
+    window.AlleyArt?.streetMovie(g,state);
   };
 })();

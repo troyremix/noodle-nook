@@ -130,8 +130,8 @@
     const s=a.state,r=s.order||{};
     const errand=s.events?.current;
     const special=s.signatureOrderId?window.HouseSpecials.find(s.houseSpecials,s.signatureOrderId):null;
-    const deferred=special&&window.StreetEvents.conflicts(errand,special.recipe);
-    const docket=errand?.status==='active'?'<div class="nk-task-note"><b>'+esc(errand.title)+'</b><span>'+esc(deferred?'这桌先做招牌，委托顺延一桌。':errand.stepText)+'</span><small>余 '+errand.remaining+' 桌</small></div>':'';
+    const deferred=special&&window.StreetEvents.conflicts(errand,special.recipe)||window.StreetEvents.riderConflict(errand,s.menuTicket);
+    const docket=errand?.status==='active'?'<div class="nk-task-note"><b>'+esc(errand.title)+'</b><span>'+esc(deferred?'这桌先照原单出餐，委托顺延一桌。':errand.stepText)+'</span><small>余 '+errand.remaining+' 桌</small></div>':'';
     const station=(id,label,subtitle)=>'<button type="button" class="nk-station" data-nk="station-'+id+'" aria-pressed="'+(a.station===id)+'"><b>'+label+'</b><small data-val="tab-'+id+'">'+esc(subtitle)+'</small></button>';
     return '<section class="nk"><header><div><small>'+esc(s.guest.name)+' 的点单</small><h2 id="dialog-title" tabindex="-1">'+esc(s.dish.name)+'</h2></div>'+btn('×','close','close','aria-label="关闭灶台并暂停"')+'</header>'+docket+(special?window.SignatureUI.kitchen(s):'')+
       '<div class="nk-stations" role="group" aria-label="本单备餐台">'+station('noodles','面案与汤锅',noodleStage(s.kitchen))+
@@ -163,6 +163,7 @@
       const bins=[['stock',broth?'汤底':'汁底',0,100,5],['salt','盐',0,6,.5],['oil','葱油',0,10,1]];
       extra='<div class="nk-recipe">'+bins.map(([id,label,min,max,step])=>'<div class="nk-bin"><div class="nk-pair"><label for="nk-'+id+'">'+label+'</label><strong data-val="'+id+'"></strong></div><input type="range" class="nk-range" id="nk-'+id+'" data-range="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+k[id]+'"><div class="nk-hold-row">'+(id==='stock'?btn('添清水','water','nk-hold','data-pour="water"'):btn('−','less-'+id,'nk-small nk-minus','aria-label="减少'+label+'"'))+btn(id==='stock'?'注高汤':id==='salt'?'撒盐':'淋葱油',id,'nk-hold','data-pour="'+id+'"')+'</div></div>').join('')+'</div>';
       if(s.weather.id==='rain')extra+='<label class="nk-soup"><input type="checkbox" data-rain '+(s.extraSoup?'checked':'')+'> 另添一碗热汤</label>';
+      if(s.alley&&Object.values(s.alley.stock).some(Boolean))extra+=window.AlleyUI.garnishTools(s);
       const next=nextStation(s);
       footer=next==='noodles'?btn(s.order?.topping||s.order?.drink?'整单上桌':'端面上桌','serve','action'):btn(next==='wok'?'去炒浇头':'去调饮','station-'+next,'action');
     }
@@ -221,7 +222,7 @@
     if(a.state.kitchen.stage!=='mix')return;
     const k=a.state.kitchen;
     a.plate ||= document.createElement('canvas');
-    window.drawPlatedBowl(a.plate,{thickness:k.width,stock:k.stock,oil:k.oil,egg:a.state.eggOrder,dish:a.state.guest.dishId,softness:k.dose/a.state.preference.idealDose,topping:a.state.wok?.ready?a.state.order?.topping?.id:null});
+    window.drawPlatedBowl(a.plate,{thickness:k.width,stock:k.stock,oil:k.oil,egg:a.state.eggOrder,glaze:a.state.alley?.glaze,herb:a.state.alley?.garnish.noodle,dish:a.state.guest.dishId,softness:k.dose/a.state.preference.idealDose,topping:a.state.wok?.ready?a.state.order?.topping?.id:null});
   }
   function paint(a, now=performance.now()){
     if(!a.canvas?.isConnected || !a.state.kitchen)return;
@@ -365,6 +366,11 @@
     const name=b.dataset.nk;
     if(name==='close'){a.onClose();return}
     if(b.disabled)return;
+    if(name.startsWith('herb-')){
+      const [,target,id]=name.split('-'),kind=a.state.alley.garnish[target]===id?null:id;
+      const result=act(a,'garnish',{target,kind});if(!result.ok){a.host.querySelector('.nk-status').textContent=result.message;return}
+      renderStage(a,false);a.host.querySelector('[data-nk="'+name+'"]')?.focus({preventScroll:true});a.chime('season');return;
+    }
     if(name.startsWith('station-')){switchStation(a,name==='station-wok-quick'?'wok':name.slice(8));return}
     if(name==='pot-pause'){setRunning(a,!a.running);return}
     if(name==='pot-lift'){lift(a);return}

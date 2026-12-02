@@ -34,9 +34,9 @@
       [slot('awning-wall','一楼檐面',.445,.466)],['靛青条纹','柿红条纹']),
     make('loft','加盖二楼住家',98,'在屋顶加盖能住人的二楼。打烊后可以回房歇一晚，再慢慢添家具。','build',
       [slot('loft-roof','面馆屋顶',.446,.294)],['蜜色木窗','藕青木窗']),
-    make('parking','门前停车位',58,'把旁边的空地划成车位。周伯就能在这里停靠并交接邮包。','build',
+    make('parking','门前停车位',58,'划出空地，给菜农、陶匠或骑行队留车位。周伯也会来交接邮包。','build',
       [slot('parking-site','东侧临街空地',.873,.893)],['石灰白线','赭色铺砖']),
-    make('balcony','二楼观街阳台',52,'从卧室跨出去就能看见整条巷子。可挑靠花铺或靠邮站的一侧。','build',
+    make('balcony','二楼观街阳台',52,'挑一侧装上栏杆，摆下三个盆位，种香葱、薄荷和紫苏给后厨供料。','build',
       [slot('balcony-west','二楼西窗',.313,.286),slot('balcony-east','二楼东窗',.584,.286)],['木格栏杆','墨绿栏杆'],['loft']),
     make('bed','棉被木床',28,'用厚棉被换下简易铺盖，也为打烊后的房间多添一分舒适。','home',
       [leftRoom,rightRoom,middleRoom],['蓝染棉被','桂花黄被'],['loft']),
@@ -177,7 +177,7 @@
       const status=neighborStatus(state,param);if(!status.ok)return status;
       const e=get(state),n=e.neighbors[param];n.day=state.day;n.count++;state.estate=e;
       state.coins+=status.reward;
-      const text=param==='florist'?'你帮小林理好了花苗。她把鲜花送到店门，又付了 5 枚工钱。':'周伯在新车位停好车。你接过送到巷口的邮包，收下 6 枚代收酬金。';
+      const text=param==='florist'?'你帮小林理好了花苗。她把鲜花送到店门，又付了 5 枚工钱。':(window.AlleyLife?.present(state)?'车位上有客，周伯步行到门边。':'周伯在新车位停好车。')+'你接过送到巷口的邮包，收下 6 枚代收酬金。';
       return {ok:true,message:text,memory:n.count===1?{id:'neighbor-'+param,title:param==='florist'?'邻家的花束':'门前的邮车',text}:null};
     }
     if(action==='stay'){

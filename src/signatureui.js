@@ -15,10 +15,11 @@
     const ingredients=w&&t&&Array.isArray(w.ingredients)?w.ingredients.map(id=>t.ingredients.find(i=>i.id===id)?.name).filter(Boolean):[];
     return '<dl class="sig-facts">'+fields.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+safe(v)+'</dd></div>').join('')+'</dl>'+
       (times.length>1?'<p class="sig-detail">各档用火　'+safe(times.join('，'))+'</p>':'')+
+      (r.herb&&window.AlleyLife.herbs[r.herb]?'<p class="sig-detail">这碗配过'+window.AlleyLife.herbs[r.herb].name+'，后厨有余量时可以再加。</p>':'')+
       (t?'<p class="sig-detail"><b>'+safe(t.name)+'</b>　'+safe(ingredients.join(' → '))+' · '+w.elapsed+' 秒 · '+w.heat+' 档 · 翻 '+w.tosses+' 铲</p>':'');
   }
   function bowl(canvas,dishId,r) {
-    window.drawPlatedBowl(canvas,{dish:dishId,thickness:r.width,stock:r.stock,oil:r.oil,egg:!!r.egg,cuts:r.cuts||[],
+    window.drawPlatedBowl(canvas,{dish:dishId,thickness:r.width,stock:r.stock,oil:r.oil,egg:!!r.egg,glaze:r.glaze,herb:r.herb,cuts:r.cuts||[],
       softness:/软|烂/.test(r.texture)?1.7:/硬|生/.test(r.texture)?.65:1,topping:r.topping?.id||null});
   }
   function board(s) {
