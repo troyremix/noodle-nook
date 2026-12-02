@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f2e8">
-<title>巷口小馆 · 面馆经营游戏</title>
+<title>巷口小馆 · 面馆与河畔客栈</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="kitchen.css">
 <link rel="stylesheet" href="decor.css">
@@ -14,12 +14,14 @@
 <link rel="stylesheet" href="streetview.css">
 <link rel="stylesheet" href="signature.css">
 <link rel="stylesheet" href="alley.css">
+<link rel="stylesheet" href="inn.css">
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
   <a class="brand" href="#home" data-nav="home" aria-label="巷口小馆营业台"><canvas class="brand-mark" data-icon="brand" aria-hidden="true"></canvas><span><b>巷口小馆</b><small>NOODLE NOOK</small></span></a>
   <nav aria-label="游戏导航">
     <button data-nav="home" class="nav-btn active"><i data-icon="store"></i>营业台</button>
+    <button data-nav="inn" class="nav-btn"><i data-icon="key"></i>河畔客栈</button>
     <button data-nav="menu" class="nav-btn"><i data-icon="pot"></i>菜单</button>
     <button data-nav="shop" class="nav-btn"><i data-icon="hammer"></i>布置铺</button>
     <button data-nav="book" class="nav-btn"><i data-icon="book"></i>小馆手记</button>
@@ -40,6 +42,7 @@
  <section id="alleySection" aria-label="街坊生活"></section>
  <section id="storeSection" class="store-section"><div class="section-heading"><div class="section-title"><i class="title-icon" data-icon="hammer"></i><h2>改造我的小馆</h2></div><button class="open-studio" data-nav="shop">打开布置铺 <i data-icon="arrow"></i></button></div><div id="products" class="project-shelf"></div></section>
  <section id="estateEditor" hidden aria-label="布置与扩建"></section>
+ <section id="innPanel" hidden aria-label="河畔客栈经营"></section>
  <section id="signatureMenu" hidden aria-label="我的招牌面"></section>
  <section id="menuBoard" hidden aria-label="小馆菜单"></section>
  <section id="journal" hidden></section>
@@ -47,5 +50,5 @@
 </main>
 <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialogBody"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="estate.js"></script><script src="menu.js"></script><script src="events.js"></script><script src="specials.js"></script><script src="alley.js"></script><script src="game.js"></script><script src="sprites.js"></script><script src="decorart.js"></script><script src="alleyart.js"></script><script src="streetstory.js"></script><script src="streetlife.js"></script><script src="scene.js"></script><script src="art.js"></script><script src="bar.js"></script><script src="menuview.js"></script><script src="wok.js"></script><script src="signatureui.js"></script><script src="alleyui.js"></script><script src="kitchen.js"></script><script src="decor.js"></script><script src="eventui.js"></script><script src="app.js"></script>
+<script src="estate.js"></script><script src="menu.js"></script><script src="events.js"></script><script src="specials.js"></script><script src="alley.js"></script><script src="inn.js"></script><script src="game.js"></script><script src="sprites.js"></script><script src="decorart.js"></script><script src="alleyart.js"></script><script src="innart.js"></script><script src="streetstory.js"></script><script src="streetlife.js"></script><script src="scene.js"></script><script src="art.js"></script><script src="bar.js"></script><script src="menuview.js"></script><script src="wok.js"></script><script src="signatureui.js"></script><script src="alleyui.js"></script><script src="innui.js"></script><script src="kitchen.js"></script><script src="decor.js"></script><script src="eventui.js"></script><script src="app.js"></script>
 </body></html>

@@ -14,7 +14,7 @@
   const bowl=s=>s.guest.dishId==='broth'?'eggbowl':'bowl';
   const button=(txt,action,graphic='arrow',cls='')=>`<button class="action ${cls}" data-click="${action}">${txt}${icon(graphic)}</button>`;
   const evening=s=>['summary','ending'].includes(s.phase);
-  const views=['home','menu','shop','book'];
+  const views=['home','menu','shop','book','inn'];
   let view=views.includes(location.hash.slice(1))?location.hash.slice(1):'home', modal=null, timer=0, sound=false, audioCtx;
   let camera='street', studioOptions={},motion=true;
   const boardPin=document.createElement('button');
@@ -141,6 +141,7 @@
     addGrowthComparison(s);
     $('journal').firstElementChild.insertAdjacentHTML('afterend',signature.journal(s));
     $('journal').firstElementChild.insertAdjacentHTML('afterend',alleyUI.gallery(s));
+    if(s.inn.open)$('journal').firstElementChild.insertAdjacentHTML('afterend','<article class="journal-card inn-booklink"><div><h2>河畔客栈的住客</h2><p>已接待 '+s.inn.roomNights+' 间夜，收到了 '+Object.keys(s.inn.cards).length+' 种旅客印记。</p></div><button data-nav="inn" data-inn-book>翻客栈留言簿</button></article>');
     $('journal').querySelectorAll('[data-al-photo]').forEach(c=>window.AlleyArt.paint(c,'night',s,s.album.find(m=>m.day===Number(c.dataset.alPhoto)&&m.screening).screening));
     const storyBook=document.createElement('div');$('journal').firstElementChild.after(storyBook);
     window.StreetEventUI.book({host:storyBook,game,chime,toast,refresh:render});
@@ -151,11 +152,13 @@
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';
   }
   function render(){
-    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记'}[view];
-    $('dateStrip').innerHTML=`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
+    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈'}[view];
+    $('dateStrip').innerHTML=view==='inn'?`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(s.inn.night)} 夜`:`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
     document.querySelectorAll('nav [data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===view);b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')});
     $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';$('signatureMenu').hidden=view!=='menu';
     $('alleySection').hidden=view!=='home';
+    $('innPanel').hidden=view!=='inn';
+    if(view==='inn')window.InnUI.render({host:$('innPanel'),game,chime,toast,onChange:()=>{const a=game.get().inn;updateBalances();$('dateStrip').innerHTML=`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(a.night)} 夜`;paintAssets($('dateStrip'))}});
     if(view==='home'){
       if(camera==='home'&&!s.upgrades.includes('loft'))camera='street';
       const current=s.events?.current,withStory=current&&['offered','active'].includes(current.status);
@@ -270,6 +273,7 @@
       <li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li>
       <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
       <li><b>走进街坊生活。</b>装好阳台就能播种香料。划出车位后可以约菜农、陶匠或骑行队。第三天起能筹备电影夜市，打烊后开映，亲手送餐、拍合影。</li>
+      <li><b>去河畔开客栈。</b>在「河畔客栈」接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。熄灯才推进客栈一夜，房钱可以在两家店通用。</li>
       <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
       <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
   }
@@ -331,7 +335,7 @@
       return;
     }
     if(t.id==='sound'){sound=!sound;try{localStorage.setItem('noodlenook.sound',sound?'on':'off')}catch{}soundLabel();if(sound)chime('start');toast(sound?'声音已打开':'声音已关闭');return}
-    if(t.dataset.nav){e.preventDefault();go(t.dataset.nav);return}
+    if(t.dataset.nav){e.preventDefault();if(t.hasAttribute('data-inn-book'))window.InnUI.openBook();go(t.dataset.nav);return}
     if(t.dataset.project){openStudio({initialItem:t.dataset.project});return}
     if(t.dataset.camera){if(t.dataset.camera==='home'&&!game.get().upgrades.includes('loft')){openStudio({initialItem:'loft'});return}camera=t.dataset.camera;render();return}
     if(t.hasAttribute('data-neighbors')){openStudio({initialTab:'neighbors'});return}

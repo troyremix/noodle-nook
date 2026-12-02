@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {prepareSides}=require('./helpers.cjs');
-const program=new vm.Script(['estate','menu','events','specials','alley','game'].map(n=>fs.readFileSync(path.join(__dirname,'../src',n+'.js'),'utf8')).join('\n'));
+const program=new vm.Script(['estate','menu','events','specials','alley','inn','game'].map(n=>fs.readFileSync(path.join(__dirname,'../src',n+'.js'),'utf8')).join('\n'));
 const copy=x=>JSON.parse(JSON.stringify(x));
 function boot(seed){
   let raw=seed?JSON.stringify(seed):null,world;

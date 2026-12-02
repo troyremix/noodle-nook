@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {prepareWok,prepareBar,prepareSides}=require('./helpers.cjs');
-const js=['estate.js','menu.js','events.js','specials.js','alley.js','game.js'].map(file=>fs.readFileSync(path.join(__dirname,'..','src',file),'utf8')).join('\n');
+const js=['estate.js','menu.js','events.js','specials.js','alley.js','inn.js','game.js'].map(file=>fs.readFileSync(path.join(__dirname,'..','src',file),'utf8')).join('\n');
 const plain=value=>JSON.parse(JSON.stringify(value));
 
 function machine(seed) {

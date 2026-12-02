@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const {prepareSides}=require('./helpers.cjs');
 const gamePath = path.join(__dirname, '../src/game.js');
-const text = ['estate.js','menu.js','events.js','specials.js','alley.js','game.js'].map(f=>fs.readFileSync(path.join(path.dirname(gamePath),f),'utf8')).join('\n');
+const text = ['estate.js','menu.js','events.js','specials.js','alley.js','inn.js','game.js'].map(f=>fs.readFileSync(path.join(path.dirname(gamePath),f),'utf8')).join('\n');
 const key = 'xiangkou.noodle-house.v1';
 const json = x => JSON.parse(JSON.stringify(x));
 const nearly = (a,b,eps=.1) => assert.ok(Math.abs(a-b)<=eps, `${a} differs from ${b}`);

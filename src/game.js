@@ -8,6 +8,7 @@
   const events = window.StreetEvents;
   const specials = window.HouseSpecials;
   const alley = window.AlleyLife;
+  const inn = window.RiverInn;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -203,7 +204,7 @@
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
       kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,alley:alley.empty(),
-      seatedOrder: false, eggOrder: false, album: [{
+      inn:inn.empty(), seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
     };
@@ -211,10 +212,10 @@
     events.arrive(initial);
     return initial;
   }
-  let storageOK = true;
+  let storageOK = true, savedText;
   function load() {
     let raw;
-    try { raw = window.localStorage.getItem(storageKey); }
+    try { raw = window.localStorage.getItem(storageKey); savedText=raw; }
     catch { storageOK = false; return fresh(); }
     if (!raw) return fresh();
     try {
@@ -252,6 +253,7 @@
       menu.restore(record,loaded,guestsByDay[(loaded.day-1)%7][index],specials.find(loaded.houseSpecials,loaded.signatureOrderId)?.recipe.topping);
       events.restore(loaded,record);
       alley.restore(loaded,record.alley);
+      loaded.inn=inn.restore(record.inn);
       const cycle=alley.combos[loaded.alley.job];
       if(loaded.phase==='cooking'&&record.menuTicket?.rider===true&&cycle&&loaded.menuTicket?.topping===cycle.topping&&loaded.menuTicket?.drink===cycle.drink)loaded.menuTicket.rider=true;
       if(['served','summary','ending'].includes(loaded.phase)&&loaded.receipt?.riderBonus&&loaded.menuTicket)loaded.menuTicket.rider=true;
@@ -259,9 +261,12 @@
     } catch { return fresh(); }
   }
   let state = load();
+  function syncSave(){
+    try{if(window.localStorage.getItem(storageKey)!==savedText)state=load()}catch{}
+  }
 
   function save() {
-    try { window.localStorage.setItem(storageKey, JSON.stringify(state)); storageOK = true; }
+    try {const raw=JSON.stringify(state);window.localStorage.setItem(storageKey,raw);savedText=raw;storageOK=true}
     catch { storageOK = false; }
   }
   function has(id) { return state.upgrades.includes(id); }
@@ -346,6 +351,7 @@
     return ticket;
   }
   function get() {
+    syncSave();
     const guest = currentGuest();
     if(state.phase==='served'&&state.receipt){
       guest.storyReply=state.receipt.kind==='complaint'?'':guest.reply;
@@ -392,11 +398,18 @@
     nextOrder();
   }
   function action(actionName, param) {
+    syncSave();
     const fail = message => ({ ok: false, message, state: get() });
     const k=state.kitchen;
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'inn': {
+        const result=inn.act(state,param);
+        if(!result.ok)return fail(result.message);
+        if(result.memory)remember(result.memory.id,result.memory.title,result.memory.text);
+        message=result.message;break;
+      }
       case 'garden':case 'parking':case 'garnish':case 'night': {
         const result=actionName==='garnish'?alley.garnish(state,param):
           alley[actionName](state,param?.cmd,param?.value);
