@@ -1,0 +1,13 @@
+{
+  "name": "noodle-nook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "巷口小馆，一款可离线游玩的像素风面馆经营游戏。",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,65 @@
+#streetEvent{border-top:1px solid #b9bca7}
+.ev-card{
+  display:grid;
+  grid-template-columns:clamp(86px,10vw,132px) minmax(0,1fr);
+  gap:16px;
+  padding:15px 18px;
+  color:#3c4437;
+  background:linear-gradient(110deg,var(--ev-paper),#fbf7e9 52%);
+}
+.ev-portrait{align-self:start;position:relative;display:flex;align-items:stretch;flex-direction:column;padding:4px;background:#fff9e9;border:1px solid #bdb399;box-shadow:1px 2px 0 #705b3b25;transform:rotate(-1.5deg)}
+.ev-art{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:96 / 78;image-rendering:pixelated}
+.ev-portrait span{padding:4px 1px 1px;text-align:center;font-size:11px;color:var(--ev-ink);font-weight:700;letter-spacing:.1em}
+.ev-letter{min-width:0}
+.ev-overline,.ev-bottom,.ev-tally,.ev-actions,.ev-pay,.ev-goal,.ev-deadline,.ev-history li,.ev-receipt{display:flex;align-items:center}
+.ev-overline{gap:7px;font-size:10px;line-height:1.4;color:var(--ev-ink);font-weight:700;letter-spacing:.14em}
+.ev-overline b{background:var(--ev-ink);color:#fff9e9;font-weight:650;letter-spacing:.04em;padding:1px 5px;border-radius:2px}
+.ev-letter h3{margin:3px 0 3px;font:700 clamp(18px,1.6vw,24px)/1.35 "STKaiti","KaiTi","Songti SC","SimSun",serif;letter-spacing:.04em;color:var(--ev-ink)}
+.ev-story,.ev-resolution{margin:0;color:#535b49;font-size:12px;line-height:1.7}
+.ev-goal{margin-top:6px;gap:7px;align-items:baseline;font-size:13px;line-height:1.5}
+.ev-goal>b:first-child,.ev-pay>span{flex:none;font-size:11px;letter-spacing:.05em;color:#6e6f57}
+.ev-goal>span{font-weight:700}
+.ev-tally{font:700 11px/1.25 var(--mono,monospace);white-space:nowrap;padding:1px 6px;border-radius:7px;background:var(--ev-paper);color:var(--ev-ink);border:1px solid #afae95}
+.ev-pay{gap:7px;margin-top:2px;align-items:baseline;font-size:12px;color:#77562e}
+.ev-pay b{font-weight:650}
+.ev-next{margin:3px 0 0;color:var(--ev-ink);font-weight:650;font-size:12px}
+.ev-bottom{flex-wrap:wrap;justify-content:space-between;gap:6px 12px;border-top:1px dashed #b9b297;padding-top:7px;margin-top:7px}
+.ev-deadline{flex-wrap:wrap;gap:1px 7px;align-items:baseline}
+.ev-deadline b{font-size:12px;color:var(--ev-ink)}.ev-deadline span{font-size:11px;color:#656957}
+.ev-actions{gap:6px;flex-wrap:wrap}
+.ev-actions button{font-family:inherit;cursor:pointer;border-radius:4px;font-size:12px;line-height:1.4;padding:5px 10px;min-height:32px}
+.ev-actions .ev-accept{border:1px solid #41523e;background:#455f47;color:#fff9e9;font-weight:700}
+.ev-actions .ev-accept:hover{background:#354e38}.ev-actions .ev-decline{background:transparent;border:1px solid #bbb7a2;color:#5e604e}
+.ev-actions .ev-decline:hover{background:#ede8d8}
+.ev-actions button:focus-visible,.ev-history summary:focus-visible{outline:3px solid var(--ev-ink,#65774e);outline-offset:2px}
+.ev-finished{grid-template-columns:72px minmax(0,1fr);padding-block:12px}
+.ev-finished .ev-portrait{padding:2px}.ev-finished .ev-portrait span{font-size:10px;padding:1px}
+.ev-finished .ev-letter h3{font-size:18px}.ev-paid{margin:3px 0 0;font-size:12px;color:#7b562d;font-weight:700}
+.ev-book{margin:18px 0}.ev-book .book-heading{margin-bottom:10px}
+.ev-book .ev-card{border:1px solid #d1c6a9;border-radius:5px;grid-template-columns:94px minmax(0,1fr);margin-top:10px}
+.ev-book .ev-story{max-width:70ch}.ev-book .ev-bottom{justify-content:flex-start;gap:10px 28px}
+.ev-gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.ev-keepsake{min-width:0;margin:0;display:flex;align-items:center;gap:10px;padding:6px;border:1px solid #d4ccb4;border-radius:3px;background:linear-gradient(120deg,var(--ev-paper),#faf6ea)}
+.ev-keepsake .ev-art{width:60px;height:49px;border:1px solid #9e9e86}
+.ev-keepsake figcaption{display:grid;gap:2px;align-content:start}
+.ev-keepsake b{font-size:13px;color:var(--ev-ink);line-height:1.4}.ev-keepsake small,.ev-empty{font-size:12px;color:#6d715e}
+.ev-empty{margin-bottom:0}.ev-history{margin-top:12px}.ev-history summary{cursor:pointer;color:#56694c;font-size:13px;font-weight:700}
+.ev-history ul{list-style:none;padding:0;margin:6px 0 0}.ev-history li{gap:10px;border-top:1px dashed #d6d0bd;padding:6px 0}
+.ev-history li details{width:100%}.ev-history li summary{display:flex;align-items:center;gap:8px;list-style:none}
+.ev-history li summary::before{content:'▸';font-size:11px}.ev-history li details[open]>summary::before{content:'▾'}
+.ev-history li summary::-webkit-details-marker{display:none}.ev-history li p{font-size:12px;line-height:1.65;color:#66705d;margin:5px 2px 3px 19px}
+.ev-history li span,.ev-history li em{color:#6d745f;font-size:11px}.ev-history li b{font-size:13px;color:#414c3d}
+.ev-history li em{margin-left:auto;background:var(--ev-paper);color:var(--ev-ink);font-style:normal;padding:1px 5px;border-radius:2px}
+.ev-receipt{margin:9px 0 2px;padding:8px 10px;border-left:3px solid var(--ev-ink);flex-wrap:wrap;gap:3px 12px;background:var(--ev-paper);color:var(--ev-ink);font-size:12px}
+@media(max-width:720px){
+  .ev-card{grid-template-columns:81px minmax(0,1fr);gap:10px;padding:12px}
+  .ev-letter h3{font-size:19px}.ev-book .ev-card{grid-template-columns:72px minmax(0,1fr)}
+  .ev-actions button{min-height:35px}.ev-portrait span{font-size:10px}
+}
+@media(max-width:420px){
+  .ev-card,.ev-book .ev-card{display:block}
+  .ev-portrait{float:left;width:63px;margin:0 10px 4px 0}
+  .ev-overline{padding-top:2px}.ev-story{clear:both;padding-top:1px}
+  .ev-goal,.ev-pay{gap:5px}.ev-bottom{clear:both}.ev-resolution{clear:both;padding-top:2px}
+  .ev-finished .ev-portrait{width:55px}.ev-actions{gap:4px}
+}

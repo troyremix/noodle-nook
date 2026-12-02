@@ -1,0 +1,52 @@
+.nb-mixer{background:#fcf9ed;color:#374936;padding:12px clamp(12px,2.8vw,20px) 17px}
+.nb-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.nb-title small,.nb-ticket small{display:block;font-size:11px;font-weight:750;color:#6f795b;letter-spacing:.05em}
+.nb-mixer h3{margin:1px 0 0;font-size:21px;line-height:1.4;color:#344b3c}
+.nb-total{white-space:nowrap;font-size:12px;color:#68765d;font-family:var(--mono,monospace)}
+.nb-total strong{font-size:21px;color:#3d5a46}
+.nb-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(174px,1fr);gap:14px;align-items:start}
+.nb-work,.nb-tools{min-width:0}
+.nb-scene{border:1px solid #9eaa8b;border-radius:9px;overflow:hidden;box-shadow:0 2px 0 #d5d3bd;background:#d7dbbd}
+.nb-scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.nb-scene canvas:active{cursor:grabbing}
+.nb-instruction{font-size:12px;line-height:1.45;color:#676e58;margin:8px 0}
+.nb-ingredients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.nb-mixer button{appearance:none;background:#f5f1e2;border:1px solid #cbc9b0;color:#42513a;border-radius:6px;min-height:34px;font:inherit;font-weight:650;line-height:1.25;cursor:pointer}
+.nb-mixer button:focus-visible{outline:2px solid #526e59;outline-offset:2px}
+.nb-mixer button:active:not(:disabled){transform:translateY(1px)}
+.nb-mixer button:disabled{opacity:.48;cursor:default}
+.nb-mixer .nb-ingredient{position:relative;padding:7px 3px 6px 9px;overflow:hidden;text-align:center;min-width:0;font-size:13px;line-height:1.4;background:#f3efdf}
+.nb-ingredient i{position:absolute;inset:0 auto 0 0;width:4px;background:var(--tone)}
+.nb-ingredient span,.nb-ingredient small{display:block;white-space:nowrap}
+.nb-ingredient small{font:10px/1.4 var(--mono,monospace);color:#68705d}
+.nb-ingredient small b{font-weight:750;font-size:12px}
+.nb-mixer .nb-ingredient[aria-pressed="true"]{background:#e9efda;border-color:#788f70;box-shadow:inset 0 0 0 1px #8b9e7f}
+.nb-matched small b{color:#39724b}
+.nb-measure,.nb-foot{display:flex;gap:6px;margin-top:7px}
+.nb-measure button,.nb-foot button{padding:5px 9px;font-size:13px}
+.nb-mixer .nb-dose{flex:1;background:#e1e8d1;border-color:#a7b791;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.nb-mixer .nb-dose:active:not(:disabled){background:#cadaaf}
+.nb-ticket{padding:8px 11px 10px;background:#f4ecd3;border:1px solid #d7c9a5;border-left:4px solid #c1a25d;border-radius:4px;color:#675b3c}
+.nb-ticket small{color:#877344}.nb-ticket p,.nb-ticket strong{display:block;font-size:12px;line-height:1.5;margin:3px 0 0}
+.nb-control{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #dbdac6}
+.nb-control b{display:block;font-size:14px}
+.nb-control small{display:block;font-size:11px;color:#717b66}
+.nb-counter{display:flex;gap:5px;align-items:center}
+.nb-counter output{min-width:16px;text-align:center;font:700 15px var(--mono,monospace)}
+.nb-counter button{padding:4px 7px;min-width:31px;font-size:13px}
+.nb-foot{justify-content:space-between;margin-top:10px}
+.nb-mixer .nb-reset{border-color:transparent;background:transparent;color:#717764;padding-left:0;font-weight:550;font-size:12px}
+.nb-mixer .nb-finish{background:#4e6a4d;border-color:#405d42;color:#fff9e5;padding:7px 14px}
+.nb-status{margin:5px 0 0;font-size:12px;color:#6f715a}
+.nb-status:empty{display:none}
+@media(max-width:610px){
+  .nb-mixer{padding:10px 12px 14px}
+  .nb-body{grid-template-columns:minmax(0,1fr);gap:10px}
+  .nb-tools{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 10px}
+  .nb-ticket,.nb-foot,.nb-status{grid-column:1/-1}
+  .nb-ticket{padding:5px 8px}.nb-ticket p{display:none}
+  .nb-ticket small,.nb-ticket strong{display:inline}
+  .nb-ticket small{margin-right:6px}
+  .nb-control{flex-wrap:wrap}
+}
+@media(max-width:360px){.nb-body{gap:7px}.nb-counter{gap:3px}.nb-counter button{min-width:27px;padding:4px}.nb-ingredient span{font-size:12px}}

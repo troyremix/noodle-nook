@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e8">
+<title>巷口小馆 · 面馆经营游戏</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kitchen.css">
+<link rel="stylesheet" href="decor.css">
+<link rel="stylesheet" href="menuview.css">
+<link rel="stylesheet" href="bar.css">
+<link rel="stylesheet" href="eventui.css">
+<link rel="stylesheet" href="streetview.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <a class="brand" href="#home" data-nav="home" aria-label="巷口小馆营业台"><canvas class="brand-mark" data-icon="brand" aria-hidden="true"></canvas><span><b>巷口小馆</b><small>NOODLE NOOK</small></span></a>
+  <nav aria-label="游戏导航">
+    <button data-nav="home" class="nav-btn active"><i data-icon="store"></i>营业台</button>
+    <button data-nav="menu" class="nav-btn"><i data-icon="pot"></i>菜单</button>
+    <button data-nav="shop" class="nav-btn"><i data-icon="hammer"></i>布置铺</button>
+    <button data-nav="book" class="nav-btn"><i data-icon="book"></i>小馆手记</button>
+  </nav>
+  <div class="tools"><button class="tool" id="sound" title="打开声音" aria-label="打开声音"><i data-icon="mute"></i></button><button class="tool" data-click="help" aria-label="玩法说明" title="玩法说明"><i data-icon="help"></i></button></div>
+</div></header>
+<main id="main">
+ <div class="page-heading"><div class="heading-left"><span class="date-strip" id="dateStrip"></span><h1 id="pageTitle">今日营业</h1></div><div class="wallet"><span class="wallet-icon"><canvas data-sprite="coin"></canvas></span><span><small>我的钱包</small><strong id="wallet">0</strong><em>枚</em></span></div></div>
+ <section id="home" class="board" aria-label="今日营业">
+  <article class="world-card"><div class="world-frame"><div class="world-scene" id="worldScene"><canvas id="world" role="img" aria-label="巷口小馆像素街景"></canvas><canvas id="worldLife" aria-hidden="true"></canvas><div class="world-hotspots" id="worldHotspots"><button class="world-detail cat-detail" data-world-detail="cat" aria-label="摸摸橘猫" title="摸摸橘猫"><span></span></button><button class="world-detail bell-detail" data-world-detail="bell" aria-label="轻拨风铃" title="轻拨风铃"><span></span></button><button class="world-detail florist-detail" data-world-detail="florist" aria-label="拜访小林花铺" title="拜访小林花铺"><span></span></button><button class="world-detail post-detail" data-world-detail="post" aria-label="拜访巷口邮站" title="拜访巷口邮站"><span></span></button></div></div><div class="scene-tag"><b></b><span id="openStatus">营业中</span></div><div class="scene-day" id="dayTag"></div><button class="scene-motion" id="motionButton" aria-label="暂停街景动画" title="暂停街景动画" aria-pressed="true">动景 Ⅱ</button><div id="worldSpark" aria-hidden="true"></div></div>
+   <div class="world-foot"><div class="scene-switch" aria-label="观察小馆"><button data-camera="street">门前街景</button><button data-camera="close">门前近景</button><button data-camera="home" id="floorButton">二楼方案</button></div><div class="weather" id="weather"></div></div>
+   <p class="street-caption" id="streetCaption" role="status"></p>
+   <div id="streetEvent" hidden></div>
+  </article>
+  <aside class="guest-card" id="guest"></aside>
+ </section>
+ <section id="storeSection" class="store-section"><div class="section-heading"><div class="section-title"><i class="title-icon" data-icon="hammer"></i><h2>改造我的小馆</h2></div><button class="open-studio" data-nav="shop">打开布置铺 <i data-icon="arrow"></i></button></div><div id="products" class="project-shelf"></div></section>
+ <section id="estateEditor" hidden aria-label="布置与扩建"></section>
+ <section id="menuBoard" hidden aria-label="小馆菜单"></section>
+ <section id="journal" hidden></section>
+ <footer><span><i data-icon="save"></i><span id="saved">进度自动保存</span></span><span>巷口小馆 <b>·</b> NOODLE NOOK</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="estate.js"></script><script src="menu.js"></script><script src="events.js"></script><script src="game.js"></script><script src="sprites.js"></script><script src="decorart.js"></script><script src="streetstory.js"></script><script src="streetlife.js"></script><script src="scene.js"></script><script src="art.js"></script><script src="bar.js"></script><script src="menuview.js"></script><script src="wok.js"></script><script src="kitchen.js"></script><script src="decor.js"></script><script src="eventui.js"></script><script src="app.js"></script>
+</body></html>
