@@ -6,7 +6,9 @@
 
 ## 开始游玩
 
-下载这个仓库，解压后用浏览器打开根目录的 `index.html` 即可游玩。游戏需要支持 Canvas 的现代浏览器。
+[**下载《巷口小馆》游戏 ZIP**](https://github.com/troyremix/noodle-nook/archive/refs/heads/main.zip)
+
+解压后，用浏览器打开根目录的 `index.html` 即可离线游玩。
 
 进度自动保存在当前浏览器中。右上角可以打开声音，街景右下角可以暂停动画。
 
