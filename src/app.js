@@ -3,6 +3,7 @@
   const $=id=>document.getElementById(id), game=window.NoodleGame;
   const icons={post:'guest-zhou',carver:'guest-lin',family:'guest-mother'};
   const estate=window.ShopEstate;
+  const signature=window.SignatureUI;
   const weatherIcon={clear:'sun',rain:'rain',cloud:'cloud'};
   const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon=n=>`<i data-icon="${n}" aria-hidden="true"></i>`;
@@ -15,6 +16,9 @@
   const views=['home','menu','shop','book'];
   let view=views.includes(location.hash.slice(1))?location.hash.slice(1):'home', modal=null, timer=0, sound=false, audioCtx;
   let camera='street', studioOptions={},motion=true;
+  const boardPin=document.createElement('button');
+  boardPin.className='sig-street-pin';boardPin.dataset.sign='board';boardPin.hidden=true;
+  $('worldHotspots').append(boardPin);
   try{sound=localStorage.getItem('noodlenook.sound')==='on';motion=localStorage.getItem('noodlenook.motion')!=='off'}catch{}
   const tone=(hz,at,duration,type='sine',volume=.045)=>{
     if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+at;
@@ -72,7 +76,7 @@
       if(s.order?.topping)out+=`<div class="guest-meal-art" aria-hidden="true"><canvas class="guest-bowl"></canvas>${s.order.drink?'<canvas class="guest-drink"></canvas>':''}</div>`;
       if(s.order?.topping||s.order?.drink||s.receipt?.lines?.length){
         const listed=served&&s.receipt?.lines?s.receipt.lines.map(line=>[line.kind,line.name,line.total]):[['noodle',s.dish.name,s.dish.price],...['topping','drink'].filter(k=>s.order[k]).map(k=>[k,s.order[k].name,s.order[k].price])];
-        const labels={noodle:'面底',topping:'浇头',drink:'饮品'};
+        const labels={noodle:s.signatureOrderId?'招牌':'面底',topping:'浇头',drink:'饮品'};
         out+=`<div class="order-slip"><div class="slip-head"><span>${served?'已入账':'本桌点单'}</span><b>${served?s.lastReward:s.order.total} 枚</b></div>${listed.map(([k,n,p])=>`<div class="slip-item"><span><small>${labels[k]}</small>${html(n)}</span><span>${p} 枚</span></div>`).join('')}</div>`;
       }else{
         out+=`<div class="order">${sprite(bowl(s))}<div><small>${served?'面钱已入账':'客人点单'}</small><strong>${html(s.dish.name)}</strong></div>${money(served?s.lastReward:s.dish.price)}</div>`;
@@ -82,7 +86,7 @@
     $('guest').innerHTML=out;
     const dishArt=$('guest').querySelector('.guest-bowl');
     if(dishArt){
-      const p=served?s.receipt?.recipe:null;
+      const p=served?s.receipt?.recipe:window.HouseSpecials.find(s.houseSpecials,s.signatureOrderId)?.recipe;
       window.drawPlatedBowl(dishArt,{dish:s.guest.dishId,topping:s.order.topping.id,thickness:p?.width??s.preference.width,stock:p?.stock??s.preference.stock,oil:p?.oil??s.preference.oil,egg:p?.egg??s.upgrades.includes('stove'),cuts:p?.cuts||[]});
       const glass=$('guest').querySelector('.guest-drink');
       if(glass)window.drawMixedDrink(glass,s.order.drink.id,p?.drink);
@@ -97,12 +101,12 @@
     $('products').querySelectorAll('[data-project-art]').forEach(c=>window.drawDecorSprite(c,c.dataset.projectArt,s.estate.placements[c.dataset.projectArt]?.variant||0));
   }
   function addGrowthComparison(s){
-    if(!s.upgrades.length)return;
+    if(!s.upgrades.length&&!s.streetBoard)return;
     const panel=document.createElement('article');panel.className='journal-card growing-shop';
     panel.innerHTML=`<div class="book-heading"><h2>小馆的变化</h2><small>开张当天 ↔ 第 ${s.day} 天</small></div><div class="growth-compare" style="--split:50%"><canvas class="now" role="img" aria-label="如今的小馆"></canvas><canvas class="past" role="img" aria-label="开张时的小馆"></canvas><span class="split-line"></span><span class="compare-badge left">开张当天</span><span class="compare-badge right">现在</span><input type="range" class="growth-slider" aria-label="拖动比较开张当天与现在" min="0" max="100" value="50"></div><p class="growth-legend">左右拖动分界线，看你亲手改过的地方。</p>`;
     $('journal').firstElementChild.after(panel);
     const common={day:s.day,weather:'clear',view:'street',guest:'',evening:false};
-    drawShop(panel.querySelector('.now'),{...common,estate:s.estate,upgrades:s.upgrades,lampLit:s.lampLit});
+    drawShop(panel.querySelector('.now'),{...common,estate:s.estate,upgrades:s.upgrades,lampLit:s.lampLit,streetBoard:s.streetBoard});
     drawShop(panel.querySelector('.past'),{...common,estate:estate.get({upgrades:[]}),upgrades:[],lampLit:false});
     const slider=panel.querySelector('input');slider.addEventListener('input',()=>slider.parentElement.style.setProperty('--split',slider.value+'%'));
   }
@@ -119,9 +123,10 @@
       $('journal').firstElementChild.after(section);
     }
     addGrowthComparison(s);
+    $('journal').firstElementChild.insertAdjacentHTML('afterend',signature.journal(s));
     const storyBook=document.createElement('div');$('journal').firstElementChild.after(storyBook);
     window.StreetEventUI.book({host:storyBook,game,chime,toast,refresh:render});
-    $('journal').querySelectorAll('[data-photo]').forEach(c=>{const m=photos[+c.dataset.photo];drawShop(c,{day:m.day,weather:['clear','cloud','rain','clear','cloud','rain','clear'][(m.day-1)%7],estate:m.estate||estate.get({upgrades:m.upgrades||[]}),upgrades:m.upgrades||[],lampLit:m.lampLit,evening:m.id!=='open',guest:m.id==='open'?'post':''})})
+    $('journal').querySelectorAll('[data-photo]').forEach(c=>{const m=photos[+c.dataset.photo];drawShop(c,{day:m.day,weather:['clear','cloud','rain','clear','cloud','rain','clear'][(m.day-1)%7],estate:m.estate||estate.get({upgrades:m.upgrades||[]}),upgrades:m.upgrades||[],lampLit:m.lampLit,streetBoard:m.streetBoard,evening:m.id!=='open',guest:m.id==='open'?'post':''})})
   }
   function updateBalances(){
     const s=game.get();$('wallet').textContent=s.coins;
@@ -131,7 +136,7 @@
     const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记'}[view];
     $('dateStrip').innerHTML=`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
     document.querySelectorAll('nav [data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===view);b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')});
-    $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';
+    $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';$('signatureMenu').hidden=view!=='menu';
     if(view==='home'){
       if(camera==='home'&&!s.upgrades.includes('loft'))camera='street';
       const current=s.events?.current,withStory=current&&['offered','active'].includes(current.status);
@@ -139,6 +144,12 @@
       const atmosphere=window.StreetLife.describe(s);
       $('worldScene').classList.toggle('close-view',camera==='close');
       $('worldHotspots').hidden=camera==='home';
+      boardPin.hidden=!s.streetBoard||camera==='home';
+      $('streetSpecial').hidden=boardPin.hidden;
+      if(!boardPin.hidden){
+        boardPin.title=boardPin.ariaLabel='翻看门口的「'+s.streetBoard.name+'」';
+        $('streetSpecial').querySelector('span').textContent=s.streetBoard.name+'　·　已卖 '+s.streetBoard.sales+' 碗';
+      }
       $('world').closest('.world-card').dataset.time=atmosphere.time;
       $('streetCaption').textContent=streetCaption(s);
       const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -155,7 +166,10 @@
       window.StreetEventUI.home({host:$('streetEvent'),game,chime,toast,refresh:render});
     }
     if(view==='book')renderBook(s);
-    if(view==='menu')window.MenuBoard.render({host:$('menuBoard'),game,chime,toast});
+    if(view==='menu'){
+      $('signatureMenu').innerHTML=signature.board(s);signature.paintBoard($('signatureMenu'),s);
+      window.MenuBoard.render({host:$('menuBoard'),game,chime,toast});
+    }
     if(view==='shop'){window.DecorEditor.render({host:$('estateEditor'),game,chime,toast,onChange:updateBalances,...studioOptions});studioOptions={}}
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';paintAssets(document.querySelector('main'));
   }
@@ -188,8 +202,8 @@
     const heading=$('dialog-title');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
   }
   function displayNumber(n,d=1){return Number(n.toFixed(d)).toString()}
-  function mealName(r){const top=r.lines?.find(l=>l.kind==='topping');return top?top.name+' · '+(r.lines.find(l=>l.kind==='noodle')?.name||r.dishName):r.dishName}
-  function finishKitchen(r,historic=false){
+  function mealName(r){if(r.signature)return r.dishName;const top=r.lines?.find(l=>l.kind==='topping');return top?top.name+' · '+(r.lines.find(l=>l.kind==='noodle')?.name||r.dishName):r.dishName}
+  function finishKitchen(r,historic=false,index=0){
     if(!r)return;
     const s=game.get(),p=r.recipe, firstLamp=!historic&&s.totalServed===1&&s.coins>=15&&!s.upgrades.includes('lamp');
     const texture=p.texture||'';
@@ -205,7 +219,7 @@
     }
     const story=!historic && s.guest.storyReply && r.kind!=='complaint'?`<p class="skinny receipt-story">${html(s.guest.storyReply)}</p>`:'';
     showDialog('receipt',dlgHead('出餐单')+`<div class="receipt-hero"><canvas id="platedReceipt" role="img" aria-label="${html(mealName(r))}的成品"></canvas>${drink?`<canvas id="receiptDrink" class="receipt-glass" role="img" aria-label="${html(drink.name)}"></canvas>`:''}<span class="stamp ${html(r.kind)}">${html(r.title)}</span></div>
-      <div class="receipt-name"><div><small>第 ${r.day} 天 · ${html(r.guestName)}的点单</small><h3>${html(mealName(r))}</h3></div><span>${html(texture)}</span></div>
+      <div class="receipt-name"><div><small>第 ${r.day} 天 · ${html(r.guestName)}的点单</small><h3>${html(mealName(r))}</h3></div><span>${html(texture)}</span></div>${signature.receipt(s,r,index)}
       <p class="speech">${html(r.comment)}</p>${story}
       <dl class="recipe-spec">${metrics.map(([label,v])=>`<div><dt>${label}</dt><dd>${html(v)}</dd></div>`).join('')}</dl>${recorded.length?`<details class="batch-details"><summary>查看这桌的炒制与调饮记录</summary>${recorded.map(v=>`<p>${html(v)}</p>`).join('')}</details>`:''}${breakdown}
       <div class="receipt-sum"><span>${html(accounting)}</span><b>实收 ${r.total} 枚</b></div>${window.StreetEventUI.receipt(r)}
@@ -214,7 +228,15 @@
     if(drink)window.drawMixedDrink($('receiptDrink'),drink.id,p.drink);
   }
   function help(){
-    showDialog('help',dlgHead('小馆怎么玩')+`<ol class="guide-list"><li><b>接单切面。</b>看客人的口味，在面皮上拖动下刀。刀距决定粗细，宽面需要多煮一会儿。捞出面后，自行搭配盐、葱油、原汤和清水。</li><li><b>炒一份浇头。</b>在炒锅按顺序下料，调火、翻锅，看准熟度收锅。面锅和炒锅可以同时开，也可以分开做。</li><li><b>调一杯饮品。</b>按住原料控制倒入量，加冰后照配方搅拌或摇匀。面、浇头和饮品各自计价，每项都可能得到打赏或投诉。</li><li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li><li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li><li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol><p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
+    showDialog('help',dlgHead('小馆怎么玩')+`<ol class="guide-list">
+      <li><b>接单切面。</b>看客人的口味，在面皮上拖动下刀。刀距决定粗细，宽面需要多煮一会儿。捞出面后，自行搭配盐、葱油、原汤和清水。</li>
+      <li><b>炒一份浇头。</b>在炒锅按顺序下料，调火、翻锅，看准熟度收锅。面锅和炒锅可以同时开，也可以分开做。</li>
+      <li><b>调一杯饮品。</b>按住原料控制倒入量，加冰后照配方搅拌或摇匀。面、浇头和饮品各自计价，每项都可能得到打赏或投诉。</li>
+      <li><b>做自己的招牌。</b>在出餐单上选「把这碗写成招牌」，起名挂牌。明天第一桌会照着菜名点单，配方夹在后厨。卖满十碗可以挂上周伯的手写菜牌。</li>
+      <li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li>
+      <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
+      <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
+      <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
   }
   function ending(){
     const s=game.get();showDialog('ending',dlgHead('小馆的第一个星期')+`<canvas id="endArt" class="album-art" aria-label="第一周的小馆"></canvas><p class="end-blurb">${html(s.album.find(m=>m.id==='first-week')?.text||s.dayNote)}</p><div class="summary-row"><span>端出的热面</span><b>${s.totalServed} 碗</b></div><div class="summary-row"><span>亲手添置的物件</span><b>${s.upgrades.length} 件</b></div><div class="modal-actions">${button('翻开手记','openBook','book','secondary')}${button('继续经营','continue')}</div>`);scene($('endArt'),s)
@@ -229,7 +251,40 @@
       const r=change(action);if(!r.ok)return;if($('dialog').open)close();chime(action==='next'?'tap':'day');render();if(r.state.phase==='ending')ending();else if(action!=='next')celebrate('第 '+r.state.day+' 天 · 开门啦');return
     }
   }
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-click],[data-nav],[data-project],[data-camera],[data-neighbors],[data-estate-room],[data-history],[data-world-detail],#sound,#motionButton');if(!t)return;
+  function revealBoard(message){
+    if($('dialog').open)close();
+    camera='street';go('home');chime('light');toast(message);
+  }
+  function openSignature(action,id){
+    const s=game.get(),card=window.HouseSpecials.find(s.houseSpecials,action==='board'?s.houseSpecials.activeId:id);
+    if(action==='choose'){showDialog('signature',dlgHead('从出餐单挑一碗')+signature.choose(s));return}
+    if(action==='write'){
+      const r=s.receipts[id];if(!r)return;
+      const saved=window.HouseSpecials.find(s.houseSpecials,signature.recordId(s,r,id));
+      if(saved){openSignature('card',saved.id);return}
+      showDialog('signature',dlgHead('把这碗写成招牌')+signature.editor(s,id));
+      signature.bowl($('dialogBody').querySelector('.sig-paper-bowl'),r.dishId,r.recipe);
+      $('dialog').scrollTop=0;$('signatureName').focus({preventScroll:true});return;
+    }
+    if(!card)return;
+    if(action==='first'){finishKitchen(card.firstReceipt,true,-1);return}
+    if(action==='post'||action==='hang'){
+      const result=change(action==='post'?'postSpecial':'hangPlaque',card.id);
+      if(result.ok)revealBoard(result.message);return;
+    }
+    showDialog('signature',dlgHead('招牌手记')+signature.cardView(s,card));
+    signature.bowl($('dialogBody').querySelector('.sig-paper-bowl'),card.dishId,card.recipe);
+    $('dialog').scrollTop=0;
+  }
+  document.addEventListener('submit',e=>{
+    if(e.target.id!=='signatureForm')return;
+    e.preventDefault();
+    const result=game.act('writeSpecial',{index:Number(e.target.dataset.index),name:$('signatureName').value});
+    if(!result.ok){e.target.querySelector('.sig-error').textContent=result.message;$('signatureName').focus();return}
+    revealBoard(result.message);
+  });
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-click],[data-nav],[data-project],[data-camera],[data-neighbors],[data-estate-room],[data-history],[data-world-detail],[data-sign],#sound,#motionButton');if(!t)return;
+    if(t.dataset.sign){openSignature(t.dataset.sign,Number(t.dataset.id));return}
     if(t.id==='motionButton'){motion=!motion;try{localStorage.setItem('noodlenook.motion',motion?'on':'off')}catch{}render();return}
     if(t.dataset.worldDetail){
       const kind=t.dataset.worldDetail;
@@ -245,7 +300,7 @@
     if(t.dataset.camera){if(t.dataset.camera==='home'&&!game.get().upgrades.includes('loft')){openStudio({initialItem:'loft'});return}camera=t.dataset.camera;render();return}
     if(t.hasAttribute('data-neighbors')){openStudio({initialTab:'neighbors'});return}
     if(t.dataset.estateRoom){openStudio({initialTab:'home',initialView:'home'});return}
-    if(t.dataset.history!==undefined){finishKitchen(game.get().receipts[Number(t.dataset.history)],true);return}handle(t.dataset.click)
+    if(t.dataset.history!==undefined){const i=Number(t.dataset.history);finishKitchen(game.get().receipts[i],true,i);return}handle(t.dataset.click)
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)window.StreetLife.stop();else if(view==='home'&&!$('dialog').open)scene($('world'),game.get(),camera)});
   window.addEventListener('pagehide',()=>window.StreetLife.stop());

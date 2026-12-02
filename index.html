@@ -325,6 +325,64 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
 @media(prefers-reduced-motion:reduce){.world-scene{transition:none}}
 
 </style>
+<style>
+.sig-board {
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px;
+  margin:0 0 20px; padding:24px clamp(18px,3vw,38px); overflow:hidden;
+  color:#fff4cf; background:#284b43; border:5px solid #aa7951; border-radius:5px;
+  box-shadow:inset 0 0 0 1px #e0ba80, inset 0 0 0 5px #355b50, 0 3px 0 #67564130;
+}
+.sig-board-body {position:relative;z-index:1;min-width:0}
+.sig-kicker {display:block;font-size:.85rem;letter-spacing:.12em;font-weight:700;color:#785939}
+.sig-board .sig-kicker {color:#edcc8b}
+.sig-board h2,.sig-paper h3 {margin:.12em 0;font:700 clamp(24px,3vw,36px)/1.4 "KaiTi","STKaiti","Microsoft YaHei",serif;overflow-wrap:anywhere}
+.sig-board p {color:#e3e8d6}
+.sig-board .sig-chalk-count {margin-top:6px;color:#f4d58c;font-size:.88rem}
+.sig-board-bowl {width:clamp(120px,26%,270px);max-height:145px;object-fit:cover;image-rendering:pixelated;border:2px solid #d6bc89;border-radius:3px;transform:rotate(-2deg)}
+.sig-blank-mark {flex:none;margin:0 4%;border:3px double #d0c19475;color:#e1d1a475;font:700 clamp(28px,5vw,55px)/1.25 "KaiTi",serif;padding:0 .18em;transform:rotate(-7deg)}
+.sig-actions,.sig-receipt-action {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sig-board .sig-actions {margin-bottom:0}
+.sig-btn {border:1px solid #a7ad95;border-radius:4px;background:#f6f4e7;color:#3b543f;padding:7px 13px;font-size:.9rem;font-weight:700}
+.sig-btn.main {border-color:#3b5e4b;background:#40654e;color:#fffae6}
+.sig-board .sig-btn {border-color:#adb59a;background:#2a5148;color:#faf2d5}
+.sig-board .sig-btn.main {background:#f2d99e;color:#384638;border-color:#f2d99e}
+.sig-btn:hover,.sig-choice:hover {filter:brightness(.95)}
+.sig-shelf,.sig-reference {padding:9px 14px;background:#f3f0df;border:1px solid #d4cdb7;border-radius:5px;margin:0 0 14px}
+.sig-shelf summary,.sig-reference summary {cursor:pointer;color:#39543f;font-size:.92rem;font-weight:700}
+.sig-shelf>div,.sig-journal-row,.sig-milestone,.sig-sale {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.sig-paper {position:relative;min-height:94px;overflow:hidden;margin:12px 0;padding:14px 34% 14px 16px;background:#efe4c9;border-block:1px solid #ceb995}
+.sig-paper h3 {font-size:1.45rem;color:#403e31}.sig-paper p,.sig-detail,.sig-shelf small,.sig-journal-row small {font-size:.88rem;color:#5b6553}
+.sig-paper-bowl {position:absolute;right:8px;top:50%;transform:translateY(-50%) rotate(-3deg);width:29%;max-height:87%;object-fit:cover;border:2px solid #d1b681;border-radius:4px;image-rendering:pixelated}
+.sig-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin:12px 0}
+.sig-facts dt {font-size:.82rem;color:#66705d}.sig-facts dd {margin:0;color:#354635;font-size:.95rem;font-weight:700}
+.sig-detail {margin:7px 0 10px;line-height:1.6}
+.sig-name {display:flex;align-items:baseline;gap:8px;margin:16px 0 5px;font-weight:700}
+.sig-name small {font-size:.8rem;font-weight:400;color:#66705d}
+#signatureName {width:100%;border:1px solid #899980;border-radius:4px;background:#fffcf4;color:#263c2c;font:inherit;padding:9px 12px}
+#signatureName:focus-visible {outline:2px solid #477454;outline-offset:2px}
+.sig-error {color:#9d4531}.sig-error:not(:empty){margin-bottom:8px}
+.sig-milestone,.sig-sale {border-block:1px dashed #c6bda4;color:#455b43;font-size:.9rem;flex-wrap:wrap}
+.sig-sale {justify-content:flex-start;margin:8px 0 12px}.sig-sale p{font-size:.85rem}
+.sig-seal {display:inline-grid;place-items:center;min-width:37px;height:36px;border:3px double #a65a42;color:#9b4c35;transform:rotate(-6deg);font:700 1rem "KaiTi",serif}
+.sig-journal-row+.sig-journal-row {border-top:1px dashed #c8c6b3}
+.sig-journal-row small,.sig-choice small {display:block}
+.sig-journal-row>div:last-child {display:flex;gap:6px;flex-wrap:wrap}
+.sig-choices {display:grid;gap:7px;margin:12px 0}
+.sig-choice {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #d0c8b1;border-radius:4px;background:#f5f0df;text-align:left}
+.sig-choice small,.sig-choice em {font-size:.84rem;color:#53654f}.sig-choice em {font-style:normal;white-space:nowrap}
+.sig-street-link {display:flex;align-items:center;gap:9px;width:100%;padding:6px 12px;text-align:left;color:#f5ebcd;background:#36564b;font-size:.88rem}
+.sig-street-link b {color:#f2d49b}.sig-street-link:hover span {text-decoration:underline}
+.sig-street-pin {position:absolute;left:57.3%;top:69.3%;width:12.6%;height:18.2%;background:transparent;border:1px solid transparent;border-radius:4px}
+.sig-street-pin:hover,.sig-street-pin:focus-visible {border:2px dotted #ffebac;background:#fff0bb16;outline:0}
+.sig-street-link[hidden],.sig-street-pin[hidden] {display:none}
+.sig-reference {margin:6px 0}.sig-reference .sig-detail {margin-bottom:2px}
+@media(max-width:560px){
+  .sig-board {padding:15px 13px;gap:8px}.sig-board-bowl {width:24%;min-width:60px}
+  .sig-board h2 {font-size:1.5rem}.sig-facts {gap:6px}.sig-journal-row {flex-wrap:wrap}
+  .sig-btn {padding:7px 10px}
+}
+
+</style>
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -342,6 +400,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
  <section id="home" class="board" aria-label="今日营业">
   <article class="world-card"><div class="world-frame"><div class="world-scene" id="worldScene"><canvas id="world" role="img" aria-label="巷口小馆像素街景"></canvas><canvas id="worldLife" aria-hidden="true"></canvas><div class="world-hotspots" id="worldHotspots"><button class="world-detail cat-detail" data-world-detail="cat" aria-label="摸摸橘猫" title="摸摸橘猫"><span></span></button><button class="world-detail bell-detail" data-world-detail="bell" aria-label="轻拨风铃" title="轻拨风铃"><span></span></button><button class="world-detail florist-detail" data-world-detail="florist" aria-label="拜访小林花铺" title="拜访小林花铺"><span></span></button><button class="world-detail post-detail" data-world-detail="post" aria-label="拜访巷口邮站" title="拜访巷口邮站"><span></span></button></div></div><div class="scene-tag"><b></b><span id="openStatus">营业中</span></div><div class="scene-day" id="dayTag"></div><button class="scene-motion" id="motionButton" aria-label="暂停街景动画" title="暂停街景动画" aria-pressed="true">动景 Ⅱ</button><div id="worldSpark" aria-hidden="true"></div></div>
    <div class="world-foot"><div class="scene-switch" aria-label="观察小馆"><button data-camera="street">门前街景</button><button data-camera="close">门前近景</button><button data-camera="home" id="floorButton">二楼方案</button></div><div class="weather" id="weather"></div></div>
+   <button id="streetSpecial" class="sig-street-link" data-sign="board" hidden><b>门前招牌</b><span></span></button>
    <p class="street-caption" id="streetCaption" role="status"></p>
    <div id="streetEvent" hidden></div>
   </article>
@@ -349,6 +408,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
  </section>
  <section id="storeSection" class="store-section"><div class="section-heading"><div class="section-title"><i class="title-icon" data-icon="hammer"></i><h2>改造我的小馆</h2></div><button class="open-studio" data-nav="shop">打开布置铺 <i data-icon="arrow"></i></button></div><div id="products" class="project-shelf"></div></section>
  <section id="estateEditor" hidden aria-label="布置与扩建"></section>
+ <section id="signatureMenu" hidden aria-label="我的招牌面"></section>
  <section id="menuBoard" hidden aria-label="小馆菜单"></section>
  <section id="journal" hidden></section>
  <footer><span><i data-icon="save"></i><span id="saved">进度自动保存</span></span><span>巷口小馆 <b>·</b> NOODLE NOOK</span></footer>
@@ -592,8 +652,16 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     const eligible=suggested && (!suggested.alcohol || guest.id==='carver');
     return {topping:state.recommendations.topping||sideCycle[guest.id][d%4],drink:eligible?suggested.id:drinkCycle[guest.id][d%4]};
   }
-  function describe(ids,basePrice){
-    const topping=toppingIds.get(ids?.topping)||null,drink=drinkIds.get(ids?.drink)||null;
+  function toppingFor(id,saved){
+    const base=toppingIds.get(id);
+    if(!base || saved?.id!==id)return base;
+    const ingredients=saved.ingredients.map(key=>base.ingredients.find(item=>item.id===key));
+    return {...base,ingredients,signature:true,targetDose:saved.dose,heat:Math.round(saved.heat),
+      averageHeat:saved.heat,tosses:saved.tosses,secondAt:saved.secondAt,
+      note:'按招牌手记，先下'+ingredients[0].name+'，再放'+ingredients[1].name+'。原锅炒了 '+saved.elapsed+' 秒，翻了 '+saved.tosses+' 铲。'};
+  }
+  function describe(ids,basePrice,saved){
+    const topping=toppingFor(ids?.topping,saved)||null,drink=drinkIds.get(ids?.drink)||null;
     return {topping:topping?copy(topping):null,drink:drink?copy(drink):null,total:basePrice+(topping?.price||0)+(drink?.price||0)};
   }
   function reward(recipe,kind,score,comment){
@@ -608,7 +676,9 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   }
   function wokResult(w,r){
     const spent=w.dose/r.targetDose;
-    const wrongHeat=w.heatTime.reduce((v,sec,i)=>v+sec*Math.abs(i+1-r.heat),0)/Math.max(.01,w.elapsed);
+    const averageHeat=w.heatTime.reduce((v,sec,i)=>v+sec*(i+1),0)/w.elapsed;
+    const wrongHeat=r.signature?Math.abs(averageHeat-r.averageHeat):
+      w.heatTime.reduce((v,sec,i)=>v+sec*Math.abs(i+1-r.heat),0)/w.elapsed;
     const second=w.addedAt[1]/r.targetDose;
     const windows=new Set(w.tossAt.map(t=>clamp(Math.floor(t/r.targetDose*r.tosses),0,r.tosses-1))).size;
     const mistimed=second<r.secondAt?'配菜下得偏早，等锅里第一样食材炒香再放。':'配菜入锅稍晚，下次给它多留一点时间。';
@@ -617,14 +687,16 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       {loss:w.ingredients[0]===r.ingredients[0].id?0:14,text:'先炒'+r.ingredients[0].name+'，再下'+r.ingredients[1].name+'，口感会更好。'},
       {loss:Math.min(11,Math.max(0,Math.abs(second-r.secondAt)-.18)*26),text:mistimed},
       {loss:Math.min(13,Math.max(0,wrongHeat-.45)*8),text:'用'+r.heat+'档火来炒，锅香会更合适。'},
-      {loss:Math.min(26,Math.max(0,r.tosses-windows)*4+Math.max(0,r.tosses-w.tosses)*4+Math.max(0,w.tosses-r.tosses-2)*2),
+      {loss:r.signature?Math.min(26,Math.max(0,Math.abs(w.tosses-r.tosses)-1)*4):
+        Math.min(26,Math.max(0,r.tosses-windows)*4+Math.max(0,r.tosses-w.tosses)*4+Math.max(0,w.tosses-r.tosses-2)*2),
        text:w.tosses>r.tosses+2?'翻得太勤了，给食材留点贴锅上色的时间。':'把几次翻锅分散在炒制过程中，浇头受热会更匀。'}
     ];
     let score=100-errors.reduce((v,e)=>v+e.loss,0);
     if(spent<.45||spent>1.9)score=Math.min(45,score);
     score=Math.round(score);
     const comment=score>=82?r.name+'的锅气正好，口感也恰到好处。':rank(errors).text;
-    return {...reward(r,'topping',score,comment),recipe:{ingredients:[...w.ingredients],elapsed:round(w.elapsed,1),dose:w.dose,tosses:w.tosses,heat:round(w.heatTime.reduce((v,s,i)=>v+s*(i+1),0)/Math.max(.01,w.elapsed),1)}};
+    return {...reward(r,'topping',score,comment),recipe:{ingredients:[...w.ingredients],elapsed:round(w.elapsed,1),dose:w.dose,
+      secondAt:round(w.addedAt[1]/w.dose,3),tosses:w.tosses,heat:round(averageHeat,1)}};
   }
   function barResult(b,r){
     const errors=r.components.map(c=>({loss:Math.min(30,Math.max(0,Math.abs((b.volumes[c.id]||0)-c.ml)-5)*.8),
@@ -636,7 +708,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   }
   const ok=(message='')=>({ok:true,message});
   const no=message=>({ok:false,message});
-  function act(state,action,param){
+  function act(state,action,param,saved){
     if(action==='recommend'){
       const key=param?.kind,ids=key==='drink'?drinkIds:key==='topping'?toppingIds:null;
       if(!ids||!param||param.id!==null&&!ids.has(param.id))return no('请选择菜单上的品项。');
@@ -645,7 +717,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }
     if(state.phase!=='cooking')return no('先接下客人的点单。');
     if(action.startsWith('wok')){
-      const w=state.wok,r=toppingIds.get(state.menuTicket?.topping);
+      const w=state.wok,r=toppingFor(state.menuTicket?.topping,saved);
       if(!r)return no('这张小票没有点浇头。');
       if(w.ready)return no('这份浇头已经出锅。');
       switch(action){
@@ -702,14 +774,14 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }
     return ok();
   }
-  function restore(record,state,guest){
+  function restore(record,state,guest,saved){
     state.recommendations={topping:toppingIds.has(record.recommendations?.topping)?record.recommendations.topping:null,
       drink:drinkIds.has(record.recommendations?.drink)?record.recommendations.drink:null};
     state.menuTicket=null;
     if(state.phase==='order')return;
     // Previously accepted plain-noodle orders keep the original ticket across an upgrade.
     const old=record.menuTicket||{};
-    const t=toppingIds.get(old.topping),d=drinkIds.get(old.drink);
+    const t=toppingFor(old.topping,saved),d=drinkIds.get(old.drink);
     state.menuTicket={topping:t?.id||null,drink:d&&(!d.alcohol||guest==='carver')?d.id:null};
     if(t && record.wok){
       const w=freshWok(),past=record.wok;
@@ -871,6 +943,13 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }
     return '';
   }
+  function conflicts(q,recipe){
+    if(q?.status!=='active'||!recipe)return false;
+    const topping=request(q)?.topping;
+    if(topping&&topping!==(recipe.topping?.id||null))return true;
+    if(q.id==='radio'&&recipe.cuts.length)return recipe.cuts.length<4||Math.max(...recipe.cuts)-Math.min(...recipe.cuts)>.30001;
+    return q.id==='raincoat'&&(recipe.stock<60||recipe.salt>2.5);
+  }
   function counts(q,r){
     const t=r.recipe.topping,d=r.recipe.drink;
     switch(q.id){
@@ -884,12 +963,14 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     return false;
   }
   // The kitchen advances a commission once, after the entire table has been booked.
-  function settle(state,receipt){
+  function settle(state,receipt,specialRecipe){
     const l=state.eventLedger,q=l.current;
     if(!q||terminal.has(q.status))return;
     if(q.status==='offered'){if(q.deadline<=state.totalServed)end(state,'expired');return}
     const story=byId.get(q.id);
     const advanced=Boolean(counts(q,receipt));
+    const deferred=!advanced&&conflicts(q,specialRecipe);
+    if(deferred){q.deadline++;q.deadlineSlot++}
     if(advanced)q.progress++;
     let reward=0,souvenir=null;
     if(q.progress>=story.target){
@@ -900,9 +981,118 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       end(state,'completed');
     }else if(q.deadline<=state.totalServed){end(state,'expired')}
     receipt.event={id:q.id,title:story.title,status:q.status,progress:q.progress,target:story.target,
-      reward,souvenir,remaining:Math.max(0,q.deadline-state.totalServed),day:state.day,advanced};
+      reward,souvenir,remaining:Math.max(0,q.deadline-state.totalServed),day:state.day,advanced,deferred};
   }
-  window.StreetEvents={empty,arrive,view,restore,respond,request,orderRemark,settle};
+  window.StreetEvents={empty,arrive,view,restore,respond,request,orderRemark,conflicts,settle};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+
+  const plaqueSales = 10;
+  const empty = () => ({cards:[], activeId:null, postedDay:0, plaqueId:null});
+  const find = (board,id) => board.cards.find(card => card.id === id);
+  const positive = n => Number.isSafeInteger(n) && n > 0;
+  const inRange = (n,low,high) => Number.isFinite(n) && n >= low && n <= high;
+  const nameOf = text => typeof text === 'string' ? text.trim().replace(/\s+/gu,' ') : '';
+  const validName = name => name.length > 0 && Array.from(name).length <= 12 && !/[\u0000-\u001f\u007f]/u.test(name);
+  const ok = message => ({ok:true,message});
+  const fail = message => ({ok:false,message});
+
+  // Keep culinary measurements only. The drink on the original ticket is a separate order.
+  function recipeFrom(source) {
+    if (!source || !inRange(source.width,.8,5) || !inRange(source.elapsed,1,120) ||
+        !inRange(source.dose,.5,181) || !inRange(source.heat,1,5) ||
+        !inRange(source.stock,0,100) || !inRange(source.salt,0,6) || !inRange(source.oil,0,10)) return null;
+    const {width,elapsed,dose,heat,stock,salt,oil} = source;
+    const cuts = Array.isArray(source.cuts) ? source.cuts.filter(v => inRange(v,.8,5)).slice(0,12) : [];
+    const heatSeconds = Array.isArray(source.heatSeconds) && source.heatSeconds.length === 5 &&
+      source.heatSeconds.every(v => inRange(v,0,120)) ? source.heatSeconds.slice() : null;
+    const texture = ['夹生','偏硬','偏筋道','适中','偏软','软烂'].includes(source.texture) ? source.texture : '适中';
+    const recipe = {width,elapsed,dose,heat,stock,salt,oil,texture,cuts,heatSeconds,egg:source.egg===true,topping:null};
+    const t = source.topping;
+    if (t) {
+      const base = window.NoodleMenu.toppings.find(item => item.id === t.id);
+      if (!base || !inRange(t.elapsed,1,120) || !inRange(t.heat,1,5) || !inRange(t.dose,.5,193) ||
+          !Number.isInteger(t.tosses) || !inRange(t.tosses,0,40)) return null;
+      const order = Array.isArray(t.ingredients) ? t.ingredients : [];
+      const ingredients = order.length === 2 && new Set(order).size === 2 &&
+        order.every(id => base.ingredients.some(i => i.id === id)) ? order.slice() : base.ingredients.map(i => i.id);
+      recipe.topping = {id:t.id,elapsed:t.elapsed,heat:t.heat,dose:t.dose,tosses:t.tosses,ingredients,
+        secondAt:inRange(t.secondAt,0,1) ? t.secondAt : base.secondAt};
+    }
+    return recipe;
+  }
+
+  function restore(state,record,restoreReceipt) {
+    const board = state.houseSpecials = empty(), saved = record.houseSpecials;
+    state.signatureOrderId = null;
+    if (!Array.isArray(saved?.cards)) return;
+    for (const item of saved.cards) {
+      if (!item || !positive(item.id) || find(board,item.id) ||
+          !['scallion','broth'].includes(item.dishId) || !validName(nameOf(item.name))) continue;
+      const recipe = recipeFrom(item.recipe);
+      if (!recipe) continue;
+      const sales = Number.isSafeInteger(item.sales) && item.sales >= 0 ? item.sales : 0;
+      board.cards.push({id:item.id,name:nameOf(item.name),dishId:item.dishId,
+        originGuest:['post','carver','family'].includes(item.originGuest) ? item.originGuest : null,
+        recipe,sales,firstReceipt:sales ? restoreReceipt(item.firstReceipt) : null});
+    }
+    if (find(board,saved.activeId)) {
+      board.activeId = saved.activeId;
+      board.postedDay = inRange(saved.postedDay,1,state.day) && Number.isInteger(saved.postedDay) ? saved.postedDay : state.day;
+    }
+    if (find(board,saved.plaqueId)?.sales >= plaqueSales) board.plaqueId = saved.plaqueId;
+    if (find(board,record.signatureOrderId)) state.signatureOrderId = record.signatureOrderId;
+  }
+
+  function post(state,card) {
+    const board = state.houseSpecials;
+    if (board.activeId !== card.id) { board.activeId = card.id; board.postedDay = state.day; }
+    return ok('「'+card.name+'」已写上门口黑板。');
+  }
+  function write(state,input) {
+    if (!input || !Number.isInteger(input.index) || input.index < 0) return fail('请先选一张出餐单。');
+    const receipt = state.receipts[input.index], name = nameOf(input.name);
+    if (!receipt || receipt.signature) return fail('请从最近出餐里挑一碗自己的做法。');
+    if (!validName(name)) return fail('请给这碗面起一个 1 至 12 个字的名字。');
+    const id = receipt.saleNumber || state.totalServed - input.index;
+    const board = state.houseSpecials;
+    let card = find(board,id);
+    if (!card) {
+      const recipe = recipeFrom(receipt.recipe);
+      if (!positive(id) || !recipe) return fail('这张旧小票的配方不全，可以选另一碗。');
+      card = {id,name,dishId:receipt.dishId,originGuest:receipt.guestId,recipe,sales:0,firstReceipt:null};
+      board.cards.push(card);
+    }
+    return post(state,card);
+  }
+  function act(state,action,param) {
+    if (action === 'writeSpecial') return write(state,param);
+    const board = state.houseSpecials, card = find(board,param);
+    if (!card) return fail('手记里还没有这张配方。');
+    if (action === 'postSpecial') return post(state,card);
+    if (card.sales < plaqueSales) return fail('卖出十碗后，周伯会送来手写菜牌。');
+    board.plaqueId = card.id;
+    return ok('周伯写的「'+card.name+'」挂上了门楣。');
+  }
+  function nextOrder(state) {
+    const board = state.houseSpecials, card = find(board,board.activeId);
+    // Reserve at arrival. Later board changes cannot rewrite a visitor's ticket.
+    const returning = state.servedToday === 0 || (state.servedToday === 2 && card?.sales >= 3);
+    state.signatureOrderId = card && state.day > board.postedDay && returning ? card.id : null;
+  }
+  function street(board) {
+    const active = find(board,board.activeId), plaque = find(board,board.plaqueId);
+    return active ? {name:active.name,sales:active.sales,plaque:plaque?.name || ''} : null;
+  }
+  function settle(card,receipt) {
+    card.sales++;
+    receipt.signature = {id:card.id,name:card.name,sales:card.sales,first:card.sales===1,awarded:card.sales===plaqueSales};
+    if (card.sales === 1) card.firstReceipt = JSON.parse(JSON.stringify(receipt));
+  }
+  window.HouseSpecials = {empty,find,restore,act,nextOrder,street,settle,plaqueSales};
 })();
 
 </script><script>
@@ -914,6 +1104,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   const estate = window.ShopEstate;
   const menu = window.NoodleMenu;
   const events = window.StreetEvents;
+  const specials = window.HouseSpecials;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -978,6 +1169,11 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   }
   function meanCut(cuts) { return cuts.length ? round(cuts.reduce((a,b)=>a+b,0)/cuts.length,2) : 2.5; }
   function preference(guest, width) {
+    if(guest.signatureId){
+      const card=specials.find(state.houseSpecials,guest.signatureId),r=card.recipe;
+      return {width:r.width,texture:r.texture,heat:r.heat,salt:r.salt,oil:r.oil,stock:r.stock,idealDose:r.dose,
+        note:'照黑板上的做法来。面宽 '+r.width+' 毫米，平均 '+r.heat+' 档火，煮约 '+r.elapsed+' 秒。'};
+    }
     const p = {...palates[guest.id]};
     if (guest.dishId === 'broth' && guest.id === 'post') p.oil=4;
     if (guest.dishId === 'scallion' && guest.id === 'carver') p.oil=3;
@@ -1019,6 +1215,9 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   }
   function restoreReceipt(record) {
     if(!validReceipt(record))return null;
+    const special=record.signature;
+    if(special&&(!Number.isSafeInteger(special.id)||special.id<1||typeof special.name!=='string'||
+      !Number.isSafeInteger(special.sales)||special.sales<1))delete record.signature;
     if(record.lines===undefined) {
       delete record.recipe.topping;delete record.recipe.drink;
       return record;
@@ -1041,9 +1240,11 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   function judgeBowl(guest,dish,k) {
     const target=preference(guest,k.width), ratio=k.dose/target.idealDose;
     const flame=k.heatSeconds.reduce((sum,t,i)=>sum+t*(i+1),0)/k.elapsed;
-    const flameError=k.heatSeconds.reduce((sum,t,i)=>sum+t*Math.abs(i+1-target.heat),0)/k.elapsed;
+    const flameError=guest.signatureId?Math.abs(flame-target.heat):k.heatSeconds.reduce((sum,t,i)=>sum+t*Math.abs(i+1-target.heat),0)/k.elapsed;
     const widths=k.cuts;
     const spread=Math.sqrt(widths.reduce((sum,w)=>sum+(w-k.width)**2,0)/widths.length);
+    const original=guest.signatureId?specials.find(state.houseSpecials,guest.signatureId).recipe:null;
+    const targetSpread=original?.cuts.length?Math.sqrt(original.cuts.reduce((sum,w)=>sum+(w-original.width)**2,0)/original.cuts.length):0;
     const stockName=dish.id==='scallion'?'拌汁':'汤底';
     const taste=[
       {weight:17,gap:Math.abs(k.width-target.width),margin:.4,range:1.35,
@@ -1065,7 +1266,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
         advice:Math.abs(flame-target.heat)<.6?'灶火一下旺、一下弱，下回试着稳在 '+target.heat+' 档。':
           flame<target.heat?'灶火太温了些，下回把火开旺一点。':'灶上滚得太急了，下回收一点火。',
         praise:'这锅火候很稳，吃得出你一直在看着。'},
-      {weight:5,gap:spread,margin:.45,range:.85,
+      {weight:5,gap:Math.abs(spread-targetSpread),margin:.45,range:.85,
         advice:'有几根面软硬不一，下刀时把间隔留得匀一些。',praise:'这把面切得匀，根根都入味。'}
     ];
     for(const t of taste)t.miss=clamp((t.gap-t.margin)/t.range,0,1.35);
@@ -1078,6 +1279,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     const best=priority.map(i=>taste[i]).sort((a,b)=>a.miss-b.miss||a.gap/(a.range+a.margin)-b.gap/(b.range+b.margin))[0];
     let comment=kind==='complaint'?(raw||mushy?taste[1]:salty?taste[2]:strongest).advice :
       kind==='tip'?best.praise : best.praise+' '+strongest.advice;
+    if(guest.signatureId&&kind==='tip')comment='就是黑板上「'+dish.name+'」的味道。'+best.praise;
     if(kind==='tip'&&state.extraSoup)comment+=' 谢谢你多添的热汤。';
     const tip=kind==='tip'?Math.max(2,Math.round(dish.price*(score-72)/80)):0;
     const discount=kind==='complaint'?Math.max(2,Math.min(5,Math.round(dish.price*.22))):0;
@@ -1088,7 +1290,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       score,base:dish.price,tip,discount,total:dish.price+tip-discount,
       day:state.day,guestId:guest.id,guestName:guest.name,dishId:dish.id,dishName:dish.name,
       recipe:{width:k.width,elapsed:round(k.elapsed),dose:round(k.dose,2),heat:round(flame),
-        salt:k.salt,oil:k.oil,stock:k.stock,texture,cuts:[...k.cuts],cutCount:k.cuts.length,
+        salt:k.salt,oil:k.oil,stock:k.stock,texture,cuts:[...k.cuts],cutCount:k.cuts.length,heatSeconds:[...k.heatSeconds],
         egg:state.eggOrder,extraSoup:state.extraSoup}};
   }
 
@@ -1097,7 +1299,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       version: 1, day: 1, phase: 'order', step: 0, servedToday: 0,
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
-      kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),
+      kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,
       seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
@@ -1130,6 +1332,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       if(loaded.phase==='cooking')loaded.step=['cut','boil','mix'].indexOf(loaded.kitchen.stage);
       loaded.receipt=restoreReceipt(record.receipt);
       loaded.receipts=Array.isArray(record.receipts)?record.receipts.map(restoreReceipt).filter(Boolean).slice(0,6):[];
+      if(loaded.phase==='served'&&loaded.receipt&&!loaded.receipts.length)loaded.receipts.push(loaded.receipt);
       const validUpgrades = new Set(upgrades.map(item => item.id));
       loaded.upgrades = Array.isArray(record.upgrades)
         ? [...new Set(record.upgrades.filter(id => validUpgrades.has(id)))] : [];
@@ -1142,7 +1345,8 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       );
       estate.migrate(loaded,record);
       const index = ['order','cooking'].includes(loaded.phase) ? loaded.servedToday : loaded.servedToday - 1;
-      menu.restore(record,loaded,guestsByDay[(loaded.day-1)%7][index]);
+      specials.restore(loaded,record,restoreReceipt);
+      menu.restore(record,loaded,guestsByDay[(loaded.day-1)%7][index],specials.find(loaded.houseSpecials,loaded.signatureOrderId)?.recipe.topping);
       events.restore(loaded,record);
       return loaded;
     } catch { return fresh(); }
@@ -1162,7 +1366,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   function remember(id, title, text) {
     if (state.album.some(memory => memory.id === id)) return;
     const memory={ id, day: state.day, title, text, upgrades: [...state.upgrades], lampLit: state.lampLit };
-    if(id.startsWith('close-'))memory.estate=estate.get(state);
+    if(id.startsWith('close-')){memory.estate=estate.get(state);memory.streetBoard=specials.street(state.houseSpecials)}
     state.album.push(memory);
     // Keep the opening week and personal milestones when a long-running shop fills its journal.
     const extraDays = state.album.filter(m => m.day > 7 && m.id.startsWith('close-'));
@@ -1211,6 +1415,14 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }else if(id==='carver' && state.estate.neighbors.florist.day===day){
       quote='刚才多亏你帮我理花苗。给你的那束花放在门前真好看！今天想吃'+dishes[dishId].name+'。';
     }
+    const special=specials.find(state.houseSpecials,state.signatureOrderId);
+    if(special){
+      const referrer=guests[special.originGuest];
+      if(special.sales===0&&referrer&&referrer.id!==id)quote=referrer.shortName+'说你把那碗面写上黑板了。老板，我想尝尝「'+special.name+'」！';
+      else quote={post:'从邮局就惦记着呢，给我来碗「',carver:'花剪搁好了，午饭我选黑板上的「',family:'圆圆指着小黑板说：“今天想吃「'}[id]+special.name+(id==='family'?'」！”':'」。');
+      reply=special.sales===0?'客人抬头又看了一眼黑板，把这个菜名记住了。':'客人从碗边抬起头，朝黑板上的菜名笑了笑。';
+      return {...guests[id],quote,reply,dishId:special.dishId,signatureId:special.id};
+    }
     return { ...guests[id], quote, reply, dishId };
   }
   function familyTableSpot(){
@@ -1218,7 +1430,9 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     return slot==='right-seat'?'树下':slot==='porch-seat'?'门前':'窗边';
   }
   function currentTicket(guest){
-    return {...menu.ticket(state,guest),...events.request(state.eventLedger.current)};
+    const ticket={...menu.ticket(state,guest),...events.request(state.eventLedger.current)};
+    if(guest.signatureId)ticket.topping=specials.find(state.houseSpecials,guest.signatureId).recipe.topping?.id||null;
+    return ticket;
   }
   function get() {
     const guest = currentGuest();
@@ -1227,22 +1441,24 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       guest.reply=state.receipt.comment;
     }
     const dish = clone(dishes[guest.dishId]);
-    const egg = state.phase === 'order' ? has('stove') : state.eggOrder;
+    const special=specials.find(state.houseSpecials,state.signatureOrderId);
+    if(special)dish.name=special.name;
+    const egg = state.phase === 'order' ? (special?special.recipe.egg:has('stove')) : state.eggOrder;
     if (egg) {
       dish.steps[1].detail += ' 另一只灶上的煎蛋正好熟了，卧在面上。';
       dish.price += 2;
     }
-    const order = menu.describe(state.phase==='order' ? currentTicket(guest) : state.menuTicket,dish.price);
-    if (state.phase==='order' && order.drink?.alcohol) {
+    const order = menu.describe(state.phase==='order' ? currentTicket(guest) : state.menuTicket,dish.price,special?.recipe.topping);
+    if (state.phase==='order' && order.drink?.alcohol && !special) {
       guest.quote = '花店打烊啦，今天慢慢吃。老板，来碗'+dish.name+'，再给我调一杯'+order.drink.name+'吧。';
     }
     if(state.phase==='order'){
-      const remark=events.orderRemark(state.eventLedger.current);
+      const remark=events.conflicts(state.eventLedger.current,special?.recipe)?'街坊委托留给下一桌，这一桌照招牌做。':events.orderRemark(state.eventLedger.current);
       if(remark)guest.quote+=' '+remark;
     }
     return {
       ...clone(state), storageOK, guest, dish, order, events:events.view(state),weather: currentWeather(),
-      preference:preference(guest,state.kitchen.width),
+      preference:preference(guest,state.kitchen.width),streetBoard:specials.street(state.houseSpecials),
       dayTitle: state.day === 7 ? (has('table')?'我们还坐'+familyTableSpot():'小馆满一周') :
         state.day <= 7 ? dayTitles[weekIndex()] : '巷口又一天',
       dayNote: journal[weekIndex()], guestsPerDay: 3
@@ -1253,6 +1469,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     state.seatedOrder = false; state.eggOrder = false; state.lastReward = 0;
     state.kitchen=freshDough(); state.receipt=null;
     state.menuTicket=null; state.wok=menu.freshWok(); state.bar=menu.freshBar();
+    specials.nextOrder(state);
     events.arrive(state);
   }
   function openDay() {
@@ -1265,6 +1482,11 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'writeSpecial':case 'postSpecial':case 'hangPlaque': {
+        const result=specials.act(state,actionName,param);
+        if(!result.ok)return fail(result.message);
+        message=result.message;break;
+      }
       case 'eventAccept':
       case 'eventDecline': {
         const result=events.respond(state,actionName==='eventAccept');
@@ -1274,7 +1496,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       case 'recommend':
       case 'wokAdd': case 'wokHeat': case 'wokTick': case 'wokToss': case 'wokReset': case 'wokFinish':
       case 'barPour': case 'barIce': case 'barMix': case 'barReset': case 'barFinish': {
-        const result = menu.act(state,actionName,param);
+        const result = menu.act(state,actionName,param,specials.find(state.houseSpecials,state.signatureOrderId)?.recipe.topping);
         if (!result.ok) return fail(result.message);
         message=result.message;
         break;
@@ -1282,7 +1504,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       case 'accept':
         if (state.phase !== 'order') return fail('这位客人的面已经在准备了。');
         state.menuTicket=currentTicket(currentGuest());
-        state.seatedOrder = has('table'); state.eggOrder = has('stove');
+        state.seatedOrder = has('table'); state.eggOrder = specials.find(state.houseSpecials,state.signatureOrderId)?.recipe.egg ?? has('stove');
         state.phase = 'cooking'; state.kitchen=freshDough(); state.step=0;
         message = '记下点单，可以切面了。';
         break;
@@ -1335,12 +1557,14 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
         if(state.menuTicket?.drink&&!state.bar.ready)return fail('客人还点了饮品，去饮品台调好再上桌。');
         const { guest, dish } = get();
         const receipt=menu.settle(judgeBowl(guest,dish,k),state);
+        receipt.saleNumber=state.totalServed+1;
         state.receipt=receipt; state.receipts=[receipt,...state.receipts].slice(0,6);
         state.lastReward = receipt.total;
         state.servedToday += 1; state.totalServed += 1;
         state.coins += state.lastReward; state.earnedToday += state.lastReward;
         state.phase = 'served';
-        events.settle(state,receipt);
+        const special=specials.find(state.houseSpecials,state.signatureOrderId);
+        events.settle(state,receipt,special?.recipe);
         for(const line of receipt.lines) {
           if(line.kind==='noodle'||line.grade!=='tip')continue;
           const mark='mastery-'+line.kind+'-'+line.id;
@@ -1348,6 +1572,11 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
           line.firstMastery=true;
           remember(mark,'拿手'+(line.kind==='topping'?'浇头':'饮品')+' · '+line.name,
             guest.name+'第一次为这份'+line.name+'留下打赏。你把做法收进了自己的拿手食谱。');
+        }
+        if(special){
+          specials.settle(special,receipt);
+          if(receipt.signature.first)remember('signature-first-'+special.id,'「'+special.name+'」的第一张小票',guest.name+'点了这道招牌，你把开卖的第一张小票夹进了手记。');
+          if(receipt.signature.awarded)remember('signature-plaque-'+special.id,'周伯的手写菜牌','第十碗「'+special.name+'」端上桌，周伯带来一块写好菜名的木牌。');
         }
         if (state.totalServed === 1) remember('first-bowl', '第一碗手切面', '第一碗亲手切的面端上桌，第一张小票也落进了抽屉。');
         if(receipt.tip>0)remember('first-tip','第一笔打赏',guest.name+'结账时，为合口味的菜品多留了 '+receipt.tip+' 枚。');
@@ -2688,7 +2917,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }
     if(owned.has('plant')&&!modern){bushPot(107,217,1);pot(153,218,.9,true);}
     // A standing wooden menu board, angled to face the street.
-    if(!installed('sign')){
+    if(!installed('sign')&&!state.streetBoard){
     l(348,200,341,239,wood,3);l(367,200,375,238,timber,3);
     p([[347,199],[368,199],[365,233],[342,233]],'#624d3b');p([[348,201],[366,201],[363,229],[344,229]],'#ab8257');
     p([[349,203],[364,203],[361,227],[346,227]],'#52635a');label('今日',355,205,6,'#ece3bb'); bowl(355,214,.65);
@@ -2760,6 +2989,37 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }
     const event=state.events?.current;
     if(event&&['offered','active'].includes(event.status))window.StreetStoryArt?.scene(g,event.id);
+    const board=state.streetBoard;
+    if(board&&typeof board.name==='string'&&board.name){
+      // A freestanding chalkboard sits out on the paving; the earned plaque hangs under the awning.
+      const words=(text,x,y,size,width,color)=>{
+        g.save();g.font='bold '+size+'px "KaiTi","STKaiti","Microsoft YaHei",serif';
+        g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(text,x,y,width);g.restore();
+      };
+      const name=Array.from(board.name);
+      ellipse(354,255,43,3,'rgba(65,55,40,.30)');
+      l(379,208,391,253,'#574237',3);l(380,208,391,251,'#b27b4a',1);
+      l(326,246,323,256,'#614732',4);l(379,245,382,255,'#614732',4);
+      r(322,205,64,44,'#59483c');r(323,205,61,42,'#c78e53');r(325,207,57,38,'#634c39');
+      r(327,209,53,34,'#254b45');r(328,210,51,1,'#527166');r(328,241,51,1,'#162f2d');
+      r(321,204,65,3,'#e3b275');r(321,246,65,3,'#936640');
+      words('本 店 招 牌',353,214,6,43,'#f5d58c');
+      const split=name.length>6?Math.ceil(name.length/2):name.length;
+      const lines=[name.slice(0,split).join(''),name.slice(split).join('')].filter(Boolean);
+      lines.forEach((line,i)=>words(line,353,lines.length===1?226:222+i*9,lines.length===1?10:8,49,'#fff5d9'));
+      for(let i=0;i<Math.min(board.sales,10)&&board.sales<=10;i++){
+        const group=Math.floor(i/5),stroke=i%5,x=339+group*17;
+        if(stroke===4)l(x-1,237,x+11,235,'#f1cf74');else l(x+stroke*3,234,x+stroke*3,238,'#f1cf74');
+      }
+      if(board.sales>10)words('已卖 '+board.sales+' 碗',352,236,6,42,'#f1cf74');
+      r(371,237,5,4,'#c2674c');r(372,238,2,1,'#f7d9a5');
+      if(board.plaque){
+        l(302,135,302,147,'#68574a');l(363,135,363,147,'#68574a');
+        r(289,146,88,19,'#563f32');r(290,145,86,17,'#bb844e');r(292,147,82,13,'#f7d198');
+        r(293,148,80,1,'#e4b578');r(293,158,80,1,'#e4b578');
+        words(board.plaque,331,153,10,70,'#483e32');r(367,153,4,5,'#a34e3b');
+      }
+    }
     window.StreetLife.lighting(g,state);
   };
 })();
@@ -3718,6 +3978,100 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
 </script><script>
 (() => {
   'use strict';
+  const safe = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const find = (s,id) => window.HouseSpecials.find(s.houseSpecials,id);
+  const button = (label,action,id,primary=false) => '<button type="button" class="sig-btn'+(primary?' main':'')+'" data-sign="'+action+'" data-id="'+id+'">'+safe(label)+'</button>';
+  const baseName = id => window.NoodleGame.data.dishes[id]?.name || '手切面';
+  const topping = recipe => window.NoodleMenu.toppings.find(t=>t.id===recipe.topping?.id);
+  const bowlType = (dishId,r) => baseName(dishId)+(topping(r)?' · '+topping(r).name:r.egg?'':' · 素面')+(r.egg?' · 煎蛋':'');
+  const recordId = (s,r,index) => r.saleNumber || s.totalServed-index;
+  function facts(r) {
+    const fields=[['刀距',r.width+' 毫米'],['下锅',r.elapsed+' 秒'],['平均火力',r.heat+' 档'],
+      ['原汤 / 清水',r.stock+' / '+(100-r.stock)],['盐',r.salt+' 克'],['葱油',r.oil+' 毫升']];
+    const times=(r.heatSeconds||[]).map((seconds,i)=>seconds>0?(i+1)+' 档 '+Number(seconds.toFixed(1))+' 秒':'').filter(Boolean);
+    const t=topping(r),w=r.topping;
+    const ingredients=w&&t&&Array.isArray(w.ingredients)?w.ingredients.map(id=>t.ingredients.find(i=>i.id===id)?.name).filter(Boolean):[];
+    return '<dl class="sig-facts">'+fields.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+safe(v)+'</dd></div>').join('')+'</dl>'+
+      (times.length>1?'<p class="sig-detail">各档用火　'+safe(times.join('，'))+'</p>':'')+
+      (t?'<p class="sig-detail"><b>'+safe(t.name)+'</b>　'+safe(ingredients.join(' → '))+' · '+w.elapsed+' 秒 · '+w.heat+' 档 · 翻 '+w.tosses+' 铲</p>':'');
+  }
+  function bowl(canvas,dishId,r) {
+    window.drawPlatedBowl(canvas,{dish:dishId,thickness:r.width,stock:r.stock,oil:r.oil,egg:!!r.egg,cuts:r.cuts||[],
+      softness:/软|烂/.test(r.texture)?1.7:/硬|生/.test(r.texture)?.65:1,topping:r.topping?.id||null});
+  }
+  function board(s) {
+    const active=find(s,s.houseSpecials.activeId);
+    const choose=button('从出餐单挑一碗','choose','',!active);
+    const archived=s.houseSpecials.cards.filter(c=>c!==active);
+    return '<article class="sig-board"><div class="sig-board-body"><span class="sig-kicker">门前小黑板</span><h2>'+
+      (active?safe(active.name):'我的招牌面')+'</h2><p>'+(active?safe(bowlType(active.dishId,active.recipe)):'亲手做完一碗面，就能在出餐单上给它起名。')+'</p>'+
+      (active?'<p class="sig-chalk-count">已卖 '+active.sales+' 碗'+(active.sales<10?'　·　再卖 '+(10-active.sales)+' 碗得手写菜牌':'　·　周伯已题字')+'</p>':'')+
+      '<div class="sig-actions">'+(active?button('翻看招牌配方','card',active.id,true):'')+(s.receipts.some(r=>!r.signature)?choose:'')+'</div></div>'+
+      (active?'<canvas class="sig-board-bowl" aria-hidden="true"></canvas>':'<span class="sig-blank-mark" aria-hidden="true">面</span>')+'</article>'+
+      (archived.length?'<details class="sig-shelf"><summary>收好的配方 · '+archived.length+' 张</summary>'+archived.map(c=>'<div><span>'+safe(c.name)+' <small>已卖 '+c.sales+' 碗</small></span>'+button('查看配方','card',c.id)+'</div>').join('')+'</details>':'');
+  }
+  function paintBoard(host,s) {
+    const canvas=host.querySelector('.sig-board-bowl'),card=find(s,s.houseSpecials.activeId);
+    if(canvas&&card)bowl(canvas,card.dishId,card.recipe);
+  }
+  function cardView(s,card) {
+    const active=card.id===s.houseSpecials.activeId, hung=card.id===s.houseSpecials.plaqueId;
+    return '<section class="sig-paper"><span class="sig-kicker">'+(active?'门前挂牌中':'收在手记里')+'</span><h3>'+safe(card.name)+'</h3><p>'+safe(bowlType(card.dishId,card.recipe))+
+      '</p><canvas class="sig-paper-bowl" aria-hidden="true"></canvas></section>'+facts(card.recipe)+
+      '<div class="sig-milestone"><b>已卖 '+card.sales+' 碗</b><span>'+(card.sales>=10?'周伯的手写菜牌'+(hung?'已挂在门楣':'可以挂到门口'):'卖满十碗，周伯会给这道面题字。')+'</span></div>'+
+      (active?'<p class="sig-detail">'+(s.day===s.houseSpecials.postedDay?'明天开门，第一桌会照着黑板点这碗面。':'每天第一桌会来点招牌。')+'卖出三碗后，末桌也会有回头客。</p>':'')+
+      '<div class="sig-actions">'+(!active?button('挂到门口黑板','post',card.id,true):'')+
+      (card.firstReceipt?button('翻看开卖首票','first',card.id):'')+
+      (card.sales>=10&&!hung?button('挂上手写菜牌','hang',card.id,true):'')+'</div>';
+  }
+  function choose(s) {
+    const rows=s.receipts.map((r,i)=>{
+      if(r.signature)return '';
+      const card=find(s,recordId(s,r,i));
+      return '<button class="sig-choice" data-sign="'+(card?'card':'write')+'" data-id="'+(card?card.id:i)+'"><span><b>'+
+        safe(card?.name||bowlType(r.dishId,r.recipe))+'</b><small>第 '+r.day+' 天 · '+safe(r.guestName)+' · 面宽 '+r.recipe.width+' 毫米</small></span><em>'+
+        (card?'已收录':'选这碗')+'</em></button>';
+    }).join('');
+    return '<div class="sig-choices">'+(rows||'<p>做完一碗面，这里就会留下一张出餐单。</p>')+'</div>';
+  }
+  function editor(s,index) {
+    const r=s.receipts[index];
+    return '<form id="signatureForm" data-index="'+index+'"><section class="sig-paper"><span class="sig-kicker">第 '+r.day+' 天 · '+safe(r.guestName)+'尝过</span>'+
+      '<h3>'+safe(bowlType(r.dishId,r.recipe))+'</h3><canvas class="sig-paper-bowl" aria-hidden="true"></canvas></section>'+facts(r.recipe)+
+      '<label class="sig-name" for="signatureName">给这碗面起个名字 <small>最多 12 个字</small></label>'+
+      '<input id="signatureName" name="name" maxlength="24" required autocomplete="off" placeholder="比如，雨巷番茄面">'+
+      '<p class="sig-detail">'+(s.houseSpecials.activeId?'原先的招牌会收回手记，销量和首票都会保留。':'挂好后，明天开门就有人专程来点。')+'</p>'+
+      '<p class="sig-error" role="status"></p><button type="submit" class="sig-btn main">写上黑板</button></form>';
+  }
+  function receipt(s,r,index) {
+    const sale=r.signature;
+    if(sale){
+      const card=find(s,sale.id);
+      return '<div class="sig-sale"><span class="sig-seal">'+(sale.awarded?'十碗':sale.first?'首售':'招牌')+'</span><div><b>'+
+        (sale.awarded?'周伯送来了手写菜牌':sale.first?'开卖首票已夹进手记':'黑板上又添了一笔')+'</b><p>'+safe(sale.name)+' · 第 '+sale.sales+' 碗</p></div>'+
+        (card&&sale.awarded&&s.houseSpecials.plaqueId!==card.id?button('挂上菜牌','hang',card.id,true):'')+'</div>';
+    }
+    if(index<0)return '';
+    const card=find(s,recordId(s,r,index));
+    return '<div class="sig-receipt-action">'+(card?button('看这碗面的招牌手记','card',card.id):button('把这碗写成招牌','write',index,true))+'</div>';
+  }
+  function journal(s) {
+    const cards=s.houseSpecials.cards;
+    if(!cards.length)return '';
+    return '<article class="journal-card sig-journal"><div class="book-heading"><h2>招牌手记</h2><small>'+cards.length+' 张配方</small></div>'+
+      cards.map(c=>'<div class="sig-journal-row"><div><b>'+safe(c.name)+'</b><small>已卖 '+c.sales+' 碗'+(c.sales>=10?' · 周伯题字':'')+'</small></div><div>'+
+        button('配方','card',c.id)+(c.firstReceipt?button('开卖首票','first',c.id):'')+'</div></div>').join('')+'</article>';
+  }
+  function kitchen(s) {
+    const card=find(s,s.signatureOrderId);
+    return card?'<details class="sig-reference"><summary>招牌手记 · 查看原碗做法</summary>'+facts(card.recipe)+'</details>':'';
+  }
+  window.SignatureUI={board,paintBoard,cardView,choose,editor,receipt,journal,kitchen,bowl,recordId};
+})();
+
+</script><script>
+(() => {
+  'use strict';
   const W = 336, H = 172, EDGE = 88, SCALE = 31;
   const flameNames = ['','微火','小火','中火','旺火','猛火'];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -3847,9 +4201,11 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   function shell(a){
     const s=a.state,r=s.order||{};
     const errand=s.events?.current;
-    const docket=errand?.status==='active'?'<div class="nk-task-note"><b>'+esc(errand.title)+'</b><span>'+esc(errand.stepText)+'</span><small>余 '+errand.remaining+' 桌</small></div>':'';
+    const special=s.signatureOrderId?window.HouseSpecials.find(s.houseSpecials,s.signatureOrderId):null;
+    const deferred=special&&window.StreetEvents.conflicts(errand,special.recipe);
+    const docket=errand?.status==='active'?'<div class="nk-task-note"><b>'+esc(errand.title)+'</b><span>'+esc(deferred?'这桌先做招牌，委托顺延一桌。':errand.stepText)+'</span><small>余 '+errand.remaining+' 桌</small></div>':'';
     const station=(id,label,subtitle)=>'<button type="button" class="nk-station" data-nk="station-'+id+'" aria-pressed="'+(a.station===id)+'"><b>'+label+'</b><small data-val="tab-'+id+'">'+esc(subtitle)+'</small></button>';
-    return '<section class="nk"><header><div><small>'+esc(s.guest.name)+' 的点单</small><h2 id="dialog-title" tabindex="-1">'+esc(s.dish.name)+'</h2></div>'+btn('×','close','close','aria-label="关闭灶台并暂停"')+'</header>'+docket+
+    return '<section class="nk"><header><div><small>'+esc(s.guest.name)+' 的点单</small><h2 id="dialog-title" tabindex="-1">'+esc(s.dish.name)+'</h2></div>'+btn('×','close','close','aria-label="关闭灶台并暂停"')+'</header>'+docket+(special?window.SignatureUI.kitchen(s):'')+
       '<div class="nk-stations" role="group" aria-label="本单备餐台">'+station('noodles','面案与汤锅',noodleStage(s.kitchen))+
       (r.topping?station('wok','浇头炒锅',r.topping.name):'')+(r.drink?station('bar','调饮台',r.drink.name):'')+'</div>'+
       (a.station!=='noodles'?'<div class="nk-burner" data-val="pot-strip"><div><b>面锅</b><span data-val="pot-label"></span></div>'+btn('离火','pot-pause')+btn('捞面','pot-lift')+'</div>':'')+
@@ -4703,6 +5059,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     let text;
     if(e.status==='completed')text=`另收委托酬谢 <b>+${e.reward} 枚</b>${e.souvenir?`，收下「${safe(e.souvenir)}」`:''}。`;
     else if(e.status==='expired')text='约定桌次已到，本次委托结束。';
+    else if(e.deferred)text='这桌照招牌出餐，委托顺延一桌。还剩 '+e.remaining+' 桌。';
     else text=`${e.advanced?'这桌计入委托':'这桌未达成委托条件'}，进度 ${e.progress} / ${e.target}，还剩 ${e.remaining} 桌。`;
     return `<aside class="ev-receipt" style="${colors(e.id)}"><strong>街坊委托 · ${safe(e.title)}</strong><span>${text}</span></aside>`;
   }
@@ -4715,6 +5072,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   const $=id=>document.getElementById(id), game=window.NoodleGame;
   const icons={post:'guest-zhou',carver:'guest-lin',family:'guest-mother'};
   const estate=window.ShopEstate;
+  const signature=window.SignatureUI;
   const weatherIcon={clear:'sun',rain:'rain',cloud:'cloud'};
   const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon=n=>`<i data-icon="${n}" aria-hidden="true"></i>`;
@@ -4727,6 +5085,9 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
   const views=['home','menu','shop','book'];
   let view=views.includes(location.hash.slice(1))?location.hash.slice(1):'home', modal=null, timer=0, sound=false, audioCtx;
   let camera='street', studioOptions={},motion=true;
+  const boardPin=document.createElement('button');
+  boardPin.className='sig-street-pin';boardPin.dataset.sign='board';boardPin.hidden=true;
+  $('worldHotspots').append(boardPin);
   try{sound=localStorage.getItem('noodlenook.sound')==='on';motion=localStorage.getItem('noodlenook.motion')!=='off'}catch{}
   const tone=(hz,at,duration,type='sine',volume=.045)=>{
     if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+at;
@@ -4784,7 +5145,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       if(s.order?.topping)out+=`<div class="guest-meal-art" aria-hidden="true"><canvas class="guest-bowl"></canvas>${s.order.drink?'<canvas class="guest-drink"></canvas>':''}</div>`;
       if(s.order?.topping||s.order?.drink||s.receipt?.lines?.length){
         const listed=served&&s.receipt?.lines?s.receipt.lines.map(line=>[line.kind,line.name,line.total]):[['noodle',s.dish.name,s.dish.price],...['topping','drink'].filter(k=>s.order[k]).map(k=>[k,s.order[k].name,s.order[k].price])];
-        const labels={noodle:'面底',topping:'浇头',drink:'饮品'};
+        const labels={noodle:s.signatureOrderId?'招牌':'面底',topping:'浇头',drink:'饮品'};
         out+=`<div class="order-slip"><div class="slip-head"><span>${served?'已入账':'本桌点单'}</span><b>${served?s.lastReward:s.order.total} 枚</b></div>${listed.map(([k,n,p])=>`<div class="slip-item"><span><small>${labels[k]}</small>${html(n)}</span><span>${p} 枚</span></div>`).join('')}</div>`;
       }else{
         out+=`<div class="order">${sprite(bowl(s))}<div><small>${served?'面钱已入账':'客人点单'}</small><strong>${html(s.dish.name)}</strong></div>${money(served?s.lastReward:s.dish.price)}</div>`;
@@ -4794,7 +5155,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     $('guest').innerHTML=out;
     const dishArt=$('guest').querySelector('.guest-bowl');
     if(dishArt){
-      const p=served?s.receipt?.recipe:null;
+      const p=served?s.receipt?.recipe:window.HouseSpecials.find(s.houseSpecials,s.signatureOrderId)?.recipe;
       window.drawPlatedBowl(dishArt,{dish:s.guest.dishId,topping:s.order.topping.id,thickness:p?.width??s.preference.width,stock:p?.stock??s.preference.stock,oil:p?.oil??s.preference.oil,egg:p?.egg??s.upgrades.includes('stove'),cuts:p?.cuts||[]});
       const glass=$('guest').querySelector('.guest-drink');
       if(glass)window.drawMixedDrink(glass,s.order.drink.id,p?.drink);
@@ -4809,12 +5170,12 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     $('products').querySelectorAll('[data-project-art]').forEach(c=>window.drawDecorSprite(c,c.dataset.projectArt,s.estate.placements[c.dataset.projectArt]?.variant||0));
   }
   function addGrowthComparison(s){
-    if(!s.upgrades.length)return;
+    if(!s.upgrades.length&&!s.streetBoard)return;
     const panel=document.createElement('article');panel.className='journal-card growing-shop';
     panel.innerHTML=`<div class="book-heading"><h2>小馆的变化</h2><small>开张当天 ↔ 第 ${s.day} 天</small></div><div class="growth-compare" style="--split:50%"><canvas class="now" role="img" aria-label="如今的小馆"></canvas><canvas class="past" role="img" aria-label="开张时的小馆"></canvas><span class="split-line"></span><span class="compare-badge left">开张当天</span><span class="compare-badge right">现在</span><input type="range" class="growth-slider" aria-label="拖动比较开张当天与现在" min="0" max="100" value="50"></div><p class="growth-legend">左右拖动分界线，看你亲手改过的地方。</p>`;
     $('journal').firstElementChild.after(panel);
     const common={day:s.day,weather:'clear',view:'street',guest:'',evening:false};
-    drawShop(panel.querySelector('.now'),{...common,estate:s.estate,upgrades:s.upgrades,lampLit:s.lampLit});
+    drawShop(panel.querySelector('.now'),{...common,estate:s.estate,upgrades:s.upgrades,lampLit:s.lampLit,streetBoard:s.streetBoard});
     drawShop(panel.querySelector('.past'),{...common,estate:estate.get({upgrades:[]}),upgrades:[],lampLit:false});
     const slider=panel.querySelector('input');slider.addEventListener('input',()=>slider.parentElement.style.setProperty('--split',slider.value+'%'));
   }
@@ -4831,9 +5192,10 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       $('journal').firstElementChild.after(section);
     }
     addGrowthComparison(s);
+    $('journal').firstElementChild.insertAdjacentHTML('afterend',signature.journal(s));
     const storyBook=document.createElement('div');$('journal').firstElementChild.after(storyBook);
     window.StreetEventUI.book({host:storyBook,game,chime,toast,refresh:render});
-    $('journal').querySelectorAll('[data-photo]').forEach(c=>{const m=photos[+c.dataset.photo];drawShop(c,{day:m.day,weather:['clear','cloud','rain','clear','cloud','rain','clear'][(m.day-1)%7],estate:m.estate||estate.get({upgrades:m.upgrades||[]}),upgrades:m.upgrades||[],lampLit:m.lampLit,evening:m.id!=='open',guest:m.id==='open'?'post':''})})
+    $('journal').querySelectorAll('[data-photo]').forEach(c=>{const m=photos[+c.dataset.photo];drawShop(c,{day:m.day,weather:['clear','cloud','rain','clear','cloud','rain','clear'][(m.day-1)%7],estate:m.estate||estate.get({upgrades:m.upgrades||[]}),upgrades:m.upgrades||[],lampLit:m.lampLit,streetBoard:m.streetBoard,evening:m.id!=='open',guest:m.id==='open'?'post':''})})
   }
   function updateBalances(){
     const s=game.get();$('wallet').textContent=s.coins;
@@ -4843,7 +5205,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记'}[view];
     $('dateStrip').innerHTML=`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
     document.querySelectorAll('nav [data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===view);b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')});
-    $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';
+    $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';$('signatureMenu').hidden=view!=='menu';
     if(view==='home'){
       if(camera==='home'&&!s.upgrades.includes('loft'))camera='street';
       const current=s.events?.current,withStory=current&&['offered','active'].includes(current.status);
@@ -4851,6 +5213,12 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       const atmosphere=window.StreetLife.describe(s);
       $('worldScene').classList.toggle('close-view',camera==='close');
       $('worldHotspots').hidden=camera==='home';
+      boardPin.hidden=!s.streetBoard||camera==='home';
+      $('streetSpecial').hidden=boardPin.hidden;
+      if(!boardPin.hidden){
+        boardPin.title=boardPin.ariaLabel='翻看门口的「'+s.streetBoard.name+'」';
+        $('streetSpecial').querySelector('span').textContent=s.streetBoard.name+'　·　已卖 '+s.streetBoard.sales+' 碗';
+      }
       $('world').closest('.world-card').dataset.time=atmosphere.time;
       $('streetCaption').textContent=streetCaption(s);
       const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4867,7 +5235,10 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       window.StreetEventUI.home({host:$('streetEvent'),game,chime,toast,refresh:render});
     }
     if(view==='book')renderBook(s);
-    if(view==='menu')window.MenuBoard.render({host:$('menuBoard'),game,chime,toast});
+    if(view==='menu'){
+      $('signatureMenu').innerHTML=signature.board(s);signature.paintBoard($('signatureMenu'),s);
+      window.MenuBoard.render({host:$('menuBoard'),game,chime,toast});
+    }
     if(view==='shop'){window.DecorEditor.render({host:$('estateEditor'),game,chime,toast,onChange:updateBalances,...studioOptions});studioOptions={}}
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';paintAssets(document.querySelector('main'));
   }
@@ -4900,8 +5271,8 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     const heading=$('dialog-title');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
   }
   function displayNumber(n,d=1){return Number(n.toFixed(d)).toString()}
-  function mealName(r){const top=r.lines?.find(l=>l.kind==='topping');return top?top.name+' · '+(r.lines.find(l=>l.kind==='noodle')?.name||r.dishName):r.dishName}
-  function finishKitchen(r,historic=false){
+  function mealName(r){if(r.signature)return r.dishName;const top=r.lines?.find(l=>l.kind==='topping');return top?top.name+' · '+(r.lines.find(l=>l.kind==='noodle')?.name||r.dishName):r.dishName}
+  function finishKitchen(r,historic=false,index=0){
     if(!r)return;
     const s=game.get(),p=r.recipe, firstLamp=!historic&&s.totalServed===1&&s.coins>=15&&!s.upgrades.includes('lamp');
     const texture=p.texture||'';
@@ -4917,7 +5288,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     }
     const story=!historic && s.guest.storyReply && r.kind!=='complaint'?`<p class="skinny receipt-story">${html(s.guest.storyReply)}</p>`:'';
     showDialog('receipt',dlgHead('出餐单')+`<div class="receipt-hero"><canvas id="platedReceipt" role="img" aria-label="${html(mealName(r))}的成品"></canvas>${drink?`<canvas id="receiptDrink" class="receipt-glass" role="img" aria-label="${html(drink.name)}"></canvas>`:''}<span class="stamp ${html(r.kind)}">${html(r.title)}</span></div>
-      <div class="receipt-name"><div><small>第 ${r.day} 天 · ${html(r.guestName)}的点单</small><h3>${html(mealName(r))}</h3></div><span>${html(texture)}</span></div>
+      <div class="receipt-name"><div><small>第 ${r.day} 天 · ${html(r.guestName)}的点单</small><h3>${html(mealName(r))}</h3></div><span>${html(texture)}</span></div>${signature.receipt(s,r,index)}
       <p class="speech">${html(r.comment)}</p>${story}
       <dl class="recipe-spec">${metrics.map(([label,v])=>`<div><dt>${label}</dt><dd>${html(v)}</dd></div>`).join('')}</dl>${recorded.length?`<details class="batch-details"><summary>查看这桌的炒制与调饮记录</summary>${recorded.map(v=>`<p>${html(v)}</p>`).join('')}</details>`:''}${breakdown}
       <div class="receipt-sum"><span>${html(accounting)}</span><b>实收 ${r.total} 枚</b></div>${window.StreetEventUI.receipt(r)}
@@ -4926,7 +5297,15 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     if(drink)window.drawMixedDrink($('receiptDrink'),drink.id,p.drink);
   }
   function help(){
-    showDialog('help',dlgHead('小馆怎么玩')+`<ol class="guide-list"><li><b>接单切面。</b>看客人的口味，在面皮上拖动下刀。刀距决定粗细，宽面需要多煮一会儿。捞出面后，自行搭配盐、葱油、原汤和清水。</li><li><b>炒一份浇头。</b>在炒锅按顺序下料，调火、翻锅，看准熟度收锅。面锅和炒锅可以同时开，也可以分开做。</li><li><b>调一杯饮品。</b>按住原料控制倒入量，加冰后照配方搅拌或摇匀。面、浇头和饮品各自计价，每项都可能得到打赏或投诉。</li><li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li><li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li><li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol><p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
+    showDialog('help',dlgHead('小馆怎么玩')+`<ol class="guide-list">
+      <li><b>接单切面。</b>看客人的口味，在面皮上拖动下刀。刀距决定粗细，宽面需要多煮一会儿。捞出面后，自行搭配盐、葱油、原汤和清水。</li>
+      <li><b>炒一份浇头。</b>在炒锅按顺序下料，调火、翻锅，看准熟度收锅。面锅和炒锅可以同时开，也可以分开做。</li>
+      <li><b>调一杯饮品。</b>按住原料控制倒入量，加冰后照配方搅拌或摇匀。面、浇头和饮品各自计价，每项都可能得到打赏或投诉。</li>
+      <li><b>做自己的招牌。</b>在出餐单上选「把这碗写成招牌」，起名挂牌。明天第一桌会照着菜名点单，配方夹在后厨。卖满十碗可以挂上周伯的手写菜牌。</li>
+      <li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li>
+      <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
+      <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
+      <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
   }
   function ending(){
     const s=game.get();showDialog('ending',dlgHead('小馆的第一个星期')+`<canvas id="endArt" class="album-art" aria-label="第一周的小馆"></canvas><p class="end-blurb">${html(s.album.find(m=>m.id==='first-week')?.text||s.dayNote)}</p><div class="summary-row"><span>端出的热面</span><b>${s.totalServed} 碗</b></div><div class="summary-row"><span>亲手添置的物件</span><b>${s.upgrades.length} 件</b></div><div class="modal-actions">${button('翻开手记','openBook','book','secondary')}${button('继续经营','continue')}</div>`);scene($('endArt'),s)
@@ -4941,7 +5320,40 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
       const r=change(action);if(!r.ok)return;if($('dialog').open)close();chime(action==='next'?'tap':'day');render();if(r.state.phase==='ending')ending();else if(action!=='next')celebrate('第 '+r.state.day+' 天 · 开门啦');return
     }
   }
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-click],[data-nav],[data-project],[data-camera],[data-neighbors],[data-estate-room],[data-history],[data-world-detail],#sound,#motionButton');if(!t)return;
+  function revealBoard(message){
+    if($('dialog').open)close();
+    camera='street';go('home');chime('light');toast(message);
+  }
+  function openSignature(action,id){
+    const s=game.get(),card=window.HouseSpecials.find(s.houseSpecials,action==='board'?s.houseSpecials.activeId:id);
+    if(action==='choose'){showDialog('signature',dlgHead('从出餐单挑一碗')+signature.choose(s));return}
+    if(action==='write'){
+      const r=s.receipts[id];if(!r)return;
+      const saved=window.HouseSpecials.find(s.houseSpecials,signature.recordId(s,r,id));
+      if(saved){openSignature('card',saved.id);return}
+      showDialog('signature',dlgHead('把这碗写成招牌')+signature.editor(s,id));
+      signature.bowl($('dialogBody').querySelector('.sig-paper-bowl'),r.dishId,r.recipe);
+      $('dialog').scrollTop=0;$('signatureName').focus({preventScroll:true});return;
+    }
+    if(!card)return;
+    if(action==='first'){finishKitchen(card.firstReceipt,true,-1);return}
+    if(action==='post'||action==='hang'){
+      const result=change(action==='post'?'postSpecial':'hangPlaque',card.id);
+      if(result.ok)revealBoard(result.message);return;
+    }
+    showDialog('signature',dlgHead('招牌手记')+signature.cardView(s,card));
+    signature.bowl($('dialogBody').querySelector('.sig-paper-bowl'),card.dishId,card.recipe);
+    $('dialog').scrollTop=0;
+  }
+  document.addEventListener('submit',e=>{
+    if(e.target.id!=='signatureForm')return;
+    e.preventDefault();
+    const result=game.act('writeSpecial',{index:Number(e.target.dataset.index),name:$('signatureName').value});
+    if(!result.ok){e.target.querySelector('.sig-error').textContent=result.message;$('signatureName').focus();return}
+    revealBoard(result.message);
+  });
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-click],[data-nav],[data-project],[data-camera],[data-neighbors],[data-estate-room],[data-history],[data-world-detail],[data-sign],#sound,#motionButton');if(!t)return;
+    if(t.dataset.sign){openSignature(t.dataset.sign,Number(t.dataset.id));return}
     if(t.id==='motionButton'){motion=!motion;try{localStorage.setItem('noodlenook.motion',motion?'on':'off')}catch{}render();return}
     if(t.dataset.worldDetail){
       const kind=t.dataset.worldDetail;
@@ -4957,7 +5369,7 @@ dialog[data-mode="cook"] #dialogBody{padding:0}
     if(t.dataset.camera){if(t.dataset.camera==='home'&&!game.get().upgrades.includes('loft')){openStudio({initialItem:'loft'});return}camera=t.dataset.camera;render();return}
     if(t.hasAttribute('data-neighbors')){openStudio({initialTab:'neighbors'});return}
     if(t.dataset.estateRoom){openStudio({initialTab:'home',initialView:'home'});return}
-    if(t.dataset.history!==undefined){finishKitchen(game.get().receipts[Number(t.dataset.history)],true);return}handle(t.dataset.click)
+    if(t.dataset.history!==undefined){const i=Number(t.dataset.history);finishKitchen(game.get().receipts[i],true,i);return}handle(t.dataset.click)
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)window.StreetLife.stop();else if(view==='home'&&!$('dialog').open)scene($('world'),game.get(),camera)});
   window.addEventListener('pagehide',()=>window.StreetLife.stop());

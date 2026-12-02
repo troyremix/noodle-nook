@@ -6,6 +6,7 @@
   const estate = window.ShopEstate;
   const menu = window.NoodleMenu;
   const events = window.StreetEvents;
+  const specials = window.HouseSpecials;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -70,6 +71,11 @@
   }
   function meanCut(cuts) { return cuts.length ? round(cuts.reduce((a,b)=>a+b,0)/cuts.length,2) : 2.5; }
   function preference(guest, width) {
+    if(guest.signatureId){
+      const card=specials.find(state.houseSpecials,guest.signatureId),r=card.recipe;
+      return {width:r.width,texture:r.texture,heat:r.heat,salt:r.salt,oil:r.oil,stock:r.stock,idealDose:r.dose,
+        note:'照黑板上的做法来。面宽 '+r.width+' 毫米，平均 '+r.heat+' 档火，煮约 '+r.elapsed+' 秒。'};
+    }
     const p = {...palates[guest.id]};
     if (guest.dishId === 'broth' && guest.id === 'post') p.oil=4;
     if (guest.dishId === 'scallion' && guest.id === 'carver') p.oil=3;
@@ -111,6 +117,9 @@
   }
   function restoreReceipt(record) {
     if(!validReceipt(record))return null;
+    const special=record.signature;
+    if(special&&(!Number.isSafeInteger(special.id)||special.id<1||typeof special.name!=='string'||
+      !Number.isSafeInteger(special.sales)||special.sales<1))delete record.signature;
     if(record.lines===undefined) {
       delete record.recipe.topping;delete record.recipe.drink;
       return record;
@@ -133,9 +142,11 @@
   function judgeBowl(guest,dish,k) {
     const target=preference(guest,k.width), ratio=k.dose/target.idealDose;
     const flame=k.heatSeconds.reduce((sum,t,i)=>sum+t*(i+1),0)/k.elapsed;
-    const flameError=k.heatSeconds.reduce((sum,t,i)=>sum+t*Math.abs(i+1-target.heat),0)/k.elapsed;
+    const flameError=guest.signatureId?Math.abs(flame-target.heat):k.heatSeconds.reduce((sum,t,i)=>sum+t*Math.abs(i+1-target.heat),0)/k.elapsed;
     const widths=k.cuts;
     const spread=Math.sqrt(widths.reduce((sum,w)=>sum+(w-k.width)**2,0)/widths.length);
+    const original=guest.signatureId?specials.find(state.houseSpecials,guest.signatureId).recipe:null;
+    const targetSpread=original?.cuts.length?Math.sqrt(original.cuts.reduce((sum,w)=>sum+(w-original.width)**2,0)/original.cuts.length):0;
     const stockName=dish.id==='scallion'?'拌汁':'汤底';
     const taste=[
       {weight:17,gap:Math.abs(k.width-target.width),margin:.4,range:1.35,
@@ -157,7 +168,7 @@
         advice:Math.abs(flame-target.heat)<.6?'灶火一下旺、一下弱，下回试着稳在 '+target.heat+' 档。':
           flame<target.heat?'灶火太温了些，下回把火开旺一点。':'灶上滚得太急了，下回收一点火。',
         praise:'这锅火候很稳，吃得出你一直在看着。'},
-      {weight:5,gap:spread,margin:.45,range:.85,
+      {weight:5,gap:Math.abs(spread-targetSpread),margin:.45,range:.85,
         advice:'有几根面软硬不一，下刀时把间隔留得匀一些。',praise:'这把面切得匀，根根都入味。'}
     ];
     for(const t of taste)t.miss=clamp((t.gap-t.margin)/t.range,0,1.35);
@@ -170,6 +181,7 @@
     const best=priority.map(i=>taste[i]).sort((a,b)=>a.miss-b.miss||a.gap/(a.range+a.margin)-b.gap/(b.range+b.margin))[0];
     let comment=kind==='complaint'?(raw||mushy?taste[1]:salty?taste[2]:strongest).advice :
       kind==='tip'?best.praise : best.praise+' '+strongest.advice;
+    if(guest.signatureId&&kind==='tip')comment='就是黑板上「'+dish.name+'」的味道。'+best.praise;
     if(kind==='tip'&&state.extraSoup)comment+=' 谢谢你多添的热汤。';
     const tip=kind==='tip'?Math.max(2,Math.round(dish.price*(score-72)/80)):0;
     const discount=kind==='complaint'?Math.max(2,Math.min(5,Math.round(dish.price*.22))):0;
@@ -180,7 +192,7 @@
       score,base:dish.price,tip,discount,total:dish.price+tip-discount,
       day:state.day,guestId:guest.id,guestName:guest.name,dishId:dish.id,dishName:dish.name,
       recipe:{width:k.width,elapsed:round(k.elapsed),dose:round(k.dose,2),heat:round(flame),
-        salt:k.salt,oil:k.oil,stock:k.stock,texture,cuts:[...k.cuts],cutCount:k.cuts.length,
+        salt:k.salt,oil:k.oil,stock:k.stock,texture,cuts:[...k.cuts],cutCount:k.cuts.length,heatSeconds:[...k.heatSeconds],
         egg:state.eggOrder,extraSoup:state.extraSoup}};
   }
 
@@ -189,7 +201,7 @@
       version: 1, day: 1, phase: 'order', step: 0, servedToday: 0,
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
-      kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),
+      kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,
       seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
@@ -222,6 +234,7 @@
       if(loaded.phase==='cooking')loaded.step=['cut','boil','mix'].indexOf(loaded.kitchen.stage);
       loaded.receipt=restoreReceipt(record.receipt);
       loaded.receipts=Array.isArray(record.receipts)?record.receipts.map(restoreReceipt).filter(Boolean).slice(0,6):[];
+      if(loaded.phase==='served'&&loaded.receipt&&!loaded.receipts.length)loaded.receipts.push(loaded.receipt);
       const validUpgrades = new Set(upgrades.map(item => item.id));
       loaded.upgrades = Array.isArray(record.upgrades)
         ? [...new Set(record.upgrades.filter(id => validUpgrades.has(id)))] : [];
@@ -234,7 +247,8 @@
       );
       estate.migrate(loaded,record);
       const index = ['order','cooking'].includes(loaded.phase) ? loaded.servedToday : loaded.servedToday - 1;
-      menu.restore(record,loaded,guestsByDay[(loaded.day-1)%7][index]);
+      specials.restore(loaded,record,restoreReceipt);
+      menu.restore(record,loaded,guestsByDay[(loaded.day-1)%7][index],specials.find(loaded.houseSpecials,loaded.signatureOrderId)?.recipe.topping);
       events.restore(loaded,record);
       return loaded;
     } catch { return fresh(); }
@@ -254,7 +268,7 @@
   function remember(id, title, text) {
     if (state.album.some(memory => memory.id === id)) return;
     const memory={ id, day: state.day, title, text, upgrades: [...state.upgrades], lampLit: state.lampLit };
-    if(id.startsWith('close-'))memory.estate=estate.get(state);
+    if(id.startsWith('close-')){memory.estate=estate.get(state);memory.streetBoard=specials.street(state.houseSpecials)}
     state.album.push(memory);
     // Keep the opening week and personal milestones when a long-running shop fills its journal.
     const extraDays = state.album.filter(m => m.day > 7 && m.id.startsWith('close-'));
@@ -303,6 +317,14 @@
     }else if(id==='carver' && state.estate.neighbors.florist.day===day){
       quote='刚才多亏你帮我理花苗。给你的那束花放在门前真好看！今天想吃'+dishes[dishId].name+'。';
     }
+    const special=specials.find(state.houseSpecials,state.signatureOrderId);
+    if(special){
+      const referrer=guests[special.originGuest];
+      if(special.sales===0&&referrer&&referrer.id!==id)quote=referrer.shortName+'说你把那碗面写上黑板了。老板，我想尝尝「'+special.name+'」！';
+      else quote={post:'从邮局就惦记着呢，给我来碗「',carver:'花剪搁好了，午饭我选黑板上的「',family:'圆圆指着小黑板说：“今天想吃「'}[id]+special.name+(id==='family'?'」！”':'」。');
+      reply=special.sales===0?'客人抬头又看了一眼黑板，把这个菜名记住了。':'客人从碗边抬起头，朝黑板上的菜名笑了笑。';
+      return {...guests[id],quote,reply,dishId:special.dishId,signatureId:special.id};
+    }
     return { ...guests[id], quote, reply, dishId };
   }
   function familyTableSpot(){
@@ -310,7 +332,9 @@
     return slot==='right-seat'?'树下':slot==='porch-seat'?'门前':'窗边';
   }
   function currentTicket(guest){
-    return {...menu.ticket(state,guest),...events.request(state.eventLedger.current)};
+    const ticket={...menu.ticket(state,guest),...events.request(state.eventLedger.current)};
+    if(guest.signatureId)ticket.topping=specials.find(state.houseSpecials,guest.signatureId).recipe.topping?.id||null;
+    return ticket;
   }
   function get() {
     const guest = currentGuest();
@@ -319,22 +343,24 @@
       guest.reply=state.receipt.comment;
     }
     const dish = clone(dishes[guest.dishId]);
-    const egg = state.phase === 'order' ? has('stove') : state.eggOrder;
+    const special=specials.find(state.houseSpecials,state.signatureOrderId);
+    if(special)dish.name=special.name;
+    const egg = state.phase === 'order' ? (special?special.recipe.egg:has('stove')) : state.eggOrder;
     if (egg) {
       dish.steps[1].detail += ' 另一只灶上的煎蛋正好熟了，卧在面上。';
       dish.price += 2;
     }
-    const order = menu.describe(state.phase==='order' ? currentTicket(guest) : state.menuTicket,dish.price);
-    if (state.phase==='order' && order.drink?.alcohol) {
+    const order = menu.describe(state.phase==='order' ? currentTicket(guest) : state.menuTicket,dish.price,special?.recipe.topping);
+    if (state.phase==='order' && order.drink?.alcohol && !special) {
       guest.quote = '花店打烊啦，今天慢慢吃。老板，来碗'+dish.name+'，再给我调一杯'+order.drink.name+'吧。';
     }
     if(state.phase==='order'){
-      const remark=events.orderRemark(state.eventLedger.current);
+      const remark=events.conflicts(state.eventLedger.current,special?.recipe)?'街坊委托留给下一桌，这一桌照招牌做。':events.orderRemark(state.eventLedger.current);
       if(remark)guest.quote+=' '+remark;
     }
     return {
       ...clone(state), storageOK, guest, dish, order, events:events.view(state),weather: currentWeather(),
-      preference:preference(guest,state.kitchen.width),
+      preference:preference(guest,state.kitchen.width),streetBoard:specials.street(state.houseSpecials),
       dayTitle: state.day === 7 ? (has('table')?'我们还坐'+familyTableSpot():'小馆满一周') :
         state.day <= 7 ? dayTitles[weekIndex()] : '巷口又一天',
       dayNote: journal[weekIndex()], guestsPerDay: 3
@@ -345,6 +371,7 @@
     state.seatedOrder = false; state.eggOrder = false; state.lastReward = 0;
     state.kitchen=freshDough(); state.receipt=null;
     state.menuTicket=null; state.wok=menu.freshWok(); state.bar=menu.freshBar();
+    specials.nextOrder(state);
     events.arrive(state);
   }
   function openDay() {
@@ -357,6 +384,11 @@
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'writeSpecial':case 'postSpecial':case 'hangPlaque': {
+        const result=specials.act(state,actionName,param);
+        if(!result.ok)return fail(result.message);
+        message=result.message;break;
+      }
       case 'eventAccept':
       case 'eventDecline': {
         const result=events.respond(state,actionName==='eventAccept');
@@ -366,7 +398,7 @@
       case 'recommend':
       case 'wokAdd': case 'wokHeat': case 'wokTick': case 'wokToss': case 'wokReset': case 'wokFinish':
       case 'barPour': case 'barIce': case 'barMix': case 'barReset': case 'barFinish': {
-        const result = menu.act(state,actionName,param);
+        const result = menu.act(state,actionName,param,specials.find(state.houseSpecials,state.signatureOrderId)?.recipe.topping);
         if (!result.ok) return fail(result.message);
         message=result.message;
         break;
@@ -374,7 +406,7 @@
       case 'accept':
         if (state.phase !== 'order') return fail('这位客人的面已经在准备了。');
         state.menuTicket=currentTicket(currentGuest());
-        state.seatedOrder = has('table'); state.eggOrder = has('stove');
+        state.seatedOrder = has('table'); state.eggOrder = specials.find(state.houseSpecials,state.signatureOrderId)?.recipe.egg ?? has('stove');
         state.phase = 'cooking'; state.kitchen=freshDough(); state.step=0;
         message = '记下点单，可以切面了。';
         break;
@@ -427,12 +459,14 @@
         if(state.menuTicket?.drink&&!state.bar.ready)return fail('客人还点了饮品，去饮品台调好再上桌。');
         const { guest, dish } = get();
         const receipt=menu.settle(judgeBowl(guest,dish,k),state);
+        receipt.saleNumber=state.totalServed+1;
         state.receipt=receipt; state.receipts=[receipt,...state.receipts].slice(0,6);
         state.lastReward = receipt.total;
         state.servedToday += 1; state.totalServed += 1;
         state.coins += state.lastReward; state.earnedToday += state.lastReward;
         state.phase = 'served';
-        events.settle(state,receipt);
+        const special=specials.find(state.houseSpecials,state.signatureOrderId);
+        events.settle(state,receipt,special?.recipe);
         for(const line of receipt.lines) {
           if(line.kind==='noodle'||line.grade!=='tip')continue;
           const mark='mastery-'+line.kind+'-'+line.id;
@@ -440,6 +474,11 @@
           line.firstMastery=true;
           remember(mark,'拿手'+(line.kind==='topping'?'浇头':'饮品')+' · '+line.name,
             guest.name+'第一次为这份'+line.name+'留下打赏。你把做法收进了自己的拿手食谱。');
+        }
+        if(special){
+          specials.settle(special,receipt);
+          if(receipt.signature.first)remember('signature-first-'+special.id,'「'+special.name+'」的第一张小票',guest.name+'点了这道招牌，你把开卖的第一张小票夹进了手记。');
+          if(receipt.signature.awarded)remember('signature-plaque-'+special.id,'周伯的手写菜牌','第十碗「'+special.name+'」端上桌，周伯带来一块写好菜名的木牌。');
         }
         if (state.totalServed === 1) remember('first-bowl', '第一碗手切面', '第一碗亲手切的面端上桌，第一张小票也落进了抽屉。');
         if(receipt.tip>0)remember('first-tip','第一笔打赏',guest.name+'结账时，为合口味的菜品多留了 '+receipt.tip+' 枚。');

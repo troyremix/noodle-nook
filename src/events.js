@@ -106,6 +106,13 @@
     }
     return '';
   }
+  function conflicts(q,recipe){
+    if(q?.status!=='active'||!recipe)return false;
+    const topping=request(q)?.topping;
+    if(topping&&topping!==(recipe.topping?.id||null))return true;
+    if(q.id==='radio'&&recipe.cuts.length)return recipe.cuts.length<4||Math.max(...recipe.cuts)-Math.min(...recipe.cuts)>.30001;
+    return q.id==='raincoat'&&(recipe.stock<60||recipe.salt>2.5);
+  }
   function counts(q,r){
     const t=r.recipe.topping,d=r.recipe.drink;
     switch(q.id){
@@ -119,12 +126,14 @@
     return false;
   }
   // The kitchen advances a commission once, after the entire table has been booked.
-  function settle(state,receipt){
+  function settle(state,receipt,specialRecipe){
     const l=state.eventLedger,q=l.current;
     if(!q||terminal.has(q.status))return;
     if(q.status==='offered'){if(q.deadline<=state.totalServed)end(state,'expired');return}
     const story=byId.get(q.id);
     const advanced=Boolean(counts(q,receipt));
+    const deferred=!advanced&&conflicts(q,specialRecipe);
+    if(deferred){q.deadline++;q.deadlineSlot++}
     if(advanced)q.progress++;
     let reward=0,souvenir=null;
     if(q.progress>=story.target){
@@ -135,7 +144,7 @@
       end(state,'completed');
     }else if(q.deadline<=state.totalServed){end(state,'expired')}
     receipt.event={id:q.id,title:story.title,status:q.status,progress:q.progress,target:story.target,
-      reward,souvenir,remaining:Math.max(0,q.deadline-state.totalServed),day:state.day,advanced};
+      reward,souvenir,remaining:Math.max(0,q.deadline-state.totalServed),day:state.day,advanced,deferred};
   }
-  window.StreetEvents={empty,arrive,view,restore,respond,request,orderRemark,settle};
+  window.StreetEvents={empty,arrive,view,restore,respond,request,orderRemark,conflicts,settle};
 })();

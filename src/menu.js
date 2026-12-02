@@ -40,8 +40,16 @@
     const eligible=suggested && (!suggested.alcohol || guest.id==='carver');
     return {topping:state.recommendations.topping||sideCycle[guest.id][d%4],drink:eligible?suggested.id:drinkCycle[guest.id][d%4]};
   }
-  function describe(ids,basePrice){
-    const topping=toppingIds.get(ids?.topping)||null,drink=drinkIds.get(ids?.drink)||null;
+  function toppingFor(id,saved){
+    const base=toppingIds.get(id);
+    if(!base || saved?.id!==id)return base;
+    const ingredients=saved.ingredients.map(key=>base.ingredients.find(item=>item.id===key));
+    return {...base,ingredients,signature:true,targetDose:saved.dose,heat:Math.round(saved.heat),
+      averageHeat:saved.heat,tosses:saved.tosses,secondAt:saved.secondAt,
+      note:'按招牌手记，先下'+ingredients[0].name+'，再放'+ingredients[1].name+'。原锅炒了 '+saved.elapsed+' 秒，翻了 '+saved.tosses+' 铲。'};
+  }
+  function describe(ids,basePrice,saved){
+    const topping=toppingFor(ids?.topping,saved)||null,drink=drinkIds.get(ids?.drink)||null;
     return {topping:topping?copy(topping):null,drink:drink?copy(drink):null,total:basePrice+(topping?.price||0)+(drink?.price||0)};
   }
   function reward(recipe,kind,score,comment){
@@ -56,7 +64,9 @@
   }
   function wokResult(w,r){
     const spent=w.dose/r.targetDose;
-    const wrongHeat=w.heatTime.reduce((v,sec,i)=>v+sec*Math.abs(i+1-r.heat),0)/Math.max(.01,w.elapsed);
+    const averageHeat=w.heatTime.reduce((v,sec,i)=>v+sec*(i+1),0)/w.elapsed;
+    const wrongHeat=r.signature?Math.abs(averageHeat-r.averageHeat):
+      w.heatTime.reduce((v,sec,i)=>v+sec*Math.abs(i+1-r.heat),0)/w.elapsed;
     const second=w.addedAt[1]/r.targetDose;
     const windows=new Set(w.tossAt.map(t=>clamp(Math.floor(t/r.targetDose*r.tosses),0,r.tosses-1))).size;
     const mistimed=second<r.secondAt?'配菜下得偏早，等锅里第一样食材炒香再放。':'配菜入锅稍晚，下次给它多留一点时间。';
@@ -65,14 +75,16 @@
       {loss:w.ingredients[0]===r.ingredients[0].id?0:14,text:'先炒'+r.ingredients[0].name+'，再下'+r.ingredients[1].name+'，口感会更好。'},
       {loss:Math.min(11,Math.max(0,Math.abs(second-r.secondAt)-.18)*26),text:mistimed},
       {loss:Math.min(13,Math.max(0,wrongHeat-.45)*8),text:'用'+r.heat+'档火来炒，锅香会更合适。'},
-      {loss:Math.min(26,Math.max(0,r.tosses-windows)*4+Math.max(0,r.tosses-w.tosses)*4+Math.max(0,w.tosses-r.tosses-2)*2),
+      {loss:r.signature?Math.min(26,Math.max(0,Math.abs(w.tosses-r.tosses)-1)*4):
+        Math.min(26,Math.max(0,r.tosses-windows)*4+Math.max(0,r.tosses-w.tosses)*4+Math.max(0,w.tosses-r.tosses-2)*2),
        text:w.tosses>r.tosses+2?'翻得太勤了，给食材留点贴锅上色的时间。':'把几次翻锅分散在炒制过程中，浇头受热会更匀。'}
     ];
     let score=100-errors.reduce((v,e)=>v+e.loss,0);
     if(spent<.45||spent>1.9)score=Math.min(45,score);
     score=Math.round(score);
     const comment=score>=82?r.name+'的锅气正好，口感也恰到好处。':rank(errors).text;
-    return {...reward(r,'topping',score,comment),recipe:{ingredients:[...w.ingredients],elapsed:round(w.elapsed,1),dose:w.dose,tosses:w.tosses,heat:round(w.heatTime.reduce((v,s,i)=>v+s*(i+1),0)/Math.max(.01,w.elapsed),1)}};
+    return {...reward(r,'topping',score,comment),recipe:{ingredients:[...w.ingredients],elapsed:round(w.elapsed,1),dose:w.dose,
+      secondAt:round(w.addedAt[1]/w.dose,3),tosses:w.tosses,heat:round(averageHeat,1)}};
   }
   function barResult(b,r){
     const errors=r.components.map(c=>({loss:Math.min(30,Math.max(0,Math.abs((b.volumes[c.id]||0)-c.ml)-5)*.8),
@@ -84,7 +96,7 @@
   }
   const ok=(message='')=>({ok:true,message});
   const no=message=>({ok:false,message});
-  function act(state,action,param){
+  function act(state,action,param,saved){
     if(action==='recommend'){
       const key=param?.kind,ids=key==='drink'?drinkIds:key==='topping'?toppingIds:null;
       if(!ids||!param||param.id!==null&&!ids.has(param.id))return no('请选择菜单上的品项。');
@@ -93,7 +105,7 @@
     }
     if(state.phase!=='cooking')return no('先接下客人的点单。');
     if(action.startsWith('wok')){
-      const w=state.wok,r=toppingIds.get(state.menuTicket?.topping);
+      const w=state.wok,r=toppingFor(state.menuTicket?.topping,saved);
       if(!r)return no('这张小票没有点浇头。');
       if(w.ready)return no('这份浇头已经出锅。');
       switch(action){
@@ -150,14 +162,14 @@
     }
     return ok();
   }
-  function restore(record,state,guest){
+  function restore(record,state,guest,saved){
     state.recommendations={topping:toppingIds.has(record.recommendations?.topping)?record.recommendations.topping:null,
       drink:drinkIds.has(record.recommendations?.drink)?record.recommendations.drink:null};
     state.menuTicket=null;
     if(state.phase==='order')return;
     // Previously accepted plain-noodle orders keep the original ticket across an upgrade.
     const old=record.menuTicket||{};
-    const t=toppingIds.get(old.topping),d=drinkIds.get(old.drink);
+    const t=toppingFor(old.topping,saved),d=drinkIds.get(old.drink);
     state.menuTicket={topping:t?.id||null,drink:d&&(!d.alcohol||guest==='carver')?d.id:null};
     if(t && record.wok){
       const w=freshWok(),past=record.wok;

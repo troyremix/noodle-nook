@@ -1,0 +1,55 @@
+.sig-board {
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px;
+  margin:0 0 20px; padding:24px clamp(18px,3vw,38px); overflow:hidden;
+  color:#fff4cf; background:#284b43; border:5px solid #aa7951; border-radius:5px;
+  box-shadow:inset 0 0 0 1px #e0ba80, inset 0 0 0 5px #355b50, 0 3px 0 #67564130;
+}
+.sig-board-body {position:relative;z-index:1;min-width:0}
+.sig-kicker {display:block;font-size:.85rem;letter-spacing:.12em;font-weight:700;color:#785939}
+.sig-board .sig-kicker {color:#edcc8b}
+.sig-board h2,.sig-paper h3 {margin:.12em 0;font:700 clamp(24px,3vw,36px)/1.4 "KaiTi","STKaiti","Microsoft YaHei",serif;overflow-wrap:anywhere}
+.sig-board p {color:#e3e8d6}
+.sig-board .sig-chalk-count {margin-top:6px;color:#f4d58c;font-size:.88rem}
+.sig-board-bowl {width:clamp(120px,26%,270px);max-height:145px;object-fit:cover;image-rendering:pixelated;border:2px solid #d6bc89;border-radius:3px;transform:rotate(-2deg)}
+.sig-blank-mark {flex:none;margin:0 4%;border:3px double #d0c19475;color:#e1d1a475;font:700 clamp(28px,5vw,55px)/1.25 "KaiTi",serif;padding:0 .18em;transform:rotate(-7deg)}
+.sig-actions,.sig-receipt-action {display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sig-board .sig-actions {margin-bottom:0}
+.sig-btn {border:1px solid #a7ad95;border-radius:4px;background:#f6f4e7;color:#3b543f;padding:7px 13px;font-size:.9rem;font-weight:700}
+.sig-btn.main {border-color:#3b5e4b;background:#40654e;color:#fffae6}
+.sig-board .sig-btn {border-color:#adb59a;background:#2a5148;color:#faf2d5}
+.sig-board .sig-btn.main {background:#f2d99e;color:#384638;border-color:#f2d99e}
+.sig-btn:hover,.sig-choice:hover {filter:brightness(.95)}
+.sig-shelf,.sig-reference {padding:9px 14px;background:#f3f0df;border:1px solid #d4cdb7;border-radius:5px;margin:0 0 14px}
+.sig-shelf summary,.sig-reference summary {cursor:pointer;color:#39543f;font-size:.92rem;font-weight:700}
+.sig-shelf>div,.sig-journal-row,.sig-milestone,.sig-sale {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.sig-paper {position:relative;min-height:94px;overflow:hidden;margin:12px 0;padding:14px 34% 14px 16px;background:#efe4c9;border-block:1px solid #ceb995}
+.sig-paper h3 {font-size:1.45rem;color:#403e31}.sig-paper p,.sig-detail,.sig-shelf small,.sig-journal-row small {font-size:.88rem;color:#5b6553}
+.sig-paper-bowl {position:absolute;right:8px;top:50%;transform:translateY(-50%) rotate(-3deg);width:29%;max-height:87%;object-fit:cover;border:2px solid #d1b681;border-radius:4px;image-rendering:pixelated}
+.sig-facts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px;margin:12px 0}
+.sig-facts dt {font-size:.82rem;color:#66705d}.sig-facts dd {margin:0;color:#354635;font-size:.95rem;font-weight:700}
+.sig-detail {margin:7px 0 10px;line-height:1.6}
+.sig-name {display:flex;align-items:baseline;gap:8px;margin:16px 0 5px;font-weight:700}
+.sig-name small {font-size:.8rem;font-weight:400;color:#66705d}
+#signatureName {width:100%;border:1px solid #899980;border-radius:4px;background:#fffcf4;color:#263c2c;font:inherit;padding:9px 12px}
+#signatureName:focus-visible {outline:2px solid #477454;outline-offset:2px}
+.sig-error {color:#9d4531}.sig-error:not(:empty){margin-bottom:8px}
+.sig-milestone,.sig-sale {border-block:1px dashed #c6bda4;color:#455b43;font-size:.9rem;flex-wrap:wrap}
+.sig-sale {justify-content:flex-start;margin:8px 0 12px}.sig-sale p{font-size:.85rem}
+.sig-seal {display:inline-grid;place-items:center;min-width:37px;height:36px;border:3px double #a65a42;color:#9b4c35;transform:rotate(-6deg);font:700 1rem "KaiTi",serif}
+.sig-journal-row+.sig-journal-row {border-top:1px dashed #c8c6b3}
+.sig-journal-row small,.sig-choice small {display:block}
+.sig-journal-row>div:last-child {display:flex;gap:6px;flex-wrap:wrap}
+.sig-choices {display:grid;gap:7px;margin:12px 0}
+.sig-choice {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #d0c8b1;border-radius:4px;background:#f5f0df;text-align:left}
+.sig-choice small,.sig-choice em {font-size:.84rem;color:#53654f}.sig-choice em {font-style:normal;white-space:nowrap}
+.sig-street-link {display:flex;align-items:center;gap:9px;width:100%;padding:6px 12px;text-align:left;color:#f5ebcd;background:#36564b;font-size:.88rem}
+.sig-street-link b {color:#f2d49b}.sig-street-link:hover span {text-decoration:underline}
+.sig-street-pin {position:absolute;left:57.3%;top:69.3%;width:12.6%;height:18.2%;background:transparent;border:1px solid transparent;border-radius:4px}
+.sig-street-pin:hover,.sig-street-pin:focus-visible {border:2px dotted #ffebac;background:#fff0bb16;outline:0}
+.sig-street-link[hidden],.sig-street-pin[hidden] {display:none}
+.sig-reference {margin:6px 0}.sig-reference .sig-detail {margin-bottom:2px}
+@media(max-width:560px){
+  .sig-board {padding:15px 13px;gap:8px}.sig-board-bowl {width:24%;min-width:60px}
+  .sig-board h2 {font-size:1.5rem}.sig-facts {gap:6px}.sig-journal-row {flex-wrap:wrap}
+  .sig-btn {padding:7px 10px}
+}

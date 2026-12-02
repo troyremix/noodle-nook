@@ -278,7 +278,7 @@
     }
     if(owned.has('plant')&&!modern){bushPot(107,217,1);pot(153,218,.9,true);}
     // A standing wooden menu board, angled to face the street.
-    if(!installed('sign')){
+    if(!installed('sign')&&!state.streetBoard){
     l(348,200,341,239,wood,3);l(367,200,375,238,timber,3);
     p([[347,199],[368,199],[365,233],[342,233]],'#624d3b');p([[348,201],[366,201],[363,229],[344,229]],'#ab8257');
     p([[349,203],[364,203],[361,227],[346,227]],'#52635a');label('今日',355,205,6,'#ece3bb'); bowl(355,214,.65);
@@ -350,6 +350,37 @@
     }
     const event=state.events?.current;
     if(event&&['offered','active'].includes(event.status))window.StreetStoryArt?.scene(g,event.id);
+    const board=state.streetBoard;
+    if(board&&typeof board.name==='string'&&board.name){
+      // A freestanding chalkboard sits out on the paving; the earned plaque hangs under the awning.
+      const words=(text,x,y,size,width,color)=>{
+        g.save();g.font='bold '+size+'px "KaiTi","STKaiti","Microsoft YaHei",serif';
+        g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(text,x,y,width);g.restore();
+      };
+      const name=Array.from(board.name);
+      ellipse(354,255,43,3,'rgba(65,55,40,.30)');
+      l(379,208,391,253,'#574237',3);l(380,208,391,251,'#b27b4a',1);
+      l(326,246,323,256,'#614732',4);l(379,245,382,255,'#614732',4);
+      r(322,205,64,44,'#59483c');r(323,205,61,42,'#c78e53');r(325,207,57,38,'#634c39');
+      r(327,209,53,34,'#254b45');r(328,210,51,1,'#527166');r(328,241,51,1,'#162f2d');
+      r(321,204,65,3,'#e3b275');r(321,246,65,3,'#936640');
+      words('本 店 招 牌',353,214,6,43,'#f5d58c');
+      const split=name.length>6?Math.ceil(name.length/2):name.length;
+      const lines=[name.slice(0,split).join(''),name.slice(split).join('')].filter(Boolean);
+      lines.forEach((line,i)=>words(line,353,lines.length===1?226:222+i*9,lines.length===1?10:8,49,'#fff5d9'));
+      for(let i=0;i<Math.min(board.sales,10)&&board.sales<=10;i++){
+        const group=Math.floor(i/5),stroke=i%5,x=339+group*17;
+        if(stroke===4)l(x-1,237,x+11,235,'#f1cf74');else l(x+stroke*3,234,x+stroke*3,238,'#f1cf74');
+      }
+      if(board.sales>10)words('已卖 '+board.sales+' 碗',352,236,6,42,'#f1cf74');
+      r(371,237,5,4,'#c2674c');r(372,238,2,1,'#f7d9a5');
+      if(board.plaque){
+        l(302,135,302,147,'#68574a');l(363,135,363,147,'#68574a');
+        r(289,146,88,19,'#563f32');r(290,145,86,17,'#bb844e');r(292,147,82,13,'#f7d198');
+        r(293,148,80,1,'#e4b578');r(293,158,80,1,'#e4b578');
+        words(board.plaque,331,153,10,70,'#483e32');r(367,153,4,5,'#a34e3b');
+      }
+    }
     window.StreetLife.lighting(g,state);
   };
 })();

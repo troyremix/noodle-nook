@@ -129,9 +129,11 @@
   function shell(a){
     const s=a.state,r=s.order||{};
     const errand=s.events?.current;
-    const docket=errand?.status==='active'?'<div class="nk-task-note"><b>'+esc(errand.title)+'</b><span>'+esc(errand.stepText)+'</span><small>余 '+errand.remaining+' 桌</small></div>':'';
+    const special=s.signatureOrderId?window.HouseSpecials.find(s.houseSpecials,s.signatureOrderId):null;
+    const deferred=special&&window.StreetEvents.conflicts(errand,special.recipe);
+    const docket=errand?.status==='active'?'<div class="nk-task-note"><b>'+esc(errand.title)+'</b><span>'+esc(deferred?'这桌先做招牌，委托顺延一桌。':errand.stepText)+'</span><small>余 '+errand.remaining+' 桌</small></div>':'';
     const station=(id,label,subtitle)=>'<button type="button" class="nk-station" data-nk="station-'+id+'" aria-pressed="'+(a.station===id)+'"><b>'+label+'</b><small data-val="tab-'+id+'">'+esc(subtitle)+'</small></button>';
-    return '<section class="nk"><header><div><small>'+esc(s.guest.name)+' 的点单</small><h2 id="dialog-title" tabindex="-1">'+esc(s.dish.name)+'</h2></div>'+btn('×','close','close','aria-label="关闭灶台并暂停"')+'</header>'+docket+
+    return '<section class="nk"><header><div><small>'+esc(s.guest.name)+' 的点单</small><h2 id="dialog-title" tabindex="-1">'+esc(s.dish.name)+'</h2></div>'+btn('×','close','close','aria-label="关闭灶台并暂停"')+'</header>'+docket+(special?window.SignatureUI.kitchen(s):'')+
       '<div class="nk-stations" role="group" aria-label="本单备餐台">'+station('noodles','面案与汤锅',noodleStage(s.kitchen))+
       (r.topping?station('wok','浇头炒锅',r.topping.name):'')+(r.drink?station('bar','调饮台',r.drink.name):'')+'</div>'+
       (a.station!=='noodles'?'<div class="nk-burner" data-val="pot-strip"><div><b>面锅</b><span data-val="pot-label"></span></div>'+btn('离火','pot-pause')+btn('捞面','pot-lift')+'</div>':'')+
