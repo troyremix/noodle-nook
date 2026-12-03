@@ -14,7 +14,7 @@
   const bowl=s=>s.guest.dishId==='broth'?'eggbowl':'bowl';
   const button=(txt,action,graphic='arrow',cls='')=>`<button class="action ${cls}" data-click="${action}">${txt}${icon(graphic)}</button>`;
   const evening=s=>['summary','ending'].includes(s.phase);
-  const views=['home','menu','shop','book','inn'];
+  const views=['home','menu','shop','book','inn','pottery'];
   let view=views.includes(location.hash.slice(1))?location.hash.slice(1):'home', modal=null, timer=0, sound=false, audioCtx;
   let camera='street', studioOptions={},motion=true;
   const boardPin=document.createElement('button');
@@ -103,7 +103,7 @@
     const dishArt=$('guest').querySelector('.guest-bowl');
     if(dishArt){
       const p=served?s.receipt?.recipe:window.HouseSpecials.find(s.houseSpecials,s.signatureOrderId)?.recipe;
-      window.drawPlatedBowl(dishArt,{dish:s.guest.dishId,topping:s.order.topping.id,thickness:p?.width??s.preference.width,stock:p?.stock??s.preference.stock,oil:p?.oil??s.preference.oil,egg:p?.egg??s.upgrades.includes('stove'),glaze:served?p?.glaze:s.alley.glaze,herb:served?p?.herb:s.alley.garnish.noodle,cuts:p?.cuts||[]});
+      window.drawPlatedBowl(dishArt,{dish:s.guest.dishId,topping:s.order.topping.id,thickness:p?.width??s.preference.width,stock:p?.stock??s.preference.stock,oil:p?.oil??s.preference.oil,egg:p?.egg??s.upgrades.includes('stove'),glaze:served?p?.glaze:s.alley.glaze,ceramic:served?p?.ceramic:window.Pottery.mounted(s.pottery,'bowl'),herb:served?p?.herb:s.alley.garnish.noodle,cuts:p?.cuts||[]});
       const glass=$('guest').querySelector('.guest-drink');
       if(glass)window.drawMixedDrink(glass,s.order.drink.id,p?.drink);
     }
@@ -122,7 +122,7 @@
     panel.innerHTML=`<div class="book-heading"><h2>小馆的变化</h2><small>开张当天 ↔ 第 ${s.day} 天</small></div><div class="growth-compare" style="--split:50%"><canvas class="now" role="img" aria-label="如今的小馆"></canvas><canvas class="past" role="img" aria-label="开张时的小馆"></canvas><span class="split-line"></span><span class="compare-badge left">开张当天</span><span class="compare-badge right">现在</span><input type="range" class="growth-slider" aria-label="拖动比较开张当天与现在" min="0" max="100" value="50"></div><p class="growth-legend">左右拖动分界线，看你亲手改过的地方。</p>`;
     $('journal').firstElementChild.after(panel);
     const common={day:s.day,weather:'clear',view:'street',guest:'',evening:false};
-    drawShop(panel.querySelector('.now'),{...common,estate:s.estate,upgrades:s.upgrades,lampLit:s.lampLit,streetBoard:s.streetBoard,alley:s.alley,totalServed:s.totalServed});
+    drawShop(panel.querySelector('.now'),{...common,estate:s.estate,upgrades:s.upgrades,lampLit:s.lampLit,streetBoard:s.streetBoard,alley:s.alley,pottery:s.pottery,totalServed:s.totalServed});
     drawShop(panel.querySelector('.past'),{...common,estate:estate.get({upgrades:[]}),upgrades:[],lampLit:false});
     const slider=panel.querySelector('input');slider.addEventListener('input',()=>slider.parentElement.style.setProperty('--split',slider.value+'%'));
   }
@@ -141,23 +141,29 @@
     addGrowthComparison(s);
     $('journal').firstElementChild.insertAdjacentHTML('afterend',signature.journal(s));
     $('journal').firstElementChild.insertAdjacentHTML('afterend',alleyUI.gallery(s));
+    if(s.pottery.open)$('journal').firstElementChild.insertAdjacentHTML('afterend','<article class="journal-card inn-booklink"><div><h2>阿禾的陶器工坊</h2><p>已经出窑 '+s.pottery.fired+' 件，收到 '+Object.keys(s.pottery.seals).length+' 位街坊的回笺。</p></div><button data-nav="pottery" data-pot-gallery>看作品与回笺</button></article>');
     if(s.inn.open)$('journal').firstElementChild.insertAdjacentHTML('afterend','<article class="journal-card inn-booklink"><div><h2>河畔客栈的住客</h2><p>已接待 '+s.inn.roomNights+' 间夜，收到了 '+Object.keys(s.inn.cards).length+' 种旅客印记。</p></div><button data-nav="inn" data-inn-book>翻客栈留言簿</button></article>');
     $('journal').querySelectorAll('[data-al-photo]').forEach(c=>window.AlleyArt.paint(c,'night',s,s.album.find(m=>m.day===Number(c.dataset.alPhoto)&&m.screening).screening));
     const storyBook=document.createElement('div');$('journal').firstElementChild.after(storyBook);
     window.StreetEventUI.book({host:storyBook,game,chime,toast,refresh:render});
-    $('journal').querySelectorAll('[data-photo]').forEach(c=>{const m=photos[+c.dataset.photo];drawShop(c,{day:m.day,weather:['clear','cloud','rain','clear','cloud','rain','clear'][(m.day-1)%7],estate:m.estate||estate.get({upgrades:m.upgrades||[]}),upgrades:m.upgrades||[],lampLit:m.lampLit,streetBoard:m.streetBoard,alley:m.alley,totalServed:m.totalServed,evening:m.id!=='open',guest:m.id==='open'?'post':''})})
+    $('journal').querySelectorAll('[data-photo]').forEach(c=>{const m=photos[+c.dataset.photo];drawShop(c,{day:m.day,weather:['clear','cloud','rain','clear','cloud','rain','clear'][(m.day-1)%7],estate:m.estate||estate.get({upgrades:m.upgrades||[]}),upgrades:m.upgrades||[],lampLit:m.lampLit,streetBoard:m.streetBoard,alley:m.alley,planter:m.planter,totalServed:m.totalServed,evening:m.id!=='open',guest:m.id==='open'?'post':''})})
   }
   function updateBalances(){
     const s=game.get();$('wallet').textContent=s.coins;
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';
   }
   function render(){
-    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈'}[view];
+    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈',pottery:'陶器工坊'}[view];
     $('dateStrip').innerHTML=view==='inn'?`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(s.inn.night)} 夜`:`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
     document.querySelectorAll('nav [data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===view);b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')});
     $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';$('signatureMenu').hidden=view!=='menu';
     $('alleySection').hidden=view!=='home';
     $('innPanel').hidden=view!=='inn';
+    $('potteryPanel').hidden=view!=='pottery';
+    if(view==='pottery'){
+      const update=()=>{const a=game.get().pottery;$('dateStrip').textContent='阿禾的窑院 · 已出窑 '+a.fired+' 件';updateBalances()};
+      update();window.PotteryUI.render({host:$('potteryPanel'),game,chime,toast,onChange:update});
+    }
     if(view==='inn')window.InnUI.render({host:$('innPanel'),game,chime,toast,onChange:()=>{const a=game.get().inn;updateBalances();$('dateStrip').innerHTML=`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(a.night)} 夜`;paintAssets($('dateStrip'))}});
     if(view==='home'){
       if(camera==='home'&&!s.upgrades.includes('loft'))camera='street';
@@ -206,7 +212,7 @@
     if(view==='shop'){window.DecorEditor.render({host:$('estateEditor'),game,chime,toast,onChange:updateBalances,...studioOptions});studioOptions={}}
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';paintAssets(document.querySelector('main'));
   }
-  function go(dest,historyMode=true){if(!views.includes(dest))return;window.StreetLife.stop();if(view==='shop'&&dest!=='shop')window.DecorEditor.destroy();view=dest;if(historyMode&&location.hash!=='#'+dest)history.pushState(null,'','#'+dest);render();window.scrollTo(0,0)}
+  function go(dest,historyMode=true){if(!views.includes(dest))return;window.StreetLife.stop();if(view==='shop'&&dest!=='shop')window.DecorEditor.destroy();if(view==='pottery'&&dest!=='pottery')window.PotteryUI.pause();view=dest;if(historyMode&&location.hash!=='#'+dest)history.pushState(null,'','#'+dest);render();window.scrollTo(0,0)}
   function openStudio(options){if($('dialog').open)close();studioOptions=options;go('shop')}
   window.addEventListener('popstate',()=>go(views.includes(location.hash.slice(1))?location.hash.slice(1):'home',false));
   function dlgHead(title){return `<div class="dialog-top"><h2 id="dialog-title">${html(title)}</h2><button class="close" data-click="close" aria-label="关闭">×</button></div>`}
@@ -248,6 +254,7 @@
     const recorded=[];
     const extras=Object.entries(r.garnishes||{}).filter(([k,id])=>window.AlleyLife.herbs[id]).map(([k,id])=>(k==='noodle'?'面碗':'饮料')+'配'+window.AlleyLife.herbs[id].name+' +'+window.AlleyLife.herbs[id].price+' 枚');
     if(r.recipe.glaze&&window.AlleyLife.glazes[r.recipe.glaze])extras.push(window.AlleyLife.glazes[r.recipe.glaze].name+'面碗');
+    if(r.recipe.ceramic)extras.push('手作面碗「'+r.recipe.ceramic.name+'」');
     if(r.riderBonus)extras.push('骑行队已取餐，另收酬谢 '+r.riderBonus+' 枚');
     if(p.topping)recorded.push('炒锅 '+displayNumber(p.topping.elapsed)+' 秒，平均 '+displayNumber(p.topping.heat)+' 档火，翻炒 '+p.topping.tosses+' 次');
     if(p.drink&&drink){
@@ -261,7 +268,7 @@
       <dl class="recipe-spec">${metrics.map(([label,v])=>`<div><dt>${label}</dt><dd>${html(v)}</dd></div>`).join('')}</dl>${recorded.length?`<details class="batch-details"><summary>查看这桌的炒制与调饮记录</summary>${recorded.map(v=>`<p>${html(v)}</p>`).join('')}</details>`:''}${breakdown}
       ${extras.length?'<p class="al-slip">'+html(extras.join(' · '))+'</p>':''}<div class="receipt-sum"><span>${html(accounting)}</span><b>实收 ${r.total} 枚</b></div>${window.StreetEventUI.receipt(r)}
       <div class="modal-actions">${firstLamp?button('去看看第一盏灯','firstLamp','sun'):button(historic?'收起出餐单':'回到营业台','close',historic?'book':'store')}</div>`);
-    window.drawPlatedBowl($('platedReceipt'),{thickness:p.width,cuts:Array.isArray(p.cuts)?p.cuts:[],stock:p.stock,oil:p.oil,egg:p.egg??false,glaze:p.glaze,herb:p.herb,dish:r.dishId,topping:topping?.id,softness:/软|烂/.test(texture)?1.8:/硬|生/.test(texture)?.6:1});
+    window.drawPlatedBowl($('platedReceipt'),{thickness:p.width,cuts:Array.isArray(p.cuts)?p.cuts:[],stock:p.stock,oil:p.oil,egg:p.egg??false,glaze:p.glaze,ceramic:p.ceramic,herb:p.herb,dish:r.dishId,topping:topping?.id,softness:/软|烂/.test(texture)?1.8:/硬|生/.test(texture)?.6:1});
     if(drink)window.drawMixedDrink($('receiptDrink'),drink.id,p.drink);
   }
   function help(){
@@ -274,6 +281,7 @@
       <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
       <li><b>走进街坊生活。</b>装好阳台就能播种香料。划出车位后可以约菜农、陶匠或骑行队。第三天起能筹备电影夜市，打烊后开映，亲手送餐、拍合影。</li>
       <li><b>去河畔开客栈。</b>在「河畔客栈」接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。熄灯才推进客栈一夜，房钱可以在两家店通用。</li>
+      <li><b>在陶器工坊开窑。</b>按住泥坯边缘塑形，蘸釉在器身画纹，拉风箱烧过三段窑火。出窑后为作品落款，可以交付、陈列或送去店里使用。</li>
       <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
       <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
   }
@@ -335,7 +343,7 @@
       return;
     }
     if(t.id==='sound'){sound=!sound;try{localStorage.setItem('noodlenook.sound',sound?'on':'off')}catch{}soundLabel();if(sound)chime('start');toast(sound?'声音已打开':'声音已关闭');return}
-    if(t.dataset.nav){e.preventDefault();if(t.hasAttribute('data-inn-book'))window.InnUI.openBook();go(t.dataset.nav);return}
+    if(t.dataset.nav){e.preventDefault();if(t.hasAttribute('data-inn-book'))window.InnUI.openBook();if(t.hasAttribute('data-pot-gallery'))window.PotteryUI.openGallery();if($('dialog').open)close();go(t.dataset.nav);return}
     if(t.dataset.project){openStudio({initialItem:t.dataset.project});return}
     if(t.dataset.camera){if(t.dataset.camera==='home'&&!game.get().upgrades.includes('loft')){openStudio({initialItem:'loft'});return}camera=t.dataset.camera;render();return}
     if(t.hasAttribute('data-neighbors')){openStudio({initialTab:'neighbors'});return}

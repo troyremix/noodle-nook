@@ -1,5 +1,6 @@
 (() => {
   const shapes={
+    vase:['8,3 16,3 16,5 14,6 14,9 16,11 19,14 19,17 17,20 15,21 9,21 7,20 5,17 5,14 8,11 10,9 10,6 8,5 8,3','7,15 10,16 13,15 17,16'],
     key:['13,4 17,3 21,6 21,10 18,13 14,13 6,21 3,21 3,18 5,16 7,16 7,14 11,10 11,7 13,4','16,7 17,6 18,7 17,8 16,7'],
     store:['3,10 4,5 20,5 21,10 20,12 17,12 15,10 13,12 10,12 8,10 6,12 4,12 3,10','5,13 5,20 19,20 19,13','9,20 9,15 14,15 14,20'],
     hammer:['4,19 13,10 16,13 7,22 4,19','10,6 14,2 17,2 21,6 19,8 17,7 15,10 12,9 10,6'],
@@ -216,7 +217,7 @@
   }
   window.drawPlatedBowl=function(canvas,recipe={}){
     canvas.width=270;canvas.height=118;
-    const b=brushes(canvas.getContext('2d')),id=vessels[recipe.topping]?recipe.topping:'plain';
+    const g=canvas.getContext('2d'),b=brushes(g),id=vessels[recipe.topping]?recipe.topping:'plain';
     const glaze=window.AlleyLife?.glazes[recipe.glaze],s=glaze?{...vessels[id],...glaze}:vessels[id];
     const {cx,cy,rx,ry}=s,{thickness=3,oil=3,stock=50,cuts=[],softness=1}=recipe;
     counter(b,id);
@@ -224,7 +225,14 @@
     if(id==='tofu'){b.oval(227,31,14,7,'#43748a');b.oval(225,29,13,6,'#d7e7d5');b.line(232,26,249,12,4,'#3d718a')}
     else if(id==='mushroom'){b.line(8,68,29,103,3,'#9f7957');b.line(14,67,35,101,2,'#d4b681')}
     else{const X=id==='pork'?210:208;b.line(X+3,10,X+25,89,3,'#624139');b.line(X+10,8,X+31,86,3,'#755242');b.line(X+4,10,X+8,25,1,'#e6bd88');b.line(X+11,9,X+15,23,1,'#ebc68e')}
-    vessel(b,id,s);
+    if(recipe.ceramic&&window.ClayArt){
+      const opts={x:0,base:0,scale:1,fired:true,lipRatio:.30};
+      const geo=window.ClayArt.geometry(recipe.ceramic,opts),sx=Math.min(1.35,94/Math.max(...geo.radii)),sy=Math.min(.95,65/geo.height);
+      b.oval(cx+3,cy+geo.height*sy+4,Math.max(...geo.radii)*sx*.67,5,'#8e7e65');
+      g.save();g.translate(cx,cy);g.scale(sx,sy);g.translate(-geo.cx,-geo.wellY);
+      window.ClayArt.draw(g,recipe.ceramic,opts);g.restore();
+      g.save();g.translate(cx,cy);g.scale(geo.wellRX*sx/(rx-11),geo.wellRY*sy/(ry-5));g.translate(-cx,-cy);
+    }else vessel(b,id,s);
     const rich=clamp((recipe.dish==='scallion'?.36:0)+stock/130,0,1);
     b.oval(cx,cy,rx-13,ry-7,mix('#f9d58c','#9a6137',rich));
     const thicknessPx=clamp(Math.round(thickness*.8),1,5),amount=clamp(25-thicknessPx*2,12,23);
@@ -248,5 +256,6 @@
       for(const d of [-1,1]){const x=cx+15;b.poly([[x,cy],[x+6*d,cy-9],[x+11*d,cy-10],[x+17*d,cy-14],[x+14*d,cy-5],[x+6*d,cy+2]],'#813e61');b.line(x,cy,x+14*d,cy-10,1,'#cd8a99')}
     }
     for(let i=0;i<2;i++){const X=cx-12+i*35,Y=cy-ry-6+i*2;b.line(X,Y+4,X-2,Y+1,1,'#e8dec6');b.line(X-2,Y+1,X,Y-3,1,'#e8dec6')}
+    if(recipe.ceramic&&window.ClayArt)g.restore();
   };
 })();

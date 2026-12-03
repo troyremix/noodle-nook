@@ -56,7 +56,8 @@
         '<div class="al-tools">'+Object.entries(catalog).map(([id,item])=>action(item.name,'receive',id)).join('')+'</div>';
     }else out+='<h3>'+A.visitors[v.who]+'</h3>'+msg(v.who==='farmer'?'菜筐已交接，三份'+A.herbs[v.choice].name+'已收到后厨。':v.who==='potter'?'已收下'+A.glazes[v.choice].name+'。可以在下方换碗。':a.job?'骑手在车边等你备餐。':'路餐已经送达。明天还可以约别的街坊。');
     if(a.job)out+=msg('待交路餐　'+A.combos[a.job].name+' · 送达另收 10 枚');
-    if(a.glazes.length)out+='<div class="al-glazes"><b>后厨用碗</b>'+a.glazes.map(id=>'<button class="al-tool" aria-pressed="'+(a.glaze===id)+'" data-al-cmd="glaze" data-value="'+id+'"><i class="al-swatch" style="background:'+A.glazes[id].body+'"></i>'+A.glazes[id].name+'</button>').join('')+'</div>';
+    if(v?.who==='potter')out+='<button type="button" class="al-btn" data-nav="pottery">跟阿禾去陶器工坊</button>';
+    if(a.glazes.length)out+='<div class="al-glazes"><b>后厨用碗</b>'+a.glazes.map(id=>'<button class="al-tool" aria-pressed="'+(a.glaze===id&&!window.Pottery.mounted(s.pottery,'bowl'))+'" data-al-cmd="glaze" data-value="'+id+'"><i class="al-swatch" style="background:'+A.glazes[id].body+'"></i>'+A.glazes[id].name+'</button>').join('')+'</div>';
     return out;
   }
   function select(label,key,map,value){

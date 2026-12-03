@@ -9,6 +9,7 @@
   const specials = window.HouseSpecials;
   const alley = window.AlleyLife;
   const inn = window.RiverInn;
+  const pottery = window.Pottery;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -119,6 +120,10 @@
   }
   function restoreReceipt(record) {
     if(!validReceipt(record))return null;
+    if(record.recipe.ceramic){
+      const piece=pottery.pieceFrom(record.recipe.ceramic);
+      if(piece?.form==='bowl')record.recipe.ceramic=piece;else delete record.recipe.ceramic;
+    }
     const special=record.signature;
     if(special&&(!Number.isSafeInteger(special.id)||special.id<1||typeof special.name!=='string'||
       !Number.isSafeInteger(special.sales)||special.sales<1))delete record.signature;
@@ -204,7 +209,7 @@
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
       kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,alley:alley.empty(),
-      inn:inn.empty(), seatedOrder: false, eggOrder: false, album: [{
+      inn:inn.empty(), pottery:pottery.empty(), seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
     };
@@ -254,6 +259,7 @@
       events.restore(loaded,record);
       alley.restore(loaded,record.alley);
       loaded.inn=inn.restore(record.inn);
+      loaded.pottery=pottery.restore(record.pottery);
       const cycle=alley.combos[loaded.alley.job];
       if(loaded.phase==='cooking'&&record.menuTicket?.rider===true&&cycle&&loaded.menuTicket?.topping===cycle.topping&&loaded.menuTicket?.drink===cycle.drink)loaded.menuTicket.rider=true;
       if(['served','summary','ending'].includes(loaded.phase)&&loaded.receipt?.riderBonus&&loaded.menuTicket)loaded.menuTicket.rider=true;
@@ -281,6 +287,7 @@
     if(id.startsWith('close-')){
       memory.estate=estate.get(state);memory.streetBoard=specials.street(state.houseSpecials);
       memory.alley=alley.snapshot(state);memory.totalServed=state.totalServed;
+      const planter=pottery.mounted(state.pottery,'planter');if(planter)memory.planter=clone(planter);
     }
     state.album.push(memory);
     // Keep the opening week and personal milestones when a long-running shop fills its journal.
@@ -404,6 +411,12 @@
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'pottery': {
+        const result=pottery.act(state,param);
+        if(!result.ok)return fail(result.message);
+        if(result.memory)remember(result.memory.id,result.memory.title,result.memory.text);
+        message=result.message;break;
+      }
       case 'inn': {
         const result=inn.act(state,param);
         if(!result.ok)return fail(result.message);
@@ -414,6 +427,7 @@
         const result=actionName==='garnish'?alley.garnish(state,param):
           alley[actionName](state,param?.cmd,param?.value);
         if(!result.ok)return fail(result.message);
+        if(actionName==='parking'&&(param?.cmd==='glaze'||(param?.cmd==='receive'&&alley.present(state)?.who==='potter')))state.pottery.mounted.bowl=null;
         if(result.memory){
           remember(result.memory.id,result.memory.title,result.memory.text);
           if(result.photo){
@@ -500,6 +514,8 @@
         const { guest, dish } = get();
         const receipt=menu.settle(judgeBowl(guest,dish,k),state);
         alley.settle(state,receipt);
+        const customBowl=pottery.mounted(state.pottery,'bowl');
+        if(customBowl){delete receipt.recipe.glaze;receipt.recipe.ceramic=clone(customBowl)}
         receipt.saleNumber=state.totalServed+1;
         state.receipt=receipt; state.receipts=[receipt,...state.receipts].slice(0,6);
         state.lastReward = receipt.total;

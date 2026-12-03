@@ -19,7 +19,7 @@
       (t?'<p class="sig-detail"><b>'+safe(t.name)+'</b>　'+safe(ingredients.join(' → '))+' · '+w.elapsed+' 秒 · '+w.heat+' 档 · 翻 '+w.tosses+' 铲</p>':'');
   }
   function bowl(canvas,dishId,r) {
-    window.drawPlatedBowl(canvas,{dish:dishId,thickness:r.width,stock:r.stock,oil:r.oil,egg:!!r.egg,glaze:r.glaze,herb:r.herb,cuts:r.cuts||[],
+    window.drawPlatedBowl(canvas,{dish:dishId,thickness:r.width,stock:r.stock,oil:r.oil,egg:!!r.egg,glaze:r.glaze,ceramic:r.ceramic,herb:r.herb,cuts:r.cuts||[],
       softness:/软|烂/.test(r.texture)?1.7:/硬|生/.test(r.texture)?.65:1,topping:r.topping?.id||null});
   }
   function board(s) {

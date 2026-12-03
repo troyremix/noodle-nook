@@ -8,11 +8,13 @@
   function at(g,x,y,k,paint){
     g.save();g.translate(Math.round(x),Math.round(y));g.scale(k,k);paint(brush(g));g.restore();
   }
-  function pot(g,x,y,k,kind,stage=0,watered=false){
+  function pot(g,x,y,k,kind,stage=0,watered=false,custom=null){
     at(g,x,y,k,({r,l,o,p})=>{
-      o(2,2,18,3,'#775c4f');p([[-16,-17],[15,-17],[11,0],[-10,0]],'#85513e');
+      o(2,2,18,3,'#775c4f');
+      if(custom){const geo=window.ClayArt.geometry(custom);window.ClayArt.draw(g,custom,{x:0,base:0,scale:19/geo.height,fired:true})}
+      else{p([[-16,-17],[15,-17],[11,0],[-10,0]],'#85513e');
       p([[-14,-16],[13,-16],[9,-2],[-8,-2]],'#be7855');r(-8,-12,3,8,'#dfa075');
-      r(-17,-19,34,5,'#d69969');r(-15,-18,30,2,watered?'#513a35':'#805a40');r(-12,-1,24,2,'#97593f');
+      r(-17,-19,34,5,'#d69969');r(-15,-18,30,2,watered?'#513a35':'#805a40');r(-12,-1,24,2,'#97593f')}
       if(!kind)return;
       const tall=stage===2?1:stage===1?.60:.34;
       g.save();g.translate(0,-18);g.scale(tall,tall);
@@ -53,7 +55,7 @@
     p([[10,129],[2,120],[0,121],[0,126],[8,135]],'#789985');r(10,122,13,3,'#9db397');r(12,129,2,6,'#7c9e84');
     l(324,0,332,48,'#786855');p([[323,44],[335,41],[338,54],[326,57]],'#e4c584');r(327,47,6,4,'#8f9d65');r(327,42,2,5,'#82674e');
     p([[308,0],[360,0],[360,13],[325,6]],'#a86e50');for(let x=312;x<360;x+=9)p([[x,0],[x+6,0],[x+11,8],[x+5,7]],'#ead1a0');
-    for(let i=0;i<3;i++){const plant=s?.alley?.pots?.[i];pot(g,70+i*110,132,1.22,plant?.kind,plant?(window.AlleyLife.ripe(s,plant)?2:plant.watered||s.totalServed>plant.planted?1:0):0,plant?.watered)}
+    for(let i=0;i<3;i++){const plant=s?.alley?.pots?.[i];pot(g,70+i*110,132,1.22,plant?.kind,plant?(window.AlleyLife.ripe(s,plant)?2:plant.watered||s.totalServed>plant.planted?1:0):0,plant?.watered,i===0?window.Pottery.mounted(s?.pottery,'planter'):null)}
     p([[0,0],[66,0],[43,9],[30,10],[15,19],[0,22]],'#496f56');for(let i=0;i<12;i++){const x=(i*13)%65,y=(i*9)%15;r(x,y,4,2,'#729461')}
     for(const [x,y] of [[6,22],[15,19],[23,12],[39,8]]){l(x,y-4,x-2,y+6,'#4b775a');o(x-4,y+4,3,2,'#729161');r(x-2,y+7,3,3,'#d79a82')}
   }
@@ -210,7 +212,8 @@
   }
   function street(g,s,layout){
     const a=s.alley;if(!a)return;const b=layout.find(i=>i.id==='balcony');
-    if(b&&a.pots)a.pots.forEach((z,i)=>{if(z)pot(g,b.x*560-23+i*23,b.y*294-18,.46,z.kind,window.AlleyLife.ripe(s,z)?2:z.watered||s.totalServed>z.planted?1:0,z.watered)});
+    const planter=s.planter||window.Pottery.mounted(s.pottery,'planter');
+    if(b&&a.pots)a.pots.forEach((z,i)=>{if(z||i===0&&planter)pot(g,b.x*560-23+i*23,b.y*294-18,.46,z?.kind,window.AlleyLife.ripe(s,z)?2:z&&(z.watered||s.totalServed>z.planted)?1:0,z?.watered,i===0?planter:null)});
     const v=window.AlleyLife.present(s);if(v&&layout.some(i=>i.id==='parking'))vehicle(g,485,255,.91,v.who);
   }
   function streetMovie(g,s,time=0,frameOnly=false){

@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {prepareSides}=require('./helpers.cjs');
-const src=['estate.js','menu.js','events.js','specials.js','alley.js','inn.js','game.js'].map(f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8')).join('\n');
+const src=['estate.js','menu.js','events.js','specials.js','alley.js','inn.js','pottery.js','game.js'].map(f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8')).join('\n');
 const js=new vm.Script(src);
 function machine(seed){
   let raw=seed&&JSON.stringify(seed),game;

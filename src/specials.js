@@ -24,6 +24,7 @@
     const recipe = {width,elapsed,dose,heat,stock,salt,oil,texture,cuts,heatSeconds,egg:source.egg===true,topping:null};
     if(['scallion','shiso'].includes(source.herb))recipe.herb=source.herb;
     if(['jade','blue','amber'].includes(source.glaze))recipe.glaze=source.glaze;
+    const custom=window.Pottery?.pieceFrom(source.ceramic);if(custom?.form==='bowl')recipe.ceramic=custom;
     const t = source.topping;
     if (t) {
       const base = window.NoodleMenu.toppings.find(item => item.id === t.id);

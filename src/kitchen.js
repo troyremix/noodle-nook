@@ -222,7 +222,7 @@
     if(a.state.kitchen.stage!=='mix')return;
     const k=a.state.kitchen;
     a.plate ||= document.createElement('canvas');
-    window.drawPlatedBowl(a.plate,{thickness:k.width,stock:k.stock,oil:k.oil,egg:a.state.eggOrder,glaze:a.state.alley?.glaze,herb:a.state.alley?.garnish.noodle,dish:a.state.guest.dishId,softness:k.dose/a.state.preference.idealDose,topping:a.state.wok?.ready?a.state.order?.topping?.id:null});
+    window.drawPlatedBowl(a.plate,{thickness:k.width,stock:k.stock,oil:k.oil,egg:a.state.eggOrder,glaze:a.state.alley?.glaze,ceramic:window.Pottery.mounted(a.state.pottery,'bowl'),herb:a.state.alley?.garnish.noodle,dish:a.state.guest.dishId,softness:k.dose/a.state.preference.idealDose,topping:a.state.wok?.ready?a.state.order?.topping?.id:null});
   }
   function paint(a, now=performance.now()){
     if(!a.canvas?.isConnected || !a.state.kitchen)return;

@@ -514,7 +514,7 @@
     for(const x of [189,284]){r(x,162,5,17,'#71533f');r(x+1,164,1,14,'#bd9164')}
     r(283,149,25,4,'#96694b');r(281,146,29,4,'#c49766');r(283,146,25,1,'#e6c087');
     for(const x of [283,305]){r(x,153,3,14,'#755742');r(x+1,153,1,12,'#ac845d')}
-    if(m.tray)amenity(t,m.tray,295,146);
+    if(m.tray&&!(m.tray==='tea'&&m.cup))amenity(t,m.tray,295,146);
     else{r(299,144,6,2,'#927458');r(299,143,6,1,'#cfbe9d')}
   }
   function amenity(t,id,x,y){
@@ -691,6 +691,8 @@
   function room(g,m){
     const t=tools(g),{r,l,o}=t,v=textiles[m.room]||textiles.willow;
     wall(t,m,v);roomWindow(g,m,v);floor(t,m);madeBed(t,m,v);
+    if(m.vase)window.ClayArt.draw(g,m.vase,{x:123,base:118,scale:.25,fired:true});
+    if(m.cup&&m.tray==='tea'){o(295,145,11,2,'#876347');window.ClayArt.draw(g,m.cup,{x:295,base:145,scale:.17,fired:true})}
     for(let i=0;i<slots.length;i++){
       const [x,y]=slots[i],item=m.slots?.[i],floorY=y+13;
       if(item){

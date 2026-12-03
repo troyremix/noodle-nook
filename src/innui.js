@@ -13,13 +13,14 @@
   function art(kind,id='',label=''){
     return '<canvas data-inn-art="'+kind+'" data-art-id="'+id+'"'+(label?' role="img" aria-label="'+label+'"':' aria-hidden="true"')+'></canvas>';
   }
-  function model(a,r){
+  function model(a,r,pottery){
     return {room:r?.id||'willow',rooms:a.rooms.length||1,night:a.night,weather:I.weather(a),
       slots:r?.slots||[],curtain:r?.curtain??50,guest:r?.stay?.guest||null,tray:r?.stay?.tray||null,
-      returning:!!a.visits[r?.stay?.guest],stamps:Object.keys(a.cards).length};
+      returning:!!a.visits[r?.stay?.guest],stamps:Object.keys(a.cards).length,
+      cup:r?.id==='willow'?window.Pottery.mounted(pottery,'cup'):null,vase:r?.id==='willow'?window.Pottery.mounted(pottery,'vase'):null};
   }
-  function paint(host,a,r){
-    const info=model(a,r);
+  function paint(host,a,r,pottery){
+    const info=model(a,r,pottery);
     host.querySelectorAll('[data-inn-art]').forEach(c=>{
       const kind=c.dataset.innArt,id=c.dataset.artId,details={...info};
       if(kind==='item')details.item=id;
@@ -172,7 +173,7 @@
     const r=a.rooms.find(q=>q.id===ui.room)||a.rooms[0];if(r)ui.room=r.id;
     const inner=!a.open?welcome():toolbar(a)+({desk:()=>frontDesk(a,r),bank:()=>bank(s),book:()=>book(a),ledger:()=>ledger(a)})[ui.tab]();
     host.innerHTML=inner+'<p class="in-feedback" role="status">'+ui.notice+'</p>';
-    paint(host,a,r);
+    paint(host,a,r,s.pottery);
     if(old?.dataset.inn){
       const next=[...host.querySelectorAll('[data-inn]')].find(b=>b.dataset.inn===old.dataset.inn&&b.dataset.id===old.dataset.id);
       if(next&&!next.disabled)next.focus({preventScroll:true});
@@ -233,7 +234,7 @@
       const result=bound.game.act('inn',{cmd:'curtain',at:shownNight,room:ui.room,value:Number(e.target.value)});
       if(!result.ok){ui.notice=result.message;bound.onChange();draw();return}
       const a=result.state.inn,r=a.rooms.find(q=>q.id===ui.room);e.target.parentNode.querySelector('output').textContent=r.curtain+'%';
-      window.InnArt.paint(host.querySelector('[data-inn-art=room]'),'room',model(a,r));
+      window.InnArt.paint(host.querySelector('[data-inn-art=room]'),'room',model(a,r,result.state.pottery));
     });
     host.addEventListener('change',e=>{if(e.target.hasAttribute('data-inn-curtain')){ui.notice='';draw()}});
     host.addEventListener('pointerdown',e=>{
