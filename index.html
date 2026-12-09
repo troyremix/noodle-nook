@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f2e8">
-<title>巷口小馆 · 面馆、客栈与陶器工坊</title>
+<title>巷口小馆 · 面馆、客栈、陶器工坊与柳汀船行</title>
 <style>
 :root{--paper:#f7f4eb;--card:#fffdf6;--ink:#303e32;--soft:#697366;--green:#3d654c;--line:#dcd8c8;--orange:#a9472e;--shadow:0 3px 0 #494d3520;--mono:"Courier New",monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(#a49d801e .7px,transparent .8px);background-size:5px 5px;font:15px/1.55 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #a54827;outline-offset:4px}button{border:0;background:none}a{text-decoration:none}button:disabled{cursor:default}i[data-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none;width:18px;height:18px}i canvas{width:100%;height:100%}canvas{display:block}canvas[data-sprite],#world,.brand-mark{image-rendering:pixelated}h1,h2,h3,p{margin:0}.mast{background:#fdfaf1;border-bottom:1px solid #d6d4c4}.mast-inner,main{max-width:1280px;margin:auto;padding:0 clamp(20px,4.1vw,64px)}.mast-inner{display:flex;align-items:center;height:78px;gap:clamp(22px,5.4vw,88px)}.brand{display:flex;align-items:center;gap:12px;flex:none}.brand-mark{width:43px;height:43px}.brand b{font-family:"Microsoft YaHei",sans-serif;font-size:23px;line-height:1.2;letter-spacing:2px;font-weight:900;color:#344733}.brand small{display:block;font:700 9px/1.7 var(--mono);letter-spacing:2.3px;color:#697360}.mast nav{display:flex;align-items:center;height:100%;gap:13px}.nav-btn{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:700;padding:8px 15px;border:1px solid transparent;border-radius:5px;color:#667063}.nav-btn:hover,.tool:hover{background:#eeeedd}.nav-btn.active{color:#335740;background:#e4eadb;border-color:#cbd7c2}.tools{margin-left:auto;display:flex;gap:10px}.tool,.close{width:35px;height:35px;border:1px solid #d5d4c4;background:#fffdf6;border-radius:5px;display:grid;place-items:center}.tool i{width:19px;height:19px}.page-heading{display:flex;align-items:center;justify-content:space-between;margin:27px 0 20px}.heading-left{display:flex;align-items:flex-start;flex-direction:column;gap:3px}.date-strip{display:flex;align-items:center;gap:7px;color:#61705a;font-size:12px;font-weight:700;letter-spacing:1.5px}.date-strip i{color:#ad7932;width:16px;height:16px}h1{font-size:clamp(29px,2.7vw,38px);line-height:1.36;letter-spacing:2px;font-weight:900}.wallet{display:flex;align-items:center;gap:12px;background:#f3eddb;border:1px solid #d8cfb5;border-radius:6px;padding:8px 17px 8px 12px;min-width:134px}.wallet-icon{width:33px;height:33px;display:grid;place-items:center}.wallet-icon canvas{width:35px;height:35px}.wallet small{display:block;color:#776d51;font-size:11px;font-weight:700;letter-spacing:.5px;line-height:1.5}.wallet strong{font:700 23px/1.05 var(--mono);color:#4e4935}.wallet em{font-size:11px;font-style:normal;margin-left:5px;color:#71694f}
@@ -686,6 +686,135 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
 @media(max-width:385px){.mast nav{gap:0}.nav-btn{font-size:12px}.pt-steps li:not(:last-child)::after{margin:0 4px}.pt-tabs .pt-btn{font-size:12px}}
 
 </style>
+<style>
+#ferryPanel{--river:#315e59;--deep:#263f3d;--muted:#61746a;--ochre:#a9673e;--rule:#cbc9b6;--sheet:#fcf8ec;color:var(--deep);margin-bottom:30px}
+#ferryPanel[hidden]{display:none}
+#ferryPanel button,#ferryPanel input{font:inherit}
+#ferryPanel button:focus-visible,#ferryPanel input:focus-visible{outline:3px solid #c57b3f;outline-offset:2px;z-index:2}
+#ferryPanel button:disabled{opacity:.49;cursor:default}
+#ferryPanel h2,#ferryPanel h3,.fr-figure figcaption strong{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+.fr-tabs{display:flex;align-items:center;gap:5px;border-bottom:1px solid #bfc7b7;margin:0 0 15px;padding:0 0 6px}
+.fr-tabs button{font-weight:700!important;color:#617267;padding:7px 17px;border:1px solid transparent;border-radius:4px}
+.fr-tabs button[aria-pressed=true]{background:#dfe8db;border-color:#c0d1bd;color:#2e5648}
+.fr-tabs button:not([aria-pressed=true]):not(:disabled):hover{background:#eaeade}
+.fr-columns{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(294px,1fr);gap:clamp(13px,2vw,23px);align-items:start}
+.fr-columns>*{min-width:0}
+.fr-left{display:grid;gap:13px;min-width:0}
+.fr-figure,.fr-panel,.fr-ticket,.fr-passage{margin:0;border:1px solid var(--rule);border-radius:7px;background:var(--sheet);box-shadow:0 3px 0 #41493413}
+.fr-figure{overflow:hidden;border-color:#799384}
+.fr-waterside{position:relative;background:#86a99b}
+.fr-waterside canvas,.fr-deck canvas,.fr-workbench canvas,.fr-pilot canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.fr-weather{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid #efe6cead;border-radius:3px;background:#efeadae8;color:#3b514a;font-size:12px;font-weight:700}
+.fr-weather i[data-icon]{width:15px;height:15px}
+.fr-figure figcaption{display:flex;align-items:center;justify-content:space-between;padding:12px 17px;background:#2e514e;color:#f9edce;gap:9px;border-top:2px solid #ddbc82}
+.fr-figure figcaption small,.fr-tickethead small,.fr-arrived small{display:block;font-weight:700;font-size:11px;letter-spacing:1.4px}
+.fr-figure figcaption small{color:#c3d1ba;margin-bottom:2px}
+.fr-figure figcaption strong{display:block;font-size:clamp(22px,2.4vw,31px);line-height:1.28;letter-spacing:2px}
+.fr-capname{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#eee1ba}
+.fr-capname i{width:8px;height:8px;border:2px solid #dbb576;transform:rotate(45deg)}
+.fr-rackinfo{display:flex;justify-content:space-between;gap:6px;padding:11px 12px;border-block:1px solid var(--rule);color:var(--muted);font-size:12px}
+.fr-rackinfo b{font:700 18px/1 var(--mono);color:#31584e}
+.fr-notice,.fr-arrived{display:flex;align-items:center;gap:10px;border-left:3px solid #92a68b;padding:8px 13px}
+.fr-notice>i{color:#597564}.fr-notice strong,.fr-fit>b{font-size:14px}
+.fr-notice p,.fr-arrived p,.fr-smallnote,.fr-trim,.fr-fit p,.fr-ticket>p{font-size:13px;line-height:1.65;color:#56695f}
+.fr-arrived{border:1px dashed #bdbaa1;background:#f5f0df;justify-content:space-between}
+.fr-arrived small{color:#806742}
+.fr-panel,.fr-ticket,.fr-passage{padding:clamp(13px,1.6vw,21px)}
+.fr-ticket{position:relative;border-top:4px solid #42736a;padding-top:14px;background-color:#fbf6e7;background-image:radial-gradient(#9a825417 .7px,transparent .8px);background-size:5px 5px}
+.fr-tickethead,.fr-head,.fr-minihead,.fr-fare,.fr-current{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fr-tickethead{padding-bottom:11px;margin-bottom:10px;border-bottom:1px dashed #bfb9a3}
+.fr-tickethead small{color:#687a6a}
+#ferryPanel h2{font-size:clamp(21px,2.05vw,28px);line-height:1.35;color:#294c45;letter-spacing:1px}
+#ferryPanel h3{font-size:19px}
+.fr-serial{font:700 16px var(--mono);color:#8f6045;white-space:nowrap}
+.fr-head{margin-bottom:12px}
+.fr-head small,.fr-minihead small,.fr-current small{color:var(--muted);font-size:12px}
+.fr-ticket fieldset{min-width:0;padding:0;border:0;margin:10px 0 13px}
+.fr-ticket legend,.fr-minihead>b,.fr-range{font-size:13px;font-weight:700;color:#3a554b}
+.fr-ticket legend{margin:0 0 5px;padding:0}
+.fr-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fr-choices button,.fr-inventory button,.fr-fit button,.fr-upgrades button{border:1px solid #c8c5ad;border-radius:4px;background:#fbf7e9;padding:7px 6px;color:#4f6558;font-weight:700!important}
+.fr-choices button[aria-pressed=true],.fr-inventory button[aria-pressed=true],.fr-plans button[aria-pressed=true],.fr-diagnostics button[aria-pressed=true],.fr-loglist button[aria-pressed=true]{background:#dce7d9;border-color:#72937f;color:#2c5145}
+.fr-choices button:hover:not(:disabled),.fr-plans button:hover,.fr-inventory button:hover,.fr-fit button:hover,.fr-upgrades button:hover:not(:disabled){border-color:#4f7d66}
+.fr-choices b,.fr-choices small,.fr-loadrow strong,.fr-loadrow small,.fr-plans b,.fr-plans small,.fr-upgrades b,.fr-upgrades small,.fr-loglist b,.fr-loglist small{display:block}
+.fr-choices small,.fr-loadrow small,.fr-plans small,.fr-upgrades small,.fr-loglist small{color:#657467;font-size:11px;line-height:1.55;font-weight:400}
+.fr-choices b{font-size:14px}
+.fr-loading{border-top:1px dashed #bfb9a3;padding-top:9px}
+.fr-loadrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
+.fr-loadrow strong,.fr-upgrades b,.fr-plans b,.fr-loglist b{font-size:14px}
+.fr-stepper{display:grid;grid-template-columns:30px 24px 30px;text-align:center;align-items:center}
+.fr-stepper button{padding:2px;border:1px solid #c5c4ab;background:#f3eedb;border-radius:4px;color:#3f6554;min-height:29px}
+.fr-stepper output,.fr-current span,.fr-fit p b{font-weight:700}
+.fr-fare{border-top:1px dashed #bfb9a3;margin:7px 0 10px;padding-top:8px;font-size:13px}
+.fr-fare b,.fr-money dd{color:#97603d;font-size:17px}
+.fr-primary{display:block;width:100%;border:1px solid #315a4d;border-radius:4px;background:#386555;color:#fff8df;min-height:41px;letter-spacing:.6px;font-weight:700!important;box-shadow:inset 0 -2px #20453633}
+.fr-primary:hover:not(:disabled){background:#2c594c}
+.fr-alert{color:#9b4d35!important;margin:5px 0 9px}
+.fr-text{color:#386553;font-weight:700!important;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+.fr-ticket>.fr-primary,.fr-ticket>.fr-smallnote,.fr-fit,.fr-trim{margin-top:11px}
+.fr-passage ol{display:flex;flex-wrap:wrap;gap:9px 17px;list-style:none;padding:0;margin:7px 0 0}
+.fr-passage li{font-size:13px;color:#65766b}.fr-passage li i{display:inline-block;width:8px;height:8px;border:1px solid #839b88;border-radius:50%;margin-right:5px}
+.fr-passage .passed i{background:#739382}.fr-passage .next{font-weight:700;color:#a05f3d}.fr-passage .next i{background:#b37b4e}
+.fr-pilot,.fr-workbench,.fr-deck{border:1px solid #73877a;border-radius:5px;overflow:hidden;position:relative;background:#517e77}
+.fr-pilot{margin:10px 0 5px}.fr-pilot canvas{touch-action:none;cursor:ew-resize}
+.fr-current{font-size:12px;color:var(--river)}
+.fr-range{display:block;margin:11px 0}
+.fr-range output{float:right;font:700 16px var(--mono);color:#9c623c}
+.fr-range input{display:block;width:100%;margin:4px 0 0;accent-color:#3d6c59;cursor:ew-resize;min-height:24px}
+.fr-grid{position:absolute;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));left:17.5%;top:24.375%;width:65%;height:51.25%}
+.fr-grid button{border:1px dashed #67523752;color:#fff6d2;font-weight:900!important;font-size:21px!important;padding:0;border-radius:2px;text-shadow:0 1px 2px #483d2b}
+.fr-grid button:hover,.fr-grid .selected{background:#ffe8a955;outline:2px solid #ffe1a7;outline-offset:-3px}
+.fr-grid button.good{background:#375f52a8;outline:2px solid #ebdfa4;outline-offset:-3px}
+.fr-grid button.bad{background:#8f443da8;outline:2px solid #f1bc91;outline-offset:-3px}
+.fr-panel .fr-rackinfo{padding:13px 0;margin:3px 0 9px;border-top:0}
+.fr-inventory{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.fr-inventory button,.fr-fit button,.fr-upgrades button{font-size:12px!important;padding:5px 8px}
+.fr-upgrades>div,.fr-plans button,.fr-loglist button{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fr-upgrades>div{border-top:1px solid #d9d5c0;padding:9px 0}.fr-upgrades>div:last-child{padding-bottom:0}
+.fr-upgrades button{white-space:nowrap}
+.fr-plans{display:grid;gap:7px}
+.fr-plans button,.fr-loglist button{width:100%;padding:9px;border:1px solid #cbc9b6;background:#faf6e8;border-radius:4px;text-align:left}
+.fr-plans i{width:12px;height:18px;flex:none;background:var(--swatch);border:2px solid #fff2c3;box-shadow:0 0 0 1px #a99d7c}
+.fr-plans span,.fr-loglist div{flex:1}
+.fr-plans em,.fr-loglist em,.fr-diagnostics em{font-size:12px;color:#57705e;font-style:normal;white-space:nowrap}
+.fr-fit{border-top:1px dashed #c3bba3;padding-top:11px}.fr-fit button{margin:7px 6px 0 0}
+.fr-diagnostics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.fr-diagnostics button{min-width:0;background:#f2eddd;border:1px solid #c5c4af;border-radius:4px;text-align:left;padding:8px}
+.fr-diagnostics span{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px}.fr-diagnostics b{font-size:14px}
+.fr-diagnostics button>i,.fr-diagnostics button>i>i{display:block;height:4px;background:#d0cdb8;margin-top:4px}
+.fr-diagnostics button>i>i{background:#61876b;margin:0}
+.fr-pin{position:absolute;top:48%;transform:translate(-50%,-50%);border:2px solid #eacf92;border-radius:50%;background:#574e3d;color:#fff1be;width:34px;height:34px;line-height:1!important}
+.fr-target,.fr-guide{position:absolute;top:18%;height:62%;width:3px;pointer-events:none;background:#f8f0d1;box-shadow:0 0 0 1px #635d48}
+.fr-guide{background:#d38c43;top:23%;height:52%}
+.fr-loglist{display:grid;gap:5px}.fr-loglist button>span{font:700 14px var(--mono);color:#956b4c}
+.fr-money{padding:5px 0;margin:10px 0;border-block:1px dashed #bdb79d}.fr-money div{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}
+.fr-money dd{margin:0;font-weight:700;font-size:14px}.fr-money div:last-child{border-top:1px solid #d1c9af;margin-top:4px;padding-top:6px;font-weight:700}
+.fr-stamp{color:#9b604c;border:2px double #aa7460;padding:2px 6px;font-family:serif;transform:rotate(-5deg)}
+.fr-stormchoices{display:grid;gap:8px;margin-top:15px}
+.fr-consign{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:13px;font-weight:700}
+.fr-consign select{max-width:70%;border:1px solid #acae96;border-radius:3px;background:#fffbed;color:#3c594b;padding:6px;font:inherit}
+.fr-stormchoices button{text-align:left;border:1px solid #a4b3a2;border-left:3px solid #648978;background:#e7ecdd;border-radius:3px;padding:9px 12px;color:#314f45}
+.fr-stormchoices button:hover:not(:disabled){background:#dbe6d7}.fr-stormchoices b,.fr-stormchoices small{display:block}.fr-stormchoices small{font-size:12px;color:#54685c}
+.mast nav{min-width:0;overflow-x:auto;scrollbar-width:thin}.mast .tools{flex-shrink:0}
+@media(min-width:1231px){.mast-inner{column-gap:clamp(16px,2vw,32px)}}
+@media(min-width:701px) and (max-width:1230px){.mast-inner{gap:clamp(8px,1.3vw,16px)}.mast nav{gap:3px}.mast .nav-btn{padding-inline:7px}}
+@media(min-width:701px) and (max-width:950px){.mast .nav-btn i[data-icon]{display:none}.mast .nav-btn{font-size:12px;padding-inline:6px}}
+@media(max-width:880px){.fr-columns{grid-template-columns:minmax(0,1.3fr) minmax(274px,1fr);gap:12px}.fr-figure figcaption{padding:9px 12px}}
+@media(max-width:700px){.mast nav{max-width:100%;min-width:0;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.mast .nav-btn{flex:none}.fr-columns{grid-template-columns:minmax(0,1fr);gap:12px}.fr-left{gap:9px}.fr-tabs{gap:1px;margin-bottom:10px}.fr-tabs button{padding:7px 11px}.fr-columns .fr-rackinfo{padding-block:8px}.fr-ticket,.fr-panel,.fr-passage{padding:13px}.fr-cross .fr-left{display:none}.fr-figure figcaption small{font-size:10px}.fr-waterside .fr-weather{top:7px;right:7px}.fr-capname{font-size:11px}.fr-head small{font-size:11px}.fr-notice,.fr-arrived{padding:5px 9px}.fr-stepper{grid-template-columns:36px 27px 36px}.fr-stepper button{min-height:33px}.fr-diagnostics button{padding:6px}.fr-rackinfo{font-size:11px}}
+@media(max-width:410px){.mast .nav-btn{padding-inline:4px;font-size:12px}.mast nav{gap:1px}.fr-tabs button{font-size:13px!important}.fr-head{align-items:baseline}.fr-rackinfo b{font-size:15px}}
+@media(max-width:700px){
+  .fr-cross.fr-squall .fr-left{display:block}.fr-cross.fr-squall .fr-passage,.fr-cross.fr-squall figcaption{display:none}
+  .fr-cabin .fr-left,.fr-cabin .fr-ticket{display:contents}
+  .fr-cabin .fr-tickethead{display:none}
+  .fr-cabin .fr-plans{order:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .fr-cabin .fr-plans button{padding:6px;gap:5px}.fr-cabin .fr-plans i{display:none}
+  .fr-cabin .fr-plans b{font-size:13px}.fr-cabin .fr-plans small{font-size:10px}.fr-cabin .fr-plans em{font-size:11px}
+  .fr-cabin .fr-left>.fr-panel:first-child{order:2}
+  .fr-cabin .fr-fit{order:3;margin:0;padding-top:5px}.fr-cabin .fr-primary{order:4;margin:0}
+  .fr-cabin .fr-left>.fr-panel:last-child{order:5}
+}
+
+</style>
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -694,6 +823,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     <button data-nav="home" class="nav-btn active"><i data-icon="store"></i>营业台</button>
     <button data-nav="inn" class="nav-btn"><i data-icon="key"></i>河畔客栈</button>
     <button data-nav="pottery" class="nav-btn"><i data-icon="vase"></i>陶器工坊</button>
+    <button data-nav="ferry" class="nav-btn"><i data-icon="boat"></i>柳汀船行</button>
     <button data-nav="menu" class="nav-btn"><i data-icon="pot"></i>菜单</button>
     <button data-nav="shop" class="nav-btn"><i data-icon="hammer"></i>布置铺</button>
     <button data-nav="book" class="nav-btn"><i data-icon="book"></i>小馆手记</button>
@@ -715,6 +845,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
  <section id="storeSection" class="store-section"><div class="section-heading"><div class="section-title"><i class="title-icon" data-icon="hammer"></i><h2>改造我的小馆</h2></div><button class="open-studio" data-nav="shop">打开布置铺 <i data-icon="arrow"></i></button></div><div id="products" class="project-shelf"></div></section>
  <section id="estateEditor" hidden aria-label="布置与扩建"></section>
  <section id="innPanel" hidden aria-label="河畔客栈经营"></section>
+ <section id="ferryPanel" hidden aria-label="柳汀船行经营"></section>
  <section id="potteryPanel" hidden aria-label="陶器工坊经营"></section>
  <section id="signatureMenu" hidden aria-label="我的招牌面"></section>
  <section id="menuBoard" hidden aria-label="小馆菜单"></section>
@@ -1633,7 +1764,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   const isSpot=n=>Number.isInteger(n)&&n>=0&&n<4;
   const makeRoom=id=>({id,slots:[null,null,null,null],curtain:50,rate:'regular',stay:null,hold:null});
   const emptyFlood=()=>({count:0,marks:[],works:[],riderFriend:false,active:null});
-  const empty=()=>({open:false,night:1,rooms:[],gear:[],visits:{},cards:{},reputation:0,income:0,roomNights:0,last:null,past:[],flood:emptyFlood()});
+  const empty=()=>({open:false,night:1,rooms:[],gear:[],ferryGuests:{},ferryAway:null,visits:{},cards:{},reputation:0,income:0,roomNights:0,last:null,past:[],flood:emptyFlood()});
   const good=(message,memory)=>({ok:true,message,memory});
   const no=message=>({ok:false,message});
   const owned=(a,id)=>has(furniture,id)&&(furniture[id].price===0||a.gear.includes(id));
@@ -1786,6 +1917,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   }
   function restore(raw){
     const a=empty();
+    for(const id of guestIds)if(nat(raw?.ferryGuests?.[id])&&raw.ferryGuests[id]>0)a.ferryGuests[id]=raw.ferryGuests[id];
     if(raw?.open!==true)return a;
     a.open=true;
     if(nat(raw.night)&&raw.night>0)a.night=raw.night;
@@ -1804,6 +1936,8 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
         nat(b.start)&&b.start>0&&b.start<=a.night&&a.night<b.start+b.length){
         r.stay={guest:b.guest,start:b.start,length:b.length,rate:b.rate,tray:has(trays,b.tray)?b.tray:null};occupied.add(b.guest);
         if(b.reserved===true)r.stay.reserved=true;
+        if(nat(b.ferryTrip)&&b.ferryTrip>0)r.stay.ferryTrip=b.ferryTrip;
+        delete a.ferryGuests[b.guest];
       }
     }
     const held=new Set();
@@ -1830,12 +1964,17 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     const offset=((a.night-1)*2)%guestIds.length;
     const ordered=guestIds.slice(offset).concat(guestIds.slice(0,offset));
     const continuing=a.rooms.filter(r=>r.stay&&r.stay.start<a.night).map(r=>r.stay.guest);
-    return ordered.filter(id=>!continuing.includes(id)).slice(0,3);
+    const landed=Object.keys(a.ferryGuests);
+    const regular=ordered.filter(id=>id!==a.ferryAway&&!continuing.includes(id)&&!landed.includes(id));
+    return landed.concat(regular.slice(0,Math.max(0,3-landed.length)));
   }
   function tomorrow(a){
     const offset=(a.night*2)%guestIds.length;
     const carried=a.rooms.filter(r=>r.stay&&r.stay.start+r.stay.length>a.night+1).map(r=>r.stay.guest);
-    return guestIds.slice(offset).concat(guestIds.slice(0,offset)).filter(id=>!carried.includes(id)).slice(0,3);
+    return guestIds.slice(offset).concat(guestIds.slice(0,offset)).filter(id=>id!==a.ferryAway&&!carried.includes(id)).slice(0,3);
+  }
+  function boardFromFerry(a,stay){
+    if(a.ferryGuests[stay.guest]){stay.ferryTrip=a.ferryGuests[stay.guest];delete a.ferryGuests[stay.guest]}
   }
   function conflictTomorrow(a,r,id){
     return a.rooms.some(q=>q.stay&&(q===r||q.stay.guest===id)&&q.stay.start+q.stay.length>a.night+1);
@@ -1881,7 +2020,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     for(const r of a.rooms){
       if(!r.hold||r.hold.night!==a.night)continue;
       const h=r.hold;
-      r.stay={guest:h.guest,start:a.night,length:1,rate:h.rate,tray:null,reserved:true};r.hold=null;
+      r.stay={guest:h.guest,start:a.night,length:1,rate:h.rate,tray:null,reserved:true};boardFromFerry(a,r.stay);r.hold=null;
     }
     const count=Object.keys(a.cards).length;
     let memory;
@@ -1953,12 +2092,13 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       if(rates[r.rate].value>budget(a,id))return no('这位旅客的预算是 '+budget(a,id)+' 枚，可以换一档房价。');
       if(![1,2].includes(p.length)||p.length===2&&!guests[id].long&&!a.visits[id])return no('来信上约的是一夜。');
       if(p.length===2&&hasPromise(a,r,id))return no('明夜已有预订，可以先接待一夜。');
-      r.stay={guest:id,start:a.night,length:p.length,rate:r.rate,tray:null};
+      r.stay={guest:id,start:a.night,length:p.length,rate:r.rate,tray:null};boardFromFerry(a,r.stay);
       return good(guests[id].name+'收下了'+rooms[r.id].name+'的钥匙。');
     }
     if(!r.stay)return no('等旅客入住后就能送晚安盘。');
     if(cmd==='cancel'){
       if(r.stay.start!==a.night||r.stay.reserved)return no('这把钥匙已经提前留给客人了。');
+      if(r.stay.ferryTrip)a.ferryGuests[r.stay.guest]=r.stay.ferryTrip;
       r.stay=null;return good('钥匙放回前台，可以重新安排今晚的房间。');
     }
     if(cmd==='tray'){
@@ -2018,6 +2158,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   const offers=a=>{const ids=Object.keys(clients),i=(a.fired*2)%ids.length;return ids.slice(i).concat(ids.slice(0,i)).slice(0,3)};
   const pieceById=(a,id)=>a?.owned.find(p=>p.id===id);
   const mounted=(a,form)=>a?pieceById(a,a.mounted[form])||null:null;
+  const inStorage=(a,p)=>!!p&&!a.rack.includes(p.id)&&a.mounted[p.form]!==p.id;
   function guide(form,client){
     const f=forms[form],profile=f.guide.slice();let height=f.height;
     if(client==='child'){for(let i=1;i<profile.length;i++)profile[i]-=9;height-=4}
@@ -2093,6 +2234,11 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     s.coins+=base+bonus;a.income+=base+bonus;a.sales++;
     a.receipts.unshift({id:p.id,form:p.form,name:p.name,base,bonus,client});a.receipts=a.receipts.slice(0,12);
   }
+  function sellStored(s,p,bonus=0){
+    const a=s.pottery,base=market(p);
+    takePayment(s,p,base,bonus,null);a.owned=a.owned.filter(x=>x.id!==p.id);
+    return base+bonus;
+  }
   function act(s,q){
     const a=s.pottery,cmd=q?.cmd;
     if(cmd==='open'){
@@ -2114,10 +2260,11 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     }
     if(['mount','rack','store','sellStored'].includes(cmd)){
       const p=pieceById(a,q.id);if(!p)return no('这件作品已经交付，或还没有收入库房。');
+      if(s.ferry?.voyage?.pieceId===p.id)return no('这件作品正在船上，靠岸后由买家签收。');
       if(cmd==='rack'&&!a.rack.includes(p.id)&&a.rack.length>=capacity(a))return no('展位已满，先收回一件或加装长展架。');
       if(cmd==='sellStored'){
-        if(a.rack.includes(p.id)||a.mounted[p.form]===p.id)return no('先把使用中的作品收回库房，再交给赶集人。');
-        const base=market(p);takePayment(s,p,base,0,null);a.owned=a.owned.filter(x=>x.id!==p.id);return ok('「'+p.name+'」在集市售出，入账 '+base+' 枚。');
+        if(!inStorage(a,p))return no('先把使用中的作品收回库房，再交给赶集人。');
+        const base=sellStored(s,p);return ok('「'+p.name+'」在集市售出，入账 '+base+' 枚。');
       }
       releaseLocation(a,p.id);
       if(cmd==='mount')a.mounted[p.form]=p.id;
@@ -2206,7 +2353,288 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     d.rev++;return ok(message,memory);
   }
   function market(p){return forms[p.form].price+Math.round(p.firing/18)+(p.marks.length?2:0)}
-  window.Pottery={forms,clays,glazes,inks,tools,bands,zones,clients,upgrades,phases,empty,restore,act,pieceFrom,capacity,offers,mounted,pieceById,guide,target,report,refined,defaultName,market,firingName};
+  window.Pottery={forms,clays,glazes,inks,tools,bands,zones,clients,upgrades,phases,empty,restore,act,pieceFrom,capacity,offers,mounted,pieceById,inStorage,sellStored,guide,target,report,refined,defaultName,market,firingName};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const ports={
+    market:{name:'芦湾鱼市',short:'鱼市',cargo:'鲜鱼篓',unit:'篓',fare:9,kind:'fish'},
+    willow:{name:'柳汀客栈',short:'客栈',cargo:'春茶箱',unit:'箱',fare:8,kind:'tea'},
+    kiln:{name:'青瓦窑口',short:'窑口',cargo:'青瓷匣',unit:'匣',fare:11,kind:'clay'}
+  };
+  const skies={
+    clear:{name:'晴水',note:'水面平缓，适合试走近路。',flow:0},
+    mist:{name:'晨雾',note:'河标时隐时现，慢桨能多留些纠偏余地。',flow:5},
+    rain:{name:'暴雨',note:'第二段会遇雨墙。靠湾可以等雨，有货架还能系双绳护货。',flow:9},
+    low:{name:'浅水',note:'芦汊露出沙脊，满载时需要浅水龙骨。',flow:3}
+  };
+  const calendar=['clear','mist','low','rain','clear','rain','low','mist'];
+  const routes={channel:{name:'走大河',time:3,marks:['石桥洞','白鹭洲','埠头灯']},reed:{name:'穿芦汊',time:2,marks:['芦花口','沙脊弯']}};
+  const squalls={
+    wait:{name:'靠湾等雨',note:'多花两刻，保干燥，雨后横流减弱。',delay:2,flow:-6,wear:4},
+    lash:{name:'系双绳压篷',note:'多花一刻，保干燥。需要绑货木架。',delay:1,flow:-2,wear:8},
+    run:{name:'趁水抢渡',note:'照常赶路，横流更强，篷布多磨损。',delay:0,flow:4,wear:15}
+  };
+  const atSquall=v=>v?.sky==='rain'&&v.moves.length===1&&!v.squall;
+  const hulls={
+    skiff:{name:'乌篷客舟',cols:3,hold:4,price:0},
+    barge:{name:'双舱货驳',cols:4,hold:7,price:104}
+  };
+  const fittings={
+    bench:{name:'靠窗长凳',price:14,size:2,weight:1,note:'添 2 个客位',color:'#ba694f'},
+    rack:{name:'绑货木架',price:16,size:2,weight:2,note:'添 2 个货位',color:'#8a7641'},
+    chest:{name:'保鲜冰舱',price:24,size:1,weight:2,note:'鲜鱼保鲜，多得鱼钱',color:'#46878a'},
+    stove:{name:'船头茶炉',price:19,size:1,weight:1,note:'给旅客热茶，多收茶钱',color:'#a45937'}
+  };
+  const upgrades={
+    length:{name:'接长船身',price:38,note:'多一列舱格，载重加 2。'},
+    keel:{name:'浅水龙骨',price:32,note:'满载也能过浅滩，少磨船底。'},
+    tiller:{name:'铜套长舵',price:28,note:'航行时舵更稳，容易对准河标。'}
+  };
+  const parts={
+    hull:{name:'船底',warnAt:45,symptom:'船板渗水，过河要多花一刻。',steps:['合上补板','钉住船首一端','钉住船尾一端'],marks:[28,73]},
+    rudder:{name:'船舵',warnAt:50,symptom:'舵轴松旷，过河标的余量变小。',steps:['摆正舵叶','插进轴销','扣紧销环'],marks:[64,37]},
+    canvas:{name:'篷布',warnAt:50,symptom:'雨水会打湿旅客和货物。',steps:['拉齐布边','穿过第一针眼','收紧末针'],marks:[34,77]}
+  };
+  const keys=Object.keys, has=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+  const num=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const guests=()=>window.RiverInn.guests;
+  const guestName=id=>guests()[id]?.name||'赶集的街坊';
+  const ok=message=>({ok:true,message}),no=message=>({ok:false,message});
+  function newBoat(type,port){
+    return {type,port,up:[],parts:{hull:100,rudder:100,canvas:100},stock:{},layout:[
+      {kind:type==='skiff'?'bench':'rack',x:0,y:0,vertical:false},
+      {kind:'rack',x:0,y:1,vertical:false}
+    ]};
+  }
+  const empty=()=>({rev:0,trips:0,earned:0,selected:'skiff',boats:{skiff:newBoat('skiff','market')},voyage:null,repair:null,log:[]});
+  const boat=f=>f.boats[f.selected];
+  const weather=f=>calendar[f.trips%calendar.length];
+  const cols=b=>hulls[b.type].cols+Number(b.up.includes('length'));
+  const cells=(m)=>Array.from({length:fittings[m.kind].size},(_,i)=>[m.x+(m.vertical?0:i),m.y+(m.vertical?i:0)]);
+  function fits(b,m,skip=-1){
+    if(!has(fittings,m.kind)||!num(m.x)||!num(m.y)||typeof m.vertical!=='boolean')return false;
+    const used=b.layout.flatMap((item,i)=>i===skip?[]:cells(item));
+    return cells(m).every(([x,y])=>x<cols(b)&&y<2&&!used.some(([u,v])=>u===x&&v===y));
+  }
+  function capacity(b){
+    let seats=1,cargo=b.type==='barge'?2:1,trim=0;
+    for(const m of b.layout){
+      if(m.kind==='bench')seats+=2;
+      if(m.kind==='rack')cargo+=2;
+      const footprint=cells(m);
+      trim+=fittings[m.kind].weight*footprint.reduce((s,[,y])=>s+(y?1:-1),0)/footprint.length;
+    }
+    return {seats,cargo,trim,load:hulls[b.type].hold+2*Number(b.up.includes('length'))};
+  }
+  function candidate(s,dest){
+    if(dest!=='willow')return null;
+    const ids=keys(guests()),inn=s.inn;
+    return ids.map((_,i)=>ids[(s.ferry.trips+i)%ids.length]).find(id=>
+      !inn.ferryGuests[id]&&!inn.rooms.some(r=>r.stay?.guest===id||r.hold?.guest===id))||null;
+  }
+  function order(s,dest){
+    const f=s.ferry,b=boat(f),index=keys(ports).indexOf(dest),toInn=dest==='willow';
+    const guest=candidate(s,dest);
+    return {guest,people:toInn?2+f.trips%2:1+(f.trips+index)%3,freight:2+(f.trips+index)%3,
+      peopleFare:toInn?12:10,cargoFare:ports[b.port].fare+(dest==='kiln'?1:0)};
+  }
+  function restriction(s,dest,route,pax,freight){
+    const f=s.ferry,b=boat(f),c=capacity(b);
+    if(!has(ports,dest)||dest===b.port||!has(routes,route))return '先选另一处码头和航线。';
+    const o=order(s,dest);
+    if(!num(pax)||!num(freight)||pax>o.people||freight>o.freight)return '这班码头没有这么多客货。';
+    if(!pax&&!freight)return '至少带上一位旅客或一件货。';
+    if(pax>c.seats||freight>c.cargo||pax+freight>c.load)return '舱位或载重不足，少带一些或改装船舱。';
+    if(route==='reed'&&weather(f)==='low'&&pax+freight>=c.load-1&&!b.up.includes('keel'))return '眼下水浅。减载、走大河，或装浅水龙骨。';
+    if(b.parts.hull<20||b.parts.rudder<20)return '船底或船舵需要修到二成才能开航。';
+    if(f.repair)return '先收好修船工具，再开航。';
+    return '';
+  }
+  function pilot(b,v){
+    const i=v.moves.length,pi=keys(ports).indexOf(v.to),seed=v.id*13+i*29+pi*7;
+    const sign=(seed+i)%3===0?-1:1;
+    const stormFlow=i>0&&v.squall?squalls[v.squall].flow:0;
+    const current=sign*(4+(seed%7)+skies[v.sky].flow+stormFlow+(v.route==='reed'?5:0));
+    const c=capacity(b),drift=current+Math.round(c.trim*(v.pax+v.freight)/c.load);
+    const gate=clamp(31+(seed*7)%40,Math.max(18,drift+8),Math.min(82,92+drift));
+    const tolerance=8+(b.up.includes('tiller')?5:0)-(b.parts.rudder<parts.rudder.warnAt?3:0)-(v.route==='reed'?1:0);
+    return {gate,drift,tolerance,mark:routes[v.route].marks[i]||'泊位'};
+  }
+  function passage(b,v,helm,pace){
+    const p=pilot(b,v),landing=clamp(helm+p.drift,0,100),error=Math.abs(landing-p.gate);
+    const safe=error<=p.tolerance+(pace==='slow'?6:-1);
+    return {helm,pace,landing,safe,close:error<=4};
+  }
+  function bill(b,v){
+    const mishaps=v.moves.filter(m=>!m.safe).length,precise=v.moves.filter(m=>m.close).length;
+    const slow=v.moves.filter(m=>m.pace==='slow').length,rough=v.sky==='rain',short=v.route==='reed';
+    const storm=v.squall?squalls[v.squall]:null;
+    const time=v.moves.length+slow+mishaps+Number(b.parts.hull<parts.hull.warnAt)+(storm?.delay||0),deadline=4;
+    const fitted=k=>b.layout.some(m=>m.kind===k);
+    const dry=!rough||b.parts.canvas>=parts.canvas.warnAt||['wait','lash'].includes(v.squall),goods=ports[v.from].kind;
+    const travel=v.pax*v.peopleFare,freight=v.freight*v.cargoFare;
+    const timely=time<=deadline?3*(Number(v.freight>0)+Number(v.pax>0)):0;
+    const service=(v.pax&&dry?(precise+Number(fitted('stove'))*3)*v.pax:0);
+    const cargoBonus=goods==='fish'&&fitted('chest')?v.freight*4:goods==='clay'&&!mishaps?v.freight*3:0;
+    const loss=Math.min(freight, v.freight*(mishaps*(goods==='clay'?3:1)+Number(!dry)*2+(goods==='fish'&&!fitted('chest')&&time>deadline?2:0)));
+    const wear={hull:Math.max(1,3+2*Number(short)+mishaps*6-2*Number(b.up.includes('keel'))),
+      rudder:2+mishaps*4+Number(short),canvas:storm?.wear??(rough?12:2)};
+    const total=travel+freight+timely+service+cargoBonus-loss;
+    return {id:v.id,boat:b.type,from:v.from,to:v.to,route:v.route,sky:v.sky,pax:v.pax,boxes:v.freight,guest:v.guest,
+      travel,freight,timely,service,cargoBonus,loss,total,time,precise,mishaps,wear,squall:v.squall,sold:null};
+  }
+  function syncInn(s){
+    const v=s.ferry.voyage;
+    s.inn.ferryAway=v?.guest||null;
+  }
+  function sail(s,p){
+    const f=s.ferry,b=boat(f),v=f.voyage;
+    if(p.cmd==='depart'){
+      if(v)return no('船已经离岸了。');
+      const fail=restriction(s,p.to,p.route,p.pax,p.freight);
+      if(fail)return no(fail);
+      const o=order(s,p.to);
+      if(p.pax&&p.guest!==undefined&&p.guest!==o.guest)return no('客栈刚换了客单，请按现在等船的人重新配载。');
+      if(p.pieceId!=null&&(b.port!=='kiln'||!p.freight||!window.Pottery.inStorage(s.pottery,window.Pottery.pieceById(s.pottery,p.pieceId))))return no('请从窑口库房挑一件可售的作品，并给它留一个货位。');
+      f.voyage={id:f.trips+1,from:b.port,to:p.to,route:p.route,sky:weather(f),pax:p.pax,freight:p.freight,
+        guest:p.pax?o.guest:null,peopleFare:o.peopleFare,cargoFare:o.cargoFare,squall:null,pieceId:p.pieceId??null,moves:[]};
+      syncInn(s);return ok('解缆。看河标和水流，把船送进两支浮标之间。');
+    }
+    if(!v)return no('这班船还没离岸。');
+    const stages=routes[v.route].time;
+    if(p.cmd==='squall'){
+      if(!atSquall(v)||!has(squalls,p.kind)||p.kind==='lash'&&!b.layout.some(m=>m.kind==='rack'))return no('请依照眼下的雨势和舱具决定怎么过。');
+      v.squall=p.kind;return ok(squalls[p.kind].name+'。再看第二段的河标。');
+    }
+    if(atSquall(v))return no('前面是雨墙，先决定怎么过。');
+    if(p.cmd==='steer'){
+      if(v.moves.length>=stages||!num(p.helm,100)||!['slow','fast'].includes(p.pace))return no('先确认这一段的舵位和桨速。');
+      const move=passage(b,v,p.helm,p.pace);v.moves.push(move);
+      return ok(move.safe?'船身稳稳穿过了浮标。':'船擦过浅滩，检查下一段的横流。');
+    }
+    if(v.moves.length!==stages)return no('过完河标才能靠岸。');
+    const receipt=bill(b,v);
+    if(v.pieceId!=null){
+      const pot=window.Pottery,piece=pot.pieceById(s.pottery,v.pieceId);
+      if(pot.inStorage(s.pottery,piece))receipt.sold={name:piece.name,price:pot.sellStored(s,piece,receipt.mishaps?2:8)};
+    }
+    for(const key of keys(parts))b.parts[key]=Math.max(0,b.parts[key]-receipt.wear[key]);
+    b.port=v.to;f.trips++;f.earned+=receipt.total;s.coins+=receipt.total;
+    if(v.guest)s.inn.ferryGuests[v.guest]=v.id;
+    f.log=f.log.concat(receipt).slice(-16);f.voyage=null;syncInn(s);
+    const result=ok('靠岸收了 '+receipt.total+' 枚船钱。'+(receipt.sold?'陶款另收 '+receipt.sold.price+' 枚。':'')+(v.guest?guestName(v.guest)+'已到客栈前台。':'船已系好。'));
+    if(f.trips===1)result.memory={id:'ferry-first',title:'第一张过河船票',text:'从'+ports[v.from].name+'驶到'+ports[v.to].name+'，船行收下了第一笔船钱。'};
+    return result;
+  }
+  function refit(s,p){
+    const b=boat(s.ferry);
+    if(p.cmd==='upgrade'){
+      if(!has(upgrades,p.kind)||b.up.includes(p.kind))return no('船上已有这项改造，或没有这张图纸。');
+      const u=upgrades[p.kind];if(s.coins<u.price)return no('船钱还不够。');
+      s.coins-=u.price;b.up.push(p.kind);return ok(u.name+'装好了。');
+    }
+    if(p.cmd==='buyBoat'){
+      if(s.ferry.boats.barge||s.coins<hulls.barge.price)return no('需要 104 枚船钱，并且只能购置一艘货驳。');
+      s.coins-=hulls.barge.price;s.ferry.boats.barge=newBoat('barge',b.port);s.ferry.selected='barge';
+      return ok('双舱货驳在这处码头交船。');
+    }
+    if(p.cmd==='switch'){
+      if(!has(s.ferry.boats,p.kind)||p.kind===s.ferry.selected)return no('请选择另一艘自家的船。');
+      s.ferry.selected=p.kind;return ok('已到'+ports[boat(s.ferry).port].name+'照看这艘船。');
+    }
+    const moving=p.index!=null;
+    if(moving&&(!num(p.index)||!b.layout[p.index]))return no('这件舱具已经移走了。');
+    if(p.cmd==='remove'){
+      if(!moving)return no('先选一件船上的舱具。');
+      const [m]=b.layout.splice(p.index,1);b.stock[m.kind]=(b.stock[m.kind]||0)+1;return ok('拆下的'+fittings[m.kind].name+'收进库房，可免费再装。');
+    }
+    const kind=moving?b.layout[p.index].kind:p.kind,m={kind,x:p.x,y:p.y,vertical:p.vertical};
+    if(!fits(b,m,moving?p.index:-1))return no('舱具会相撞或伸出船舷，换个位置或转个方向。');
+    if(moving)b.layout[p.index]=m;
+    else{
+      const inStock=b.stock[kind]>0,price=inStock?0:fittings[kind].price;
+      if(s.coins<price)return no('船钱不够造这件舱具。');
+      if(inStock)b.stock[kind]--;s.coins-=price;b.layout.push(m);
+    }
+    return ok(fittings[kind].name+'已固定在甲板上。');
+  }
+  function mend(s,p){
+    const f=s.ferry,b=boat(f),job=f.repair;
+    if(p.cmd==='startRepair'){
+      if(job||!has(parts,p.part)||b.parts[p.part]===100||!['scrap','new'].includes(p.kit))return no('先选一处损伤和一份材料。');
+      const cost=p.kit==='new'?9:0;
+      if(s.coins<cost)return no('新料要 9 枚，旧料可以免费用。');
+      s.coins-=cost;f.repair={part:p.part,kit:p.kit,step:0};return ok('工具铺开了，先对齐两道刻线。');
+    }
+    if(!job)return no('先在船坞选一个修理部位。');
+    if(p.cmd==='stopRepair'){
+      if(job.kit==='new')s.coins+=9;f.repair=null;return ok('材料已退回，船已收工。');
+    }
+    const target=repairTargets(job.part)[job.step];
+    if(!num(p.aim,100)||Math.abs(p.aim-target)>(job.step===0?6:9))return no('还差一点，照着白色刻线再试一次。');
+    if(++job.step<3)return ok(parts[job.part].steps[job.step]+'。');
+    b.parts[job.part]=Math.min(100,b.parts[job.part]+(job.kit==='new'?58:24));f.repair=null;
+    return ok(parts[job.part].name+'修好了，完好度 '+b.parts[job.part]+'%。');
+  }
+  const repairTargets=part=>[({hull:45,rudder:57,canvas:38})[part],...parts[part].marks];
+  function act(s,p){
+    const f=s.ferry;
+    if(!p||p.rev!==f.rev)return no('船簿已翻页，请按最新的船况再试。');
+    let result;
+    if(['depart','steer','dock','squall'].includes(p.cmd))result=sail(s,p);
+    else if(f.voyage)return no('先靠岸，再动船上的工具。');
+    else if(['startRepair','repairStep','stopRepair'].includes(p.cmd))result=mend(s,p);
+    else if(f.repair)return no('先把眼前这处补好，或收工退料。');
+    else if(['upgrade','buyBoat','switch','remove','fit'].includes(p.cmd))result=refit(s,p);
+    else return no('没有这项船务。');
+    if(result.ok)f.rev++;return result;
+  }
+  function restoreBoat(raw,type){
+    if(!raw||!has(ports,raw.port))return null;
+    const b=newBoat(type,raw.port);
+    b.up=keys(upgrades).filter(k=>Array.isArray(raw.up)&&raw.up.includes(k));
+    for(const k of keys(parts))if(num(raw.parts?.[k],100))b.parts[k]=raw.parts[k];
+    for(const k of keys(fittings))if(num(raw.stock?.[k],999))b.stock[k]=raw.stock[k];
+    if(Array.isArray(raw.layout)){
+      b.layout=[];for(const item of raw.layout.slice(0,10)){
+        if(item&&fits(b,item))b.layout.push({kind:item.kind,x:item.x,y:item.y,vertical:item.vertical});
+      }
+    }
+    return b;
+  }
+  function restore(raw){
+    const f=empty();
+    if(!raw||!num(raw.rev)||!num(raw.trips)||!num(raw.earned))return f;
+    f.rev=raw.rev;f.trips=raw.trips;f.earned=raw.earned;
+    for(const type of keys(hulls)){const b=restoreBoat(raw.boats?.[type],type);if(b)f.boats[type]=b;}
+    if(has(f.boats,raw.selected))f.selected=raw.selected;
+    const b=boat(f),v=raw.voyage,c=capacity(b);
+    if(v&&v.id===f.trips+1&&v.from===b.port&&has(ports,v.to)&&v.to!==v.from&&has(routes,v.route)&&v.sky===weather(f)&&
+      num(v.pax,c.seats)&&num(v.freight,c.cargo)&&v.pax+v.freight>0&&v.pax+v.freight<=c.load&&
+      v.peopleFare===(v.to==='willow'?12:10)&&v.cargoFare===ports[b.port].fare+Number(v.to==='kiln')&&
+      (v.guest===null||v.pax>0&&v.to==='willow'&&has(guests(),v.guest))&&Array.isArray(v.moves)&&v.moves.length<=routes[v.route].time&&
+      v.moves.every(m=>m&&num(m.helm,100)&&['fast','slow'].includes(m.pace))&&
+      (v.squall==null? v.sky!=='rain'||v.moves.length<=1 : v.sky==='rain'&&v.moves.length>=1&&has(squalls,v.squall)&&(v.squall!=='lash'||b.layout.some(m=>m.kind==='rack')))){
+      f.voyage={id:v.id,from:v.from,to:v.to,route:v.route,sky:v.sky,pax:v.pax,freight:v.freight,guest:v.guest,peopleFare:v.peopleFare,cargoFare:v.cargoFare,
+        squall:v.squall??null,pieceId:v.from==='kiln'&&v.freight&&num(v.pieceId)&&v.pieceId>0?v.pieceId:null,moves:[]};
+      for(const m of v.moves)f.voyage.moves.push(passage(b,f.voyage,m.helm,m.pace));
+    }
+    const j=raw.repair;
+    if(!f.voyage&&j&&has(parts,j.part)&&b.parts[j.part]<100&&['scrap','new'].includes(j.kit)&&num(j.step,2))f.repair={part:j.part,kit:j.kit,step:j.step};
+    if(Array.isArray(raw.log))f.log=raw.log.slice(-16).filter(a=>a&&num(a.id,f.trips)&&a.id>0&&has(ports,a.from)&&has(ports,a.to)&&has(routes,a.route)&&
+      has(skies,a.sky)&&has(hulls,a.boat)&&(a.guest===null||has(guests(),a.guest))&&
+      ['pax','boxes','travel','freight','timely','service','cargoBonus','loss','total','time','precise','mishaps'].every(k=>num(a[k]))&&
+      keys(parts).every(k=>num(a.wear?.[k],100))&&a.total===a.travel+a.freight+a.timely+a.service+a.cargoBonus-a.loss
+    ).map(a=>({...Object.fromEntries(['id','from','to','route','sky','boat','guest','pax','boxes','travel','freight','timely','service','cargoBonus','loss','total','time','precise','mishaps'].map(k=>[k,a[k]])),
+      wear:Object.fromEntries(keys(parts).map(k=>[k,a.wear[k]])),squall:has(squalls,a.squall)?a.squall:null,
+      sold:a.from==='kiln'&&typeof a.sold?.name==='string'&&a.sold.name.length<=64&&num(a.sold.price)?{name:a.sold.name,price:a.sold.price}:null}));
+    return f;
+  }
+  window.RiverFerry={ports,skies,routes,squalls,atSquall,hulls,fittings,upgrades,parts,empty,restore,boat,weather,cols,cells,fits,capacity,guestName,order,restriction,pilot,repairTargets,bill,act,syncInn};
 })();
 
 </script><script>
@@ -2222,6 +2650,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   const alley = window.AlleyLife;
   const inn = window.RiverInn;
   const pottery = window.Pottery;
+  const ferry = window.RiverFerry;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -2421,7 +2850,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
       kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,alley:alley.empty(),
-      inn:inn.empty(), pottery:pottery.empty(), seatedOrder: false, eggOrder: false, album: [{
+      inn:inn.empty(), pottery:pottery.empty(), ferry:ferry.empty(), seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
     };
@@ -2471,6 +2900,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       events.restore(loaded,record);
       alley.restore(loaded,record.alley);
       loaded.inn=inn.restore(record.inn);
+      loaded.ferry=ferry.restore(record.ferry);ferry.syncInn(loaded);
       loaded.pottery=pottery.restore(record.pottery);
       const cycle=alley.combos[loaded.alley.job];
       if(loaded.phase==='cooking'&&record.menuTicket?.rider===true&&cycle&&loaded.menuTicket?.topping===cycle.topping&&loaded.menuTicket?.drink===cycle.drink)loaded.menuTicket.rider=true;
@@ -2623,6 +3053,12 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'ferry': {
+        const result=ferry.act(state,param);
+        if(!result.ok)return fail(result.message);
+        if(result.memory)remember(result.memory.id,result.memory.title,result.memory.text);
+        message=result.message;break;
+      }
       case 'pottery': {
         const result=pottery.act(state,param);
         if(!result.ok)return fail(result.message);
@@ -6867,6 +7303,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
 </script><script>
 (() => {
   const shapes={
+    boat:['2,13 6,18 17,18 22,12 17,14 5,14 2,13','7,13 8,8 11,6 15,7 17,12','3,20 7,21 12,20 17,21 21,20'],
     vase:['8,3 16,3 16,5 14,6 14,9 16,11 19,14 19,17 17,20 15,21 9,21 7,20 5,17 5,14 8,11 10,9 10,6 8,5 8,3','7,15 10,16 13,15 17,16'],
     key:['13,4 17,3 21,6 21,10 18,13 14,13 6,21 3,21 3,18 5,16 7,16 7,14 11,10 11,7 13,4','16,7 17,6 18,7 17,8 16,7'],
     store:['3,10 4,5 20,5 21,10 20,12 17,12 15,10 13,12 10,12 8,10 6,12 4,12 3,10','5,13 5,20 19,20 19,13','9,20 9,15 14,15 14,20'],
@@ -8244,13 +8681,14 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     const p=P.pieceById(a,ui.owned);
     let detail='<p class="pt-help">把出窑的器物收入作品柜，就能在这里安排它的去处。</p>';
     if(p){
-      const at=locationOf(a,p),home=P.forms[p.form].home;
+      const aboard=s.ferry?.voyage?.pieceId===p.id,at=aboard?'柳汀船行的货舱':locationOf(a,p),home=P.forms[p.form].home;
       const visit=p.form==='planter'?'<button class="pt-inline" data-alley="garden">去看香草园 ›</button>':
         '<button class="pt-inline" data-nav="'+(p.form==='bowl'?'home':'inn')+'">去看'+(p.form==='bowl'?'面馆餐桌':'柳岸间')+' ›</button>';
       detail='<div class="pt-object">'+thumb('owned',p.id,p.name)+'<div><h3>'+esc(p.name)+'</h3><p>'+P.glazes[p.glaze]+' · '+P.firingName(p.firing)+'</p><b>现放在'+at+'</b></div></div>'+
-        '<div class="pt-actions">'+btn('mount','送到'+home,p.id,{disabled:at===home,cls:'pt-main'})+
+        '<div class="pt-actions">'+(aboard?'<button data-nav="ferry">回船行交货 ›</button>':
+        btn('mount','送到'+home,p.id,{disabled:at===home,cls:'pt-main'})+
         btn('rack','摆上展架',p.id,{disabled:at==='窑院展架'||a.rack.length>=P.capacity(a)})+
-        (at==='库房'?btn('sellStored','赶集出售　+'+amt(P.market(p)),p.id):btn('store','收回库房',p.id))+'</div>'+
+        (at==='库房'?btn('sellStored','赶集出售　+'+amt(P.market(p)),p.id):btn('store','收回库房',p.id)))+'</div>'+
         (at===home?'<p class="pt-fine">'+({bowl:'下一碗面会用它盛上桌。',cup:'给柳岸间的住客送茶时，它会摆在床头。',vase:'推开柳岸间的门就能在窗边看到它。',planter:s.upgrades.includes('balcony')?'香草园的西盆换成了这件作品。':'花盆已备好，盖好观街阳台就能在里面种香草。'}[p.form])+visit+'</p>':'');
     }
     const letters=Object.keys(P.clients).filter(id=>a.seals[id]);
@@ -8577,7 +9015,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     const under=I.rates[r.rate].value<=limit;
     return '<aside class="in-panel"><div class="in-subhead"><h2>渡口来信</h2><small>今夜 '+waiting.length+' 封</small></div><div class="in-arrivals">'+
       waiting.map(k=>'<button type="button" data-inn="guest" data-id="'+k+'" aria-pressed="'+(k===id)+'">'+art('guest',k)+'<b>'+I.guests[k].name+'</b></button>').join('')+'</div>'+
-      '<div class="in-letter"><b>'+g.work+' · '+g.name+'</b><p>“'+g.ask+'”</p><small>'+(a.visits[id]?'回头客 · ':'')+'每夜预算 '+amt(limit)+'</small></div>'+
+      '<div class="in-letter"><b>'+g.work+' · '+g.name+'</b><p>“'+g.ask+'”</p><small>'+(a.ferryGuests[id]?'船行第 '+a.ferryGuests[id]+' 班抵达 · ':'')+(a.visits[id]?'回头客 · ':'')+'每夜预算 '+amt(limit)+'</small></div>'+
       wishes(a,r,id)+'<fieldset class="in-choice"><legend>每夜房价</legend>'+Object.entries(I.rates).map(([k,v])=>button('rate',v.name+' '+v.value,k,{active:r.rate===k})).join('')+'</fieldset>'+
       (r.rate==='neighbor'?'<p class="in-hint">街坊价每间夜多得 1 点口碑。</p>':'')+
       (long?'<fieldset class="in-choice"><legend>留房夜数</legend>'+button('length','一夜','1',{active:ui.length===1})+button('length','连住两夜','2',{active:ui.length===2})+'</fieldset>':'')+
@@ -8587,7 +9025,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   function servicePanel(a,r){
     const stay=r.stay,id=stay.guest,g=I.guests[id],plan=I.care(a,r,id),met=plan.checks.filter(c=>c.hit).length;
     return '<aside class="in-panel"><div class="in-subhead"><h2>住客托付</h2><small>'+I.rates[stay.rate].value+' 枚 / 夜</small></div>'+
-      '<div class="in-resident">'+art('guest',id)+'<div><h3>'+g.name+'</h3><p>'+g.work+(a.visits[id]?' · 再访':'')+'</p><small>第 '+(a.night-stay.start+1)+' / '+stay.length+' 晚</small></div></div>'+
+      '<div class="in-resident">'+art('guest',id)+'<div><h3>'+g.name+'</h3><p>'+g.work+(stay.ferryTrip?' · 搭第 '+stay.ferryTrip+' 班船抵达':'')+(a.visits[id]?' · 再访':'')+'</p><small>第 '+(a.night-stay.start+1)+' / '+stay.length+' 晚</small></div></div>'+
       '<div class="in-letter"><p>“'+(a.night>stay.start?'昨晚住得踏实，今天想换一份'+I.trays[plan.tray]+'。':g.ask)+'”</p></div>'+
       wishes(a,r,id)+'<div class="in-subhead"><h3>准备晚安盘</h3><small>'+(stay.tray?'已送'+I.trays[stay.tray]:'待送床头')+'</small></div>'+
       '<div class="in-trays">'+Object.entries(I.trays).map(([k,v])=>'<button type="button" data-inn="pick" data-id="tray-'+k+'" data-carry="tray-'+k+'" aria-pressed="'+(ui.hand==='tray-'+k)+'">'+v+'</button>').join('')+'</div>'+
@@ -9787,6 +10225,596 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
 </script><script>
 (() => {
   'use strict';
+  const F=window.RiverFerry;
+  const ink='#343e3a',wood='#80503b',honey='#d89959',oak='#af7249',linen='#f0d19c';
+  const maps={
+    clear:['#a4c6c1','#ffe2af','#e5c990','#a1b3a0','#819e92','#537f77','#81aba0','#497c79','#e2d3a1'],
+    mist:['#b7c8c7','#f3d9b7','#ded2bb','#adbbb0','#95aaa1','#73918b','#96b5ac','#688e88','#e4d8ba'],
+    low:['#dcc399','#f8da9e','#e9c389','#a8ad8d','#8f9d81','#677e69','#98ad8d','#668c79','#f1d398'],
+    rain:['#596d7b','#bcc2ac','#9aa89d','#8a9a98','#718986','#496c69','#708f8b','#3e6268','#bcc9b6']
+  };
+  function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+  const tools=g=>window.EstateArt.tools(g);
+  function paper(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+  function context(c){const g=c.getContext('2d');g.imageSmoothingEnabled=false;return g}
+  function gradient(g,w,y,h,a,b){
+    const grad=g.createLinearGradient(0,y,0,y+h);grad.addColorStop(0,a);grad.addColorStop(1,b);
+    g.fillStyle=grad;g.fillRect(0,y,w,h);
+  }
+  function ridge(t,y,heights,color){
+    const pts=[],rand=rng(heights.length),dx=680/(heights.length-1);
+    for(let i=0;i<heights.length-1;i++){
+      for(let j=0;j<5;j++){
+        const u=j/5,h=heights[i]*(1-u)+heights[i+1]*u;
+        pts.push([(i+u)*dx-12,y-h+(j?Math.round(rand()*4)-2:0)]);
+      }
+    }
+    t.p([[-15,125],...pts,[670,y-heights.at(-1)],[670,125]],color);
+  }
+  function tree(t,x,y,size,seed,colors,willow=false){
+    const rand=rng(seed),{r,l,o}=t;
+    l(x,y,x-1,y-size*.62,wood,2);
+    const cy=y-size*.72;
+    for(let i=0;i<17;i++){
+      const a=rand()*6.28,rad=rand()*size*.43,xx=Math.round(x+Math.cos(a)*rad),yy=Math.round(cy+Math.sin(a)*rad*.66);
+      const w=Math.max(2,Math.round(size*(.13+rand()*.14))),h=Math.max(2,Math.round(w*.65));
+      o(xx,yy,w,h,colors[i%colors.length]);
+      if(willow)for(let k=-w;k<=w;k+=3){const drop=Math.round(rand()*size*.47);l(xx+k,yy,xx+k-2,yy+drop,colors[(i+1)%colors.length]);}
+    }
+    r(x+2,y-1,3,1,colors[0]);
+  }
+  function roof(t,x,y,w,h){
+    const {p,l,r}=t;
+    p([[x-4,y-2],[x+2,y],[x+8,y-3],[x+w*.25,y-h],[x+w*.77,y-h-2],[x+w-5,y-4],[x+w+4,y-5],[x+w+1,y-1],[x+w-3,y+2],[x+3,y+4]],'#435857');
+    l(x+7,y-2,x+w*.24,y-h,'#8f9c87');l(x+w*.25,y-h,x+w*.77,y-h-2,'#bdaf87');
+    for(let i=11;i<w-3;i+=4)l(x+i,y,x+i+3,y-5,'#657973');
+    l(x+4,y+3,x+w-3,y+1,'#344d4b');r(x+1,y+4,w-2,2,'#b18252');
+  }
+  function building(t,x,y,w,h){
+    const {p,r,l}=t;
+    r(x,y-h,w,h,'#d2ba8d');r(x+2,y-h+3,w-3,4,'#bda580');
+    for(let i=3;i<w-3;i+=10){
+      r(x+i,y-h+8,6,h-11,'#58605a');r(x+i+1,y-h+9,4,Math.max(3,h-15),'#a18b64');
+      l(x+i+2,y-h+8,x+i+2,y-2,'#675b49');r(x+i,y-7,6,1,'#614f41');
+    }
+    p([[x+w,y-h],[x+w+7,y-h-3],[x+w+7,y-2],[x+w,y]],'#a69877');
+    roof(t,x-2,y-h,w+6,8);r(x-2,y,w+4,2,'#716d56');
+  }
+  function pier(t,x,y,w){
+    const {r,l}=t;r(x,y,w,4,'#936d4c');r(x,y,w,1,'#d1ab75');r(x,y+3,w,2,'#625744');
+    for(let k=3;k<w;k+=16){r(x+k,y-6,2,18,'#625b47');r(x+k,y-6,2,2,'#c3a477');l(x+k,y+4,x+k+5,y+8,'#75664e');}
+  }
+  function basket(t,x,y,c='#bf8c50'){
+    const {o,r,l}=t;o(x,y-2,5,3,'#745e42');r(x-4,y-4,8,4,c);o(x,y-4,5,2,'#d1a260');o(x,y-5,3,1,'#695a41');l(x-2,y-2,x+2,y-2,'#997144');
+  }
+  function reeds(t,x,y,width,height,seed,near){
+    const rand=rng(seed),colors=near?['#394e43','#536c51','#73825a','#a39965']:['#697f66','#859276','#a3a17b','#c1ac79'];
+    for(let i=0;i<width*1.35;i++){
+      const xx=x+rand()*width,hh=height*(.25+rand()*.75),lean=rand()*12-8,c=colors[i%4];
+      t.l(xx,y-1,xx+lean*.45,y-hh*.65,c);t.l(xx+lean*.45,y-hh*.65,xx+lean,y-hh,c);
+      if(i%4===0)t.l(xx+lean-1,y-hh+2,xx+lean+2,y-hh-3,colors[3],2);
+    }
+  }
+  function islet(t,x,y,w,egrets){
+    const {p,l,o}=t;
+    p([[x-w,y],[x-w*.6,y-4],[x-12,y-7],[x+w*.5,y-5],[x+w,y],[x+w*.4,y+3],[x-w*.3,y+3]],'#aaa581');
+    l(x-w*.75,y+1,x+w*.65,y+2,'#d4c396');reeds(t,x-w*.55,y-3,w*.7,16,22,false);
+    if(egrets)for(let i=0;i<3;i++){
+      const bx=x+i*13+3,by=y-i%2*2;l(bx,by-5,bx,by,'#675f4e');o(bx,by-6,4,2,'#efe4c7');
+      l(bx+2,by-6,bx+4,by-12,'#e8dfc5',2);l(bx+4,by-12,bx+8,by-12,'#c49350');
+    }
+  }
+  function portScene(t,port){
+    const {r,l,p,o}=t;
+    if(port==='market'){
+      building(t,453,99,33,17);building(t,501,99,45,22);building(t,580,101,35,22);
+      for(const [x,w,shade] of [[419,34,'#aa694f'],[462,41,'#647e7c'],[527,46,'#a95f44'],[585,33,'#a9804e']]){
+        for(const k of [2,w-3])r(x+k,88,2,23,'#715c44');
+        p([[x-2,92],[x+4,83],[x+w-5,82],[x+w+3,91]],'#e2bc82');
+        for(let i=2;i<w-2;i+=8)p([[x+i,92],[x+i+4,84],[x+i+8,84],[x+i+5,92]],shade);
+        r(x-1,92,w+4,2,shade);r(x+4,102,w-6,3,'#a77752');
+        for(let i=8;i<w-2;i+=11)basket(t,x+i,102);
+      }
+      l(409,83,562,73,'#726f59');for(let x=423;x<560;x+=17)p([[x,82-(x-409)*.065],[x+6,82-(x-409)*.065],[x+3,87-(x-409)*.065]],x%2?'#bc7756':'#caa867');
+      for(const [x,c] of [[449,'#576f70'],[514,'#96634f'],[576,'#728277']]){
+        r(x-1,98,2,3,'#c29973');r(x-2,101,4,5,c);l(x,106,x-1,109,'#535d50');
+        l(x-3,98,x+2,97,'#c5ac76');r(x+1,102,3,1,'#c29973');
+      }
+    }else if(port==='willow'){
+      building(t,450,103,48,27);building(t,519,102,63,31);building(t,537,73,29,13);building(t,596,103,35,20);
+      for(const x of [453,492,524,575]){
+        l(x,79,x,85,'#655946');o(x,87,3,4,'#a15039');r(x,84,1,5,'#e2a460');r(x,91,1,2,'#b67b51');
+      }
+      tree(t,414,112,54,48,['#55796a','#719077','#8b9d74'],true);
+      tree(t,636,111,43,74,['#456e60','#69896d','#82976d'],true);
+    }else{
+      building(t,426,102,36,19);building(t,586,101,42,19);
+      for(const [x,w] of [[483,21],[529,29],[562,13]]){
+        const y=105; r(x+w*.16,y-w-23,5,w+12,'#976e53');r(x+w*.16-1,y-w-23,7,3,'#745b4a');
+        o(x,y-3,w,w-5,'#a77a57');o(x-3,y-6,w-5,w-8,'#bd986a');r(x-w-1,y-2,w*2+2,6,'#8b684d');
+        o(x+2,y,5,7,'#5e5749');r(x-1,y-1,5,5,'#c1804d');
+        for(let i=0;i<5;i++)o(x+w*.16+2+i*3,y-w-26-i*3,3+i,2+i,'#c2b9a0');
+      }
+      for(let x=404;x<=630;x+=13){r(x,106,8,2,'#99805f');o(x+2,104,2,2,'#788c88');}
+    }
+    pier(t,402,111,228);
+  }
+  function stoneBridge(g,t,colors){
+    const bridge=paper(156,41),a=context(bridge),b=tools(a);
+    b.p([[0,30],[22,23],[42,13],[64,8],[85,6],[106,10],[133,20],[155,22],[155,40],[0,40]],'#849583');
+    a.globalCompositeOperation='destination-out';
+    for(const [x,y,rx,ry] of [[39,38,17,15],[76,36,19,24],[116,37,15,15]])b.o(x,y,rx,ry,'#fff');
+    a.globalCompositeOperation='source-over';
+    b.l(13,27,58,10,'#bbbaa0',2);b.l(58,10,84,7,'#c5bea2',2);b.l(86,7,144,23,'#aea88a',2);
+    for(let i=9;i<149;i+=12){const h=27-Math.round(Math.sin(i/153*Math.PI)*19);b.r(i,h-4,2,5,'#a5a78d');}
+    g.drawImage(bridge,31,71);
+    t.l(22,108,213,111,colors[5],2);
+  }
+  function background(port,sky,mark){
+    const c=paper(640,231),g=context(c),t=tools(g),{r,l,o,p}=t,colors=maps[sky],rand=rng(391+Object.keys(F.ports).indexOf(port));
+    gradient(g,640,0,121,colors[0],colors[1]);
+    if(sky==='rain'){
+      for(let i=0;i<3;i++){
+        const edge=[];
+        for(let x=-8;x<=652;x+=8)edge.push([x,30-i*8+Math.sin(x*.027+i)*8+Math.sin(x*.012)*5+rand()*4]);
+        p([[-8,-1],[652,-1],...edge.reverse()],['#657881','#72858a','#839592'][2-i]);
+      }
+      g.globalAlpha=.16;
+      for(let i=0;i<45;i++){const x=214+rand()*380,y=24+rand()*12;l(x,y,x-16-rand()*20,y+37+rand()*21,'#d4d6c0',1+i%2);}
+      g.globalAlpha=1;
+    }else{
+      o(136,33,17,17,'#f9dfaa');o(136,32,13,13,'#ffeabd');
+    }
+    for(let i=0;i<54;i++){const x=rand()*666-16,y=rand()*61+5,w=rand()*43+8;
+      g.globalAlpha=.20+rand()*.24;r(x,y,w,1+rand()*2,colors[1]);}g.globalAlpha=1;
+    ridge(t,106,[0,28,33,41,27,41,58,48,42,54,40,31,34,19,20,12,22,43,38,30,45,43,27,35,21],colors[3]);
+    g.globalAlpha=.28;
+    for(const [x,y,w] of [[62,67,27],[153,51,33],[265,57,21],[482,67,30],[578,68,25]]){
+      p([[x,y+4],[x+w*.3,y+13],[x+w*.23,y+16],[x+w,y+39],[x+w*.1,y+23],[x+1,y+19]],colors[4]);
+    }g.globalAlpha=1;
+    ridge(t,108,[13,20,12,23,29,20,35,41,35,33,23,20,29,24,17,25,19,12,35,29,39,33,24],colors[4]);
+    for(let i=0;i<40;i++){const x=rand()*650,y=rand()*14+76;g.globalAlpha=.15;r(x,y,rand()*49+3,1,colors[1]);}g.globalAlpha=1;
+    for(let x=-5;x<=645;x+=5){const h=3+rand()*9+Math.sin(x*.045)*3;t.o(x,103,7,Math.round(h),colors[5]);}
+    stoneBridge(g,t,colors);
+    for(let i=0;i<6;i++)tree(t,192+i*21,109,13+i%3*4,i+32,[colors[5],colors[4]]);
+    gradient(g,640,110,121,colors[6],colors[7]);
+    for(let i=0;i<650;i++){
+      const x=rand()*660,y=rand()*117+112,w=rand()*(y-87)*.20+2;
+      g.globalAlpha=(x>76&&x<200?.27:.13)+rand()*.21;
+      r(x,y,w,1, i%3===0?colors[5]:colors[8]);
+    }g.globalAlpha=1;
+    if(!mark||mark==='埠头灯')portScene(t,port);
+    else if(mark==='石桥洞'){
+      g.save();g.translate(259,-39);g.scale(1.55,1.44);stoneBridge(g,t,colors);g.restore();
+      tree(t,585,110,36,71,[colors[5],colors[4],colors[3]],true);islet(t,560,116,44,false);
+    }else{
+      islet(t,489,123,74,mark==='白鹭洲');islet(t,608,112,36,false);
+      if(mark==='沙脊弯')islet(t,82,129,62,true);
+    }
+    for(let i=0;i<75;i++){const x=405+rand()*225,y=118+rand()*13;
+      g.globalAlpha=.14;r(x,y,rand()*11+1,1,i%3===0?honey:ink);
+    }g.globalAlpha=1;
+    // A distant sail and a flock give the low banks their scale.
+    const x=337;p([[x,107],[x+1,86],[x+10,103]],'#e4c9a0');l(x,85,x,110,'#6f7768');
+    p([[x-8,108],[x+12,107],[x+8,111],[x-5,111]],'#68766a');
+    for(const [x,y] of [[243,42],[254,38],[267,41],[280,34],[287,35]]){l(x-3,y-1,x,y+1,'#76877c');l(x,y+1,x+3,y-1,'#76877c');}
+    return c;
+  }
+  function person(t,x,y,coat,hat){
+    const {r,l,p}=t;
+    r(x-2,y-9,5,5,'#e2b17a');r(x-2,y-10,5,2,ink);r(x+2,y-7,2,1,'#785542');
+    p([[x-3,y-4],[x+2,y-4],[x+4,y+5],[x-4,y+5]],coat);r(x-3,y+5,2,5,ink);r(x+1,y+5,2,5,ink);
+    if(hat){p([[x-6,y-8],[x,y-14],[x+7,y-9]],'#b5864d');l(x-5,y-9,x+5,y-10,'#ecd398');}
+  }
+  function fitting(t,kind,x,y,w,h,vertical=false){
+    const {r,l,o,p}=t;
+    if(kind==='bench'){
+      r(x+1,y+2,w-1,h-1,'#714d3c');r(x,y,w-2,h-3,'#c7865a');
+      if(vertical){for(let a=2;a<w-3;a+=4)r(x+a,y+1,1,h-6,'#e2b07b');}else{for(let a=1;a<h-3;a+=4)r(x+1,y+a,w-4,1,'#e6b57c');}
+      r(x+1,y+h-4,w-3,2,'#9a503b');r(x+2,y+2,4,Math.max(2,h-7),'#b96346');
+    }else if(kind==='rack'){
+      r(x+1,y+1,w-1,h-1,'#765938');r(x,y,w-2,h-3,'#b18b4f');
+      for(let a=3;a<w-3;a+=5)r(x+a,y+1,1,h-5,'#8c693f');
+      l(x+1,y+1,x+w-4,y+h-5,'#e3bd79',2);l(x+w-4,y+1,x+1,y+h-5,'#d5ad68',2);
+    }else if(kind==='chest'){
+      r(x,y+1,w,h-1,'#436c68');r(x+1,y,w-3,h-4,'#88b8a9');r(x+3,y+2,w-7,2,'#cae5c7');
+      for(const k of [.23,.72])r(x+w*k,y,2,h-2,'#65857a');r(x+w*.45,y+h-5,4,3,'#e7bd79');
+    }else{
+      const a=Math.max(3,Math.floor(Math.min(w,h)/2)-1),cx=Math.round(x+w/2),cy=Math.round(y+h/2);
+      r(x,y,w,h,'#a16b4e');o(cx,cy+1,a,a,'#594b40');o(cx,cy-1,a-1,a-1,'#cd8855');
+      o(cx,cy-2,Math.max(2,a-3),Math.max(2,a-3),'#4c6660');l(cx-2,cy-3,cx+2,cy-3,'#d8caaa');
+      p([[cx+a-2,cy-3],[cx+a+2,cy-5],[cx+a,cy]],'#536e67');
+    }
+  }
+  function vessel(b,v){
+    const c=paper(238,92),g=context(c),t=tools(g),{r,l,p,o}=t;
+    const barge=b.type==='barge',ext=b.up.includes('length'),last=ext||barge?221:202;
+    l(15,63,2,82,ink,3);l(15,63,2,79,b.up.includes('tiller')?'#e0af61':'#a48557',2);
+    p([[9,52],[20,57],[last-15,51],[last+4,42],[last-4,58],[last-25,72],[40,81],[20,75]],'#353e37');
+    p([[11,53],[26,58],[last-20,53],[last+2,43],[last-7,56],[last-26,66],[38,77],[22,72]],wood);
+    p([[10,51],[25,52],[44,47],[last-18,40],[last+3,40],[last-12,52],[last-31,59],[34,69],[17,64]],'#d6a168');
+    p([[21,52],[44,49],[last-17,42],[last-1,42],[last-28,55],[35,65]],'#9f704d');
+    for(let i=25;i<last-18;i+=7){let yy=62-(i-25)*.051;l(i,yy,i+13,yy-9,'#bd8a5d');}
+    l(17,63,35,69,linen,2);l(35,69,last-29,59,'#edbd80',2);l(last-29,59,last+1,43,'#e2ad6c',2);
+    l(31,74,last-29,63,'#b4754c');l(41,77,last-26,66,'#995e40');l(38,78,last-28,68,'#bd9160');
+    if(b.up.includes('keel'))l(45,81,last-25,71,'#bd9b64',2);
+    for(let x=43;x<last-26;x+=22){const yy=71-(x-43)*.059;r(x,yy,2,4,'#6a493a');r(x,yy,1,1,'#eac686');}
+    // Arched bamboo canopy, overlapping tarred panels and reed binding.
+    const start=47,end=barge?110:130,top=barge?29:18;
+    p([[start-7,55],[start-4,top+16],[start+3,top+4],[start+13,top-1],[end-10,top-5],[end+1,top-2],[end+8,top+7],[end+12,47],[end+5,53],[start+5,59]],'#414e46');
+    p([[start-5,54],[start-1,top+16],[start+6,top+5],[start+14,top+1],[end-10,top-3],[end+1,top+1],[end+5,top+6],[start+15,top+10],[start+7,top+18],[start+3,55]],'#8f9c7b');
+    p([[start+7,top+18],[start+15,top+10],[end+5,top+6],[end+10,44],[end+2,48],[start+3,53]],'#647d6d');
+    p([[start+2,50],[end+9,42],[end+10,47],[start+2,55]],'#455f56');
+    for(let xx=start+12;xx<end;xx+=13){
+      const yy=(xx-start)*-.055;l(xx-9,53+yy,xx-7,top+20+yy,'#414d43');l(xx-7,top+20+yy,xx-2,top+9+yy,'#dbc395',2);l(xx-2,top+9+yy,xx+5,top+2+yy,'#d7be91');
+      for(let k=0;k<4;k++)l(xx-1,top+13+k*4+yy,xx+4,top+12+k*4+yy,'#798b75');
+    }
+    for(let i=0;i<45;i++){
+      const xx=start+14+i*7%(end-start-18),yy=top+12+i*13%15-(xx-start)*.05;
+      r(xx,yy,2,1,i%3?'#788873':'#91a083');
+    }
+    p([[end-9,49],[end-6,top+12],[end,top+3],[end+4,top+6],[end+9,top+16],[end+12,48]],'#b19465');
+    p([[end-6,49],[end-4,top+15],[end+1,top+8],[end+4,top+12],[end+8,47]],'#344c47');
+    l(start+8,56,end+7,49,'#d7a765');l(end+9,45,end+10,54,oak,2);
+    if(b.parts.canvas<65){l(start+24,top+14,start+31,top+24,'#494f43',2);l(start+25,top+18,start+31,top+16,linen);}
+    for(const m of b.layout){
+      const x=134+m.x*12+(m.y?1:9),y=45+m.y*6-m.x;
+      fitting(t,m.kind,x,y,13+(m.vertical?0:8),m.vertical?9:6,m.vertical);
+    }
+    if(v?.freight)for(let i=0;i<Math.min(4,v.freight);i++){
+      const xx=155+i*8,yy=45-i%2*2;
+      if(v.from==='market'){basket(t,xx,yy);l(xx-2,yy-4,xx+1,yy-5,'#aec6af');}
+      else{r(xx-3,yy-8,7,8,v.from==='kiln'?'#9a805c':'#a98c5c');l(xx-4,yy-7,xx+3,yy-8,linen);r(xx,yy-7,1,7,'#ded09e');}
+    }
+    l(25,34,22,62,'#71533e',2);l(25,34,29,30,'#b89566');r(28,31,1,4,'#625441');
+    o(28,39,4,5,'#8a4838');r(25,35,6,6,'#c46b45');r(27,35,2,5,'#e89a5e');r(26,43,4,1,'#795940');r(28,44,1,3,'#b78a57');
+    person(t,36,51,'#657d78',true);if(v?.pax)person(t,end+12,39,'#a3604d',false);
+    l(39,47,21,72,'#956c4a',2);l(25,67,17,78,'#bd925e',3);
+    l(last-13,45,last+3,38,'#4f4e3d',2);r(last,37,4,3,honey);
+    if(b.parts.hull<50)for(const x of [62,92,133])l(x,71-(x-40)*.05,x+7,70-(x-40)*.05,'#d3a877',2);
+    return c;
+  }
+  function landscape(canvas,b,sky,v){
+    canvas.width=640;canvas.height=231;
+    const moving=!!v,mark=v&&(F.routes[v.route].marks[v.moves.length]||'埠头灯');
+    const back=background(v?.to||b.port,sky,mark),ship=vessel(b,v),g=context(canvas),t=tools(g),{r,l,p}=t;
+    const corners=paper(640,231),ct=tools(context(corners));
+    if(!moving){
+      reeds(ct,585,237,66,49,89,true);reeds(ct,-6,234,30,24,133,true);
+      if(b.port==='willow'){
+        ct.l(640,0,599,9,'#586d51',3);ct.l(615,5,580,0,'#647850',2);
+        for(let i=0;i<22;i++){
+          const xx=582+i*2,yy=5+i*13%22;ct.l(xx,3,xx-3,yy,'#7d916b');
+          for(let j=6;j<yy;j+=5)ct.l(xx-1,j,xx-5,j+3,'#82996e',2);
+        }
+      }
+    }
+    return frame=>{
+      g.drawImage(back,0,0);
+      const dx=moving?1.5*Math.sin(frame*.35):0,dy=Math.round(Math.sin(frame*.48)),x=152+dx,y=71+dy,w=302,h=117;
+      g.save();g.translate(0,333+dy*2);g.scale(1,-.92);g.globalAlpha=.22;g.drawImage(ship,x,y,w,h);g.restore();
+      g.globalAlpha=.19;t.p([[x+26,164],[x+96,164],[x+259,144],[x+234,158],[x+61,178],[x+25,171]],'#385a50');g.globalAlpha=1;
+      g.globalAlpha=.52;for(let i=0;i<24;i++){const xx=x+12+(i*79)%252,yy=174+i%12*2;r(xx,yy,5+i%9,1,maps[sky][6]);}g.globalAlpha=1;
+      g.drawImage(ship,Math.round(x),y,w,h);
+      for(let i=0;i<30;i++){const xx=(i*81+frame*(1+i%2))%661-10,yy=127+i*31%96;
+        g.globalAlpha=.25+.12*Math.sin(i+frame);r(xx,yy,3+i%10,1,maps[sky][8]);}g.globalAlpha=1;
+      if(!moving){
+        l(102,184,147,186,'#66573e',2);l(147,186,183,159,'#766345',2);l(103,183,146,185,'#bc9d69');
+        p([[-3,199],[65,176],[132,186],[54,229],[-3,239]],'#524c3e');
+        p([[-3,193],[64,172],[132,182],[53,222],[-3,231]],'#ac8058');
+        for(let i=0;i<10;i++){l(i*10-28,200-i*3.4,45+i*8,221-i*4.3,'#805d47',2);l(i*10-26,200-i*3.4,47+i*8,220-i*4.3,'#c09969');}
+        for(const [px,py] of [[15,185],[100,177]]){r(px-3,py-10,7,20,wood);r(px-3,py-9,2,17,'#bc9566');t.o(px,py-10,4,2,'#d6b382');for(let i=0;i<3;i++)r(px-5,py-6+i*2,10,1,'#d2ba86');}
+        basket(t,56,190);basket(t,42,195);
+      }
+      if(sky==='rain'){
+        g.globalAlpha=.43;for(let i=0;i<134;i++){const xx=(i*71-frame*7%656+656)%656,yy=(i*37+frame*13)%235;l(xx,yy,xx-3,yy+7,'#dce1c9');}
+        for(let i=0;i<29;i++){const xx=i*107%640,yy=127+i*19%99,k=2+(i+frame)%6;
+          r(xx-k,yy,k,1,'#c2caba');r(xx+k,yy-1,2,1,'#c2caba');}
+        g.globalAlpha=1;
+      }
+      g.drawImage(corners,0,0);
+    };
+  }
+  function deck(canvas,b){
+    canvas.width=480;canvas.height=160;
+    const g=context(canvas),t=tools(g),{p,l,r,o}=t,n=F.cols(b),cw=312/n;
+    gradient(g,480,0,160,'#497b76','#345e60');
+    for(let i=0;i<120;i++)r(i*43%480,i*29%158,4+i%15,1,i%2?'#58857d':'#406c6b');
+    const hull=[[7,80],[28,54],[66,26],[100,17],[378,17],[422,31],[469,78],[442,109],[403,135],[374,144],[97,144],[57,129],[28,105]];
+    p(hull,'#393f36');p(hull.map(([x,y])=>[x,80+(y-80)*.93]),'#d9ab74');
+    p(hull.map(([x,y])=>[240+(x-240)*.96,80+(y-80)*.84]),'#9d714c');
+    for(let x=73;x<415;x+=9)l(x,36,x,124,'#be9062');
+    r(81,36,316,87,'#69563f');r(83,38,312,83,'#c79869');
+    for(let col=0;col<n;col++)for(let row=0;row<2;row++){
+      const x=84+col*cw,y=39+row*41;r(x,y,cw-2,39,'#af8158');
+      for(let k=4;k<39;k+=7)r(x+2,y+k,cw-6,1,'#c49464');
+    }
+    for(const m of b.layout){
+      const size=F.fittings[m.kind].size;
+      fitting(t,m.kind,88+m.x*cw,43+m.y*41,cw*(m.vertical?1:size)-10,41*(m.vertical?size:1)-9,m.vertical);
+    }
+    for(const x of [49,428]){o(x,80,10,10,'#806644');o(x,80,7,7,'#b29867');o(x,80,4,4,'#6a624b');}
+    l(21,83,9,106,'#bc9566',3);if(b.up.includes('tiller'))r(18,85,5,6,'#d6ab64');
+  }
+  function chart(canvas,b,v,helm,pace){
+    canvas.width=480;canvas.height=171;
+    const g=context(canvas),t=tools(g),{p,r,l,o}=t,q=F.pilot(b,v),x=n=>43+n*3.94,rand=rng(62+v.moves.length);
+    gradient(g,480,0,171,'#81a99c','#517e7e');
+    p([[0,0],[42,0],[31,26],[45,51],[31,82],[48,113],[27,148],[37,171],[0,171]],'#b4ae7e');
+    p([[480,0],[439,0],[451,31],[437,63],[450,93],[432,128],[451,170],[480,171]],'#bab385');
+    for(let i=0;i<65;i++){const xx=rand()*480,yy=rand()*171;r(xx,yy,2+rand()*10,1,'#a4bdae');}
+    for(let i=0;i<30;i++){const xx=i%2?rand()*22:457+rand()*21,yy=rand()*171;l(xx,yy,xx-2,yy-4,'#768763');}
+    const reach=q.tolerance+(pace==='slow'?6:-1),left=x(q.gate-reach),right=x(q.gate+reach),dest=x(Math.max(0,Math.min(100,helm+q.drift)));
+    g.globalAlpha=.19;r(left,28,right-left,15,'#fff0b0');g.globalAlpha=1;
+    for(let xx=left+3;xx<right-2;xx+=6)r(xx,36,3,1,'#f6e4a6');
+    for(const bx of [left,right]){
+      o(Math.round(bx),40,7,2,'#5b8781');p([[bx-5,38],[bx-2,32],[bx,17],[bx+2,32],[bx+5,38]],'#a05542');r(bx-2,28,5,3,'#f4d597');r(bx,16,2,2,'#f2d998');
+    }
+    for(let i=0;i<15;i++){const u=i/15,xx=x(helm)+(dest-x(helm))*u,yy=124-85*u;r(xx,yy,2,3,'#f0daa7');}
+    const bx=x(helm),by=134;
+    p([[bx,by-15],[bx+6,by-7],[bx+7,by+8],[bx+3,by+15],[bx-4,by+15],[bx-8,by+8],[bx-6,by-7]],'#494a3d');
+    p([[bx,by-13],[bx+5,by-5],[bx+5,by+8],[bx-5,by+8],[bx-5,by-5]],'#d0a475');r(bx-4,by-4,8,11,'#5b7569');r(bx-4,by,8,1,'#dbc18b');
+    l(bx-4,by+16,bx-9,by+21,'#b1c6b3');l(bx+4,by+16,bx+9,by+21,'#b1c6b3');
+  }
+  function workbench(canvas,part,step){
+    canvas.width=400;canvas.height=111;const g=context(canvas),t=tools(g),{r,l,o,p}=t,rand=rng(13);
+    gradient(g,400,0,111,'#635742','#443f35');
+    for(let i=0;i<170;i++){const x=rand()*400,y=rand()*110;r(x,y,rand()*20+2,1,'#75634a');}
+    if(part==='hull'){
+      for(let i=0;i<5;i++){p([[30,14+i*15],[346,8+i*15],[367,21+i*15],[48,30+i*15]],i%2?'#a7754a':'#bf8d59');l(42,20+i*15,342,13+i*15,'#cd9b62');}
+      l(123,45,175,58,'#493c30',3);l(175,58,231,47,'#493c30',3);
+      p([[107,40],[255,36],[268,64],[115,72]],step?'#d0a16a':'#b78b5c');
+      l(120,49,248,44,linen);l(126,60,245,55,'#a3734e');
+    }else if(part==='rudder'){
+      p([[47,61],[282,42],[309,51],[301,61],[53,76]],'#b58252');
+      p([[228,46],[265,21],[310,18],[352,35],[351,65],[313,85],[261,80],[226,63]],'#bc8958');
+      for(let i=0;i<4;i++)l(243+i*19,39-i*3,262+i*19,75-i,'#916548',2);
+      r(185,42,13,29,'#7e7960');r(188,41,4,30,'#c7a76b');o(192,55,4,4,'#504d3e');
+    }else{
+      p([[35,32],[293,15],[362,70],[100,96]],'#8e9a78');
+      for(let i=0;i<40;i++)l(42+i*6,35-i*.42,100+i*6,89-i*.6,i%2?'#a5ad87':'#7f9176');
+      p([[118,43],[233,34],[265,62],[143,75]],'#596f61');p([[126,43],[232,37],[256,60],[145,71]],'#bdab80');
+      for(let i=0;i<9;i++)l(136+i*12,45-i,140+i*12,48-i,'#ecce94',2);
+    }
+    for(const [i,x] of F.parts[part].marks.entries()){
+      const xx=24+x*3.52,yy=53;
+      o(Math.round(xx),yy,6,6,'#574b37');o(Math.round(xx),yy,4,4,step>i+1?'#c6a360':'#eaca91');o(Math.round(xx),yy,2,2,'#63543f');
+    }
+  }
+  window.FerryArt={landscape,deck,chart,workbench};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const F=window.RiverFerry,A=window.FerryArt;
+  const ui={tab:'dock',to:'willow',route:'channel',pax:1,freight:1,pieceId:null,helm:50,pace:'slow',
+    kind:'bench',index:null,cell:null,vertical:false,part:'hull',kit:'scrap',aim:50,log:null};
+  let ctx,state,frame=0,last=0,phase=0,drawScene,seenTrip='',seenBoat='',repairKey='',seenRepair=false;
+  const host=()=>ctx.host,find=q=>host().querySelector(q);
+  const pad=n=>String(n).padStart(2,'0'),amt=n=>n+' 枚';
+  const escapeName=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const button=(act,label,value='',opts={})=>`<button type="button" data-fr="${act}" data-v="${value}"${opts.on==null?'':' aria-pressed="'+opts.on+'"'}${opts.off?' disabled':''}${opts.cls?' class="'+opts.cls+'"':''}>${label}</button>`;
+  const choice=(act,key,name,body,active)=>button(act,`<b>${name}</b><small>${body}</small>`,key,{on:active});
+  const head=(name,meta='')=>`<div class="fr-head"><h2>${name}</h2>${meta?'<small>'+meta+'</small>':''}</div>`;
+  const tabNames={dock:'码头',cabin:'造船舱',yard:'修船坞',log:'航行簿'};
+  const tabs=()=>`<nav class="fr-tabs" aria-label="船行事务">${Object.entries(tabNames).map(([k,n])=>button('tab',n,k,{on:k===ui.tab,off:k!=='dock'&&k!=='log'&&!!state.ferry.voyage})).join('')}</nav>`;
+  function pause(){cancelAnimationFrame(frame);frame=0;drawScene=null}
+  function animate(now){
+    if(!drawScene||document.hidden||host().hidden){frame=0;return}
+    if(now-last>235){drawScene(++phase);last=now}
+    frame=requestAnimationFrame(animate);
+  }
+  function wake(){
+    if(drawScene&&!frame&&ctx.motion&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches)frame=requestAnimationFrame(animate);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0}else if(ctx)wake()});
+  window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0});
+  window.addEventListener('pageshow',()=>{if(ctx)wake()});
+  function resetGrid(){ui.index=null;ui.cell=null;ui.vertical=false}
+  function hero(b,sky,v){
+    const loc=v?F.ports[v.from].short+' → '+F.ports[v.to].short:F.ports[b.port].name;
+    return `<figure class="fr-figure"><div class="fr-waterside"><canvas data-fr-scene role="img" aria-label="${F.skies[sky].name}中的${F.ports[b.port].name}和${F.hulls[b.type].name}"></canvas><span class="fr-weather"><i data-icon="${sky==='rain'?'rain':sky==='mist'?'cloud':'sun'}"></i>${F.skies[sky].name}</span></div>
+      <figcaption><div><small>${v?'正在行船':'当前停泊'}</small><strong>${loc}</strong></div><div class="fr-capname"><i></i>${F.hulls[b.type].name}</div></figcaption></figure>`;
+  }
+  function summary(b){
+    const c=F.capacity(b),f=state.ferry;
+    return `<div class="fr-rackinfo"><span><b>${c.seats}</b> 客位</span><span><b>${c.cargo}</b> 货位</span><span><b>${c.load}</b> 总载重</span><span><b>${f.trips}</b> 已行航次</span></div>`;
+  }
+  function reportLine(a){return `${F.ports[a.from].short} → ${F.ports[a.to].short} · ${a.pax} 客 / ${a.boxes} 货`;}
+  function lastTrip(f){
+    const a=f.log.at(-1);
+    if(!a)return '';
+    const guest=a.guest&&state.inn.ferryGuests[a.guest]===a.id;
+    return `<div class="fr-arrived"><div><small>上班到埠 · 第 ${pad(a.id)} 班</small><p>${reportLine(a)}，入账 <b>${amt(a.total)}</b>。</p>${guest?'<p>'+F.guestName(a.guest)+'拿着这班船票，在河畔客栈等房。</p>':''}</div>${guest?'<button class="fr-text" data-nav="inn">去前台接客 ↗</button>':button('receipt','看这张水单',a.id,{cls:'fr-text'})}</div>`;
+  }
+  function selector(label,act,quantity,max,note){
+    return `<div class="fr-loadrow"><div><strong>${label}</strong><small>${note}</small></div><div class="fr-stepper"><button type="button" data-fr="amount" data-v="${act}:-1" aria-label="减少${label}" ${quantity===0?'disabled':''}>−</button><output aria-label="${label}数量">${quantity}</output><button type="button" data-fr="amount" data-v="${act}:1" aria-label="增加${label}" ${quantity>=max?'disabled':''}>＋</button></div></div>`;
+  }
+  function sailingTicket(b,f){
+    const o=F.order(state,ui.to),c=F.capacity(b),p=F.ports[b.port];
+    const reason=F.restriction(state,ui.to,ui.route,ui.pax,ui.freight);
+    const pot=window.Pottery,stock=b.port==='kiln'?state.pottery.owned.filter(item=>pot.inStorage(state.pottery,item)):[];
+    if(!ui.freight||!stock.some(item=>item.id===ui.pieceId))ui.pieceId=null;
+    const sale=stock.length&&ui.freight?`<label class="fr-consign">随船代售 <select data-fr-piece><option value="">只运码头的货物</option>${stock.map(item=>'<option value="'+item.id+'" '+(item.id===ui.pieceId?'selected':'')+'>'+escapeName(item.name)+'</option>').join('')}</select></label>`:'';
+    const piece=stock.find(item=>item.id===ui.pieceId);
+    return `<article class="fr-ticket"><div class="fr-tickethead"><div><small>${F.ports[b.port].name} · 发船</small><h2>配这一班船</h2></div><span class="fr-serial">№ ${pad(f.trips+1)}</span></div>
+    <fieldset><legend>要去哪里</legend><div class="fr-choices">${Object.entries(F.ports).filter(([k])=>k!==b.port).map(([k,v])=>button('to',v.name,k,{on:k===ui.to})).join('')}</div></fieldset>
+    <fieldset><legend>选水路</legend><div class="fr-choices">${Object.entries(F.routes).map(([k,v])=>choice('route',k,v.name,v.time+' 段水路'+(k==='reed'?' · 近而窄':' · 宽而稳'),k===ui.route)).join('')}</div></fieldset>
+    <div class="fr-loading"><div class="fr-minihead"><b>配载</b><small>已用 ${ui.pax+ui.freight} / ${c.load} 载重</small></div>
+    ${selector('旅客','pax',ui.pax,Math.min(o.people,c.seats,c.load-ui.freight),(o.guest?F.guestName(o.guest)+'等':'赶集街坊')+' · 每位 '+amt(o.peopleFare))}
+    ${selector(p.cargo,'freight',ui.freight,Math.min(o.freight,c.cargo,c.load-ui.pax),'每'+p.unit+' '+amt(o.cargoFare)+' · 码头有 '+o.freight+' '+p.unit)}</div>
+    ${sale||''}${piece?'<p class="fr-smallnote">占本班一格货位，到埠出售这件作品。陶坊另收 '+amt(pot.market(piece))+'，平稳交货再加 8 枚。</p>':''}
+    <div class="fr-fare"><span>约定船钱</span><b>${amt(o.peopleFare*ui.pax+o.cargoFare*ui.freight)}</b></div>
+    ${reason?'<p class="fr-alert">'+reason+'</p>':''}${button('depart','解缆开船 →','',{cls:'fr-primary',off:!!reason})}</article>`;
+  }
+  function harbor(b,f){
+    const sky=F.weather(f);
+    return `<div class="fr-columns"><div class="fr-left">${hero(b,sky,null)}${summary(b)}
+      <div class="fr-notice"><i data-icon="pin"></i><div><strong>今班水情 · ${F.skies[sky].name}</strong><p>${F.skies[sky].note}</p></div></div>
+      ${lastTrip(f)}</div>${sailingTicket(b,f)}</div>`;
+  }
+  function crossing(b,v){
+    const i=v.moves.length,n=F.routes[v.route].time,done=i===n;
+    const storm=F.atSquall(v);
+    const total=done?F.bill(b,v):null,q=done?null:F.pilot(b,v);
+    const lastMove=v.moves.at(-1);
+    const piece=window.Pottery.pieceById(state.pottery,v.pieceId);
+    return `<div class="fr-columns fr-cross${storm?' fr-squall':''}"><div class="fr-left">${hero(b,v.sky,v)}
+      <div class="fr-passage"><h3>${F.routes[v.route].name}</h3><ol>${F.routes[v.route].marks.map((m,j)=>'<li class="'+(j<i?'passed':j===i?'next':'')+'"><i></i>'+m+(j<i?(v.moves[j].safe?' · 稳过':' · 擦浅'):'')+'</li>').join('')}</ol></div></div>
+      <article class="fr-ticket"><div class="fr-tickethead"><div><small>第 ${pad(v.id)} 班 · ${F.ports[v.to].name}</small><h2>${done?'到埠交船':storm?'白雨封河':q.mark}</h2></div><span class="fr-serial">${done?'到埠':(i+1)+' / '+n}</span></div>
+      ${done?`<p>船已到系缆桩。船上有 ${v.pax} 位旅客、${v.freight} 件货。</p>${moneyRows(total)}${piece?'<p class="fr-smallnote">买家等着签收「'+escapeName(piece.name)+'」，陶款另计 '+amt(window.Pottery.market(piece)+(total.mishaps?2:8))+'。</p>':''}${button('dock','系缆收船钱 · '+amt(total.total),'',{cls:'fr-primary'})}`:
+      storm?`<p>对岸的灯被雨吞没了。船上有 ${v.pax} 位客、${v.freight} 件货，篷布还剩 ${b.parts.canvas}% 完好。</p><div class="fr-stormchoices">${Object.entries(F.squalls).map(([k,o])=>button('squall','<b>'+o.name+'</b><small>'+o.note+'</small>',k,{off:k==='lash'&&!b.layout.some(m=>m.kind==='rack')})).join('')}</div>`:
+      `<p>把船头对向两支红浮标之间。虚线是水流推过后的航迹。</p><div class="fr-pilot"><canvas data-fr-chart aria-label="航道预览，可点按或拖动改变舵位"></canvas></div>
+      <div class="fr-current"><span>横流${q.drift>=0?'向右 →':'向左 ←'} ${Math.abs(q.drift)} 格</span><small>河标在 ${q.gate} 格</small></div>
+      <label class="fr-range">舵位 <output data-helm-out>${ui.helm}</output><input data-fr-helm type="range" min="0" max="100" step="1" value="${ui.helm}"></label>
+      <fieldset><legend>桨速</legend><div class="fr-choices">${choice('pace','slow','慢桨','多花一刻，容易过标',ui.pace==='slow')}${choice('pace','fast','快桨','省一刻，掌准再过',ui.pace==='fast')}</div></fieldset>
+      ${lastMove?'<p class="fr-smallnote">'+(lastMove.safe?'上一段稳稳过了河标。':'上一段擦了浅滩，这段可以提前纠舵。')+'</p>':''}
+      ${button('steer','划过'+q.mark+' →','',{cls:'fr-primary'})}`}</article></div>`;
+  }
+  function deckMap(b){
+    const n=F.cols(b),moving=ui.index!=null?b.layout[ui.index]:null,ghost=ui.cell&&{kind:ui.kind,...ui.cell,vertical:ui.vertical};
+    const valid=ghost&&F.fits(b,ghost,ui.index??-1);
+    const buttons=Array.from({length:n*2},(_,i)=>{
+      const x=i%n,y=Math.floor(i/n),item=b.layout.findIndex(m=>F.cells(m).some(([a,c])=>a===x&&c===y));
+      const hit=ghost&&F.cells(ghost).some(([a,c])=>a===x&&c===y),sel=moving&&item===ui.index;
+      const label=(y?'右舷':'左舷')+'第 '+(x+1)+' 格 · '+(item<0?'空格':F.fittings[b.layout[item].kind].name);
+      return `<button type="button" data-fr="cell" data-v="${x},${y}" class="${hit?(valid?'good':'bad'):sel?'selected':''}" aria-label="${label}" title="${label}">${hit?(valid?'✓':'×'):''}</button>`;
+    }).join('');
+    return `<div class="fr-deck"><canvas data-fr-deck role="img" aria-label="俯视甲板和已安装的舱具"></canvas><div class="fr-grid" style="--cols:${n}">${buttons}</div></div>`;
+  }
+  function cabin(b){
+    const f=state.ferry,c=F.capacity(b),m=ui.index==null?null:b.layout[ui.index];
+    const kind=F.fittings[ui.kind],price=m||b.stock[ui.kind]?0:kind.price;
+    const ghost=ui.cell&&{kind:ui.kind,...ui.cell,vertical:ui.vertical},valid=ghost&&F.fits(b,ghost,ui.index??-1);
+    const other=Object.keys(f.boats).find(id=>id!==b.type);
+    const under=ui.cell?ui.cell.y?'右舷':'左舷':'';
+    return `<div class="fr-columns fr-cabin"><div class="fr-left"><article class="fr-panel">${head('船舱图',F.hulls[b.type].name)}${deckMap(b)}${summary(b)}
+      <p class="fr-smallnote">上排左舷，下排右舷。点舱格试摆；要移动已装的舱具，先在下面点它。</p>
+      <div class="fr-inventory">${b.layout.map((m,i)=>button('installed',F.fittings[m.kind].name+' · '+(m.y?'右':'左')+(m.x+1),i,{on:i===ui.index})).join('')}</div>
+      <p class="fr-trim">配重${c.trim===0?'两侧均衡':c.trim>0?'偏右舷 '+c.trim+' 份':'偏左舷 '+Math.abs(c.trim)+' 份'}，会影响横流中的航迹。</p></article>
+      <article class="fr-panel">${head('改船与添船')}<div class="fr-upgrades">${Object.entries(F.upgrades).map(([k,u])=>`<div><span><b>${u.name}</b><small>${u.note}</small></span>${button('upgrade',b.up.includes(k)?'已装':amt(u.price),k,{off:b.up.includes(k)||state.coins<u.price||!!f.repair})}</div>`).join('')}
+      <div><span><b>${other?F.hulls[other].name:'双舱货驳'}</b><small>${other?'停在'+F.ports[f.boats[other].port].name:'四列甲板，初始能载 7 份客货。'}</small></span>${other?button('switch','换船',other,{off:!!f.repair}):button('buyBoat','购置 · 104 枚','',{off:state.coins<104||!!f.repair})}</div></div></article></div>
+      <article class="fr-ticket"><div class="fr-tickethead"><div><small>船木作坊</small><h2>${m?'挪动舱具':'挑一张图纸'}</h2></div></div>
+      <div class="fr-plans">${Object.entries(F.fittings).map(([k,o])=>button('plan',`<i style="--swatch:${o.color}"></i><span><b>${o.name}</b><small>${o.note} · 占 ${o.size} 格</small></span><em>${b.stock[k]?'库中 '+b.stock[k]:amt(o.price)}</em>`,k,{on:!m&&ui.kind===k})).join('')}</div>
+      <div class="fr-fit"><b>${kind.name}</b><p>${m?'正在移动原件。':b.stock[ui.kind]?'从库房领用。':'新造需 '+amt(price)+'。'}${ui.cell?under+'第 '+(ui.cell.x+1)+' 格'+(valid?'可以安装。':'放不下。'):'点甲板选一个位置。'}</p>
+      ${kind.size>1?button('rotate','转向 · '+(ui.vertical?'纵放 ↕':'横放 ↔')):''}${m?button('remove','拆回库房') : ''}</div>
+      ${button('fit',m?'固定在新位置':price?'打造并安装 · '+amt(price):'装回船舱','',{cls:'fr-primary',off:!valid||state.coins<price||!!f.repair})}</article></div>`;
+  }
+  function yard(b){
+    const j=state.ferry.repair,part=j?.part||ui.part,info=F.parts[part],val=b.parts[part],stage=j?.step||0;
+    const targets=F.repairTargets(part),target=targets[stage];
+    const condition=val===100?'这一处完好。下次靠岸，可以再来验船。':val<info.warnAt?info.symptom:'有轻微磨损，还能照常行船。完好度低于 '+info.warnAt+'% 就会影响航行。';
+    const job=j&&`<div class="fr-workbench"><canvas data-fr-work role="img" aria-label="${info.name}修理台"></canvas>${stage?info.marks.map((mark,i)=>`<button type="button" class="fr-pin" data-fr="pin" data-v="${mark}" style="left:${6+mark*.88}%" aria-label="${info.steps[i+1]}">${i+1}</button>`).join(''):`<i class="fr-target" style="left:${6+target*.88}%"></i><i class="fr-guide" style="left:${6+ui.aim*.88}%"></i>`}</div>`;
+    return `<div class="fr-columns"><div class="fr-left"><article class="fr-panel">${head('验船',F.hulls[b.type].name)}
+      <div class="fr-diagnostics">${Object.entries(F.parts).map(([k,o])=>button('part',`<span><b>${o.name}</b><em>${b.parts[k]} / 100</em></span><i><i style="width:${b.parts[k]}%"></i></i>`,k,{on:k===part,off:!!j})).join('')}</div>
+      ${j?job:hero(b,F.weather(state.ferry),null)}</article></div><article class="fr-ticket"><div class="fr-tickethead"><div><small>船坞木匠台</small><h2>${j?info.steps[stage]:'修一修'+info.name}</h2></div><span class="fr-serial">${j?(stage+1)+' / 3':val+'%'}</span></div>
+      ${j?`<p>${stage===0?'移动铜色指针，和白色刻线重合。':'在修理台点第 '+stage+' 处标记，'+info.steps[stage]+'。'}</p>
+      ${stage===0?`<label class="fr-range">对齐刻线 <output data-aim-out>${ui.aim}</output><input data-fr-aim type="range" min="0" max="100" step="1" value="${ui.aim}"></label><p class="fr-smallnote">白线在 ${target} 格。</p>${button('align','压住固定','',{cls:'fr-primary'})}`:''}
+      ${button('stopRepair','收工退料','',{cls:'fr-text'})}`:
+      `<p>${condition}</p><fieldset><legend>选修船材料</legend><div class="fr-choices">${choice('kit','scrap','回收旧料','免费 · 修复 24 点',ui.kit==='scrap')}${choice('kit','new','上好新料','9 枚 · 修复 58 点',ui.kit==='new')}</div></fieldset>
+      ${button('startRepair','铺开工具','',{cls:'fr-primary',off:val===100||ui.kit==='new'&&state.coins<9})}`}</article></div>`;
+  }
+  function moneyRows(a){
+    const rows=[['客票',a.travel],['运费',a.freight],['准点加赏',a.timely],['掌舵与茶钱',a.service],['货品成色',a.cargoBonus],['货损',-a.loss]];
+    return `<dl class="fr-money">${rows.filter(([,v])=>v!==0).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+amt(v)+'</dd></div>').join('')}<div><dt>实收</dt><dd>${amt(a.total)}</dd></div></dl>`;
+  }
+  function logbook(f,b){
+    const a=f.log.find(a=>a.id===ui.log)||f.log.at(-1);
+    if(!a)return `<div class="fr-columns"><div>${hero(b,F.weather(f),null)}</div><article class="fr-ticket">${head('第一张航行水单')}<p>靠岸以后，这里会记下客货、船钱和磨损。往后可以翻看最近十六班。</p>${button('tab','去码头配船 →','dock',{cls:'fr-primary'})}</article></div>`;
+    return `<div class="fr-columns"><article class="fr-panel">${head('往来航次','合计 '+f.trips+' 班 · 入账 '+amt(f.earned))}
+      <div class="fr-loglist">${f.log.slice().reverse().map(q=>button('receipt',`<span>№ ${pad(q.id)}</span><div><b>${F.ports[q.from].short} → ${F.ports[q.to].short}</b><small>${q.pax} 客 / ${q.boxes} 货 · ${F.skies[q.sky].name}</small></div><em>+${q.total}</em>`,q.id,{on:q.id===a.id})).join('')}</div></article>
+      <article class="fr-ticket"><div class="fr-tickethead"><div><small>第 ${pad(a.id)} 班 · ${F.hulls[a.boat].name}</small><h2>航行水单</h2></div><span class="fr-stamp">到埠</span></div>
+      <p>${reportLine(a)}。行了 ${a.time} 刻，${a.mishaps?'擦浅 '+a.mishaps+' 次':'全程平安'}。${a.squall?'途中遇雨，'+F.squalls[a.squall].name+'。':''}${a.guest?F.guestName(a.guest)+'在客栈下船。':''}</p>${moneyRows(a)}
+      ${a.sold?'<p>另收陶款 '+amt(a.sold.price)+'，买家签收了「'+escapeName(a.sold.name)+'」。这笔钱已记入陶坊。</p>':''}
+      <p class="fr-smallnote">本班磨损 · 船底 −${a.wear.hull}　船舵 −${a.wear.rudder}　篷布 −${a.wear.canvas}</p></article></div>`;
+  }
+  function refresh(){
+    const oldFocus=host().contains(document.activeElement)?document.activeElement:null;
+    const focusKey=oldFocus?.dataset.fr,focusValue=oldFocus?.dataset.v;
+    pause();state=ctx.game.get();const f=state.ferry,b=F.boat(f),v=f.voyage;
+    if(seenBoat!==b.type){seenBoat=b.type;resetGrid()}
+    if(ui.index!=null&&!b.layout[ui.index])resetGrid();
+    if(!F.ports[ui.to]||ui.to===b.port)ui.to=b.port==='willow'?'kiln':'willow';
+    const o=F.order(state,ui.to),c=F.capacity(b);
+    ui.pax=Math.min(ui.pax,o.people,c.seats,c.load);ui.freight=Math.min(ui.freight,o.freight,c.cargo,c.load-ui.pax);
+    if(v&&seenTrip!==v.id+':'+v.moves.length){seenTrip=v.id+':'+v.moves.length;ui.helm=50;}
+    if(v&&['yard','cabin'].includes(ui.tab))ui.tab='dock';
+    if(f.repair&&!seenRepair)ui.tab='yard';
+    seenRepair=!!f.repair;
+    if(f.repair&&repairKey!==f.repair.part+f.repair.step){repairKey=f.repair.part+f.repair.step;ui.aim=20}
+    if(!f.repair)repairKey='';
+    let content=ui.tab==='cabin'?cabin(b):ui.tab==='yard'?yard(b):ui.tab==='log'?logbook(f,b):v?crossing(b,v):harbor(b,f);
+    host().innerHTML=tabs()+content;
+    const canvas=find('[data-fr-scene]');
+    if(canvas){drawScene=A.landscape(canvas,b,v?.sky||F.weather(f),v);drawScene(0);wake()}
+    if(find('[data-fr-chart]'))A.chart(find('[data-fr-chart]'),b,v,ui.helm,ui.pace);
+    if(find('[data-fr-deck]'))A.deck(find('[data-fr-deck]'),b);
+    if(find('[data-fr-work]'))A.workbench(find('[data-fr-work]'),f.repair.part,f.repair.step);
+    window.paintAssets?.(host());
+    if(focusKey)Array.from(host().querySelectorAll('button[data-fr]')).find(el=>!el.disabled&&el.dataset.fr===focusKey&&el.dataset.v===focusValue)?.focus({preventScroll:true});
+  }
+  function command(cmd,props={}){
+    const res=ctx.game.act('ferry',{cmd,...props,rev:state.ferry.rev});
+    ctx.toast(res.message);if(res.ok){ctx.chime(cmd==='depart'||cmd==='dock'?'ferryBell':cmd==='steer'?'ebb':cmd==='squall'?'watch':'light');ctx.onChange()}
+    return res.ok;
+  }
+  function setHelm(n){
+    ui.helm=Math.max(0,Math.min(100,Math.round(n)));
+    find('[data-fr-helm]').value=ui.helm;find('[data-helm-out]').value=ui.helm;
+    A.chart(find('[data-fr-chart]'),F.boat(state.ferry),state.ferry.voyage,ui.helm,ui.pace);
+  }
+  function handle(e){
+    const el=e.target.closest('button[data-fr]');if(!el||el.disabled)return;
+    const act=el.dataset.fr,v=el.dataset.v,b=F.boat(state.ferry);
+    switch(act){
+      case 'tab':ui.tab=v;break;
+      case 'to':ui.to=v;break;
+      case 'route':ui.route=v;break;
+      case 'pace':ui.pace=v;break;
+      case 'kit':ui.kit=v;break;
+      case 'part':ui.part=v;break;
+      case 'amount':{const [key,d]=v.split(':');ui[key]+=Number(d);break}
+      case 'depart':command(act,{to:ui.to,route:ui.route,pax:ui.pax,freight:ui.freight,guest:F.order(state,ui.to).guest,pieceId:ui.pieceId});break;
+      case 'squall':command(act,{kind:v});break;
+      case 'steer':command(act,{helm:ui.helm,pace:ui.pace});break;
+      case 'dock':command(act);break;
+      case 'receipt':ui.tab='log';ui.log=Number(v);break;
+      case 'plan':resetGrid();ui.kind=v;break;
+      case 'installed':{const m=b.layout[Number(v)];ui.index=Number(v);ui.kind=m.kind;ui.vertical=m.vertical;ui.cell={x:m.x,y:m.y};break}
+      case 'rotate':ui.vertical=!ui.vertical;break;
+      case 'cell':{const [x,y]=v.split(',').map(Number);ui.cell={x,y};break}
+      case 'fit':if(command(act,{kind:ui.kind,index:ui.index,vertical:ui.vertical,...ui.cell}))resetGrid();break;
+      case 'remove':if(command(act,{index:ui.index}))resetGrid();break;
+      case 'upgrade':case 'switch':case 'buyBoat':command(act,{kind:v});break;
+      case 'startRepair':command(act,{part:ui.part,kit:ui.kit});break;
+      case 'stopRepair':command(act);break;
+      case 'pin':case 'align':command('repairStep',{aim:act==='pin'?Number(v):ui.aim});break;
+      default:return;
+    }
+    refresh();
+  }
+  function render(options){
+    ctx=options;const h=host();
+    h.onclick=handle;
+    h.onchange=e=>{if(e.target.hasAttribute('data-fr-piece')){ui.pieceId=Number(e.target.value)||null;refresh();find('[data-fr-piece]')?.focus({preventScroll:true})}};
+    h.oninput=e=>{
+      if(e.target.hasAttribute('data-fr-helm'))setHelm(Number(e.target.value));
+      if(e.target.hasAttribute('data-fr-aim')){
+        ui.aim=Number(e.target.value);find('[data-aim-out]').value=ui.aim;find('.fr-guide').style.left=(6+ui.aim*.88)+'%';
+      }
+    };
+    const point=(canvas,e)=>{const box=canvas.getBoundingClientRect();setHelm(((e.clientX-box.left)/box.width*480-43)/3.94)};
+    h.onpointerdown=e=>{const c=e.target.closest('[data-fr-chart]');if(!c)return;e.preventDefault();c.setPointerCapture(e.pointerId);point(c,e)};
+    h.onpointermove=e=>{const c=e.target.closest('[data-fr-chart]');if(c?.hasPointerCapture(e.pointerId))point(c,e)};
+    refresh();
+  }
+  window.FerryUI={render,pause};
+})();
+
+</script><script>
+(() => {
+  'use strict';
   const $=id=>document.getElementById(id), game=window.NoodleGame;
   const icons={post:'guest-zhou',carver:'guest-lin',family:'guest-mother'};
   const estate=window.ShopEstate;
@@ -9801,7 +10829,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   const bowl=s=>s.guest.dishId==='broth'?'eggbowl':'bowl';
   const button=(txt,action,graphic='arrow',cls='')=>`<button class="action ${cls}" data-click="${action}">${txt}${icon(graphic)}</button>`;
   const evening=s=>['summary','ending'].includes(s.phase);
-  const views=['home','menu','shop','book','inn','pottery'];
+  const views=['home','menu','shop','book','inn','pottery','ferry'];
   let view=views.includes(location.hash.slice(1))?location.hash.slice(1):'home', modal=null, timer=0, sound=false, audioCtx;
   let camera='street', studioOptions={},motion=true;
   const boardPin=document.createElement('button');
@@ -9945,13 +10973,18 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';
   }
   function render(){
-    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈',pottery:'陶器工坊'}[view];
+    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈',pottery:'陶器工坊',ferry:'柳汀船行'}[view];
     $('dateStrip').innerHTML=view==='inn'?`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(s.inn.night)} 夜`:`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
     document.querySelectorAll('nav [data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===view);b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')});
     $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';$('signatureMenu').hidden=view!=='menu';
     $('alleySection').hidden=view!=='home';
     $('innPanel').hidden=view!=='inn';
     $('potteryPanel').hidden=view!=='pottery';
+    $('ferryPanel').hidden=view!=='ferry';
+    if(view==='ferry'){
+      const update=()=>{const f=game.get().ferry;$('dateStrip').textContent='柳汀水路 · 第 '+pad(f.trips+1)+' 班';updateBalances()};
+      update();window.FerryUI.render({host:$('ferryPanel'),game,chime,toast,onChange:update,motion});
+    }
     if(view==='pottery'){
       const update=()=>{const a=game.get().pottery;$('dateStrip').textContent='阿禾的窑院 · 已出窑 '+a.fired+' 件';updateBalances()};
       update();window.PotteryUI.render({host:$('potteryPanel'),game,chime,toast,onChange:update});
@@ -10004,7 +11037,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     if(view==='shop'){window.DecorEditor.render({host:$('estateEditor'),game,chime,toast,onChange:updateBalances,...studioOptions});studioOptions={}}
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';paintAssets(document.querySelector('main'));
   }
-  function go(dest,historyMode=true){if(!views.includes(dest))return;window.StreetLife.stop();if(view==='shop'&&dest!=='shop')window.DecorEditor.destroy();if(view==='pottery'&&dest!=='pottery')window.PotteryUI.pause();view=dest;if(historyMode&&location.hash!=='#'+dest)history.pushState(null,'','#'+dest);render();window.scrollTo(0,0)}
+  function go(dest,historyMode=true){if(!views.includes(dest))return;window.StreetLife.stop();if(view==='ferry'&&dest!=='ferry')window.FerryUI.pause();if(view==='shop'&&dest!=='shop')window.DecorEditor.destroy();if(view==='pottery'&&dest!=='pottery')window.PotteryUI.pause();view=dest;if(historyMode&&location.hash!=='#'+dest)history.pushState(null,'','#'+dest);render();window.scrollTo(0,0)}
   function openStudio(options){if($('dialog').open)close();studioOptions=options;go('shop')}
   window.addEventListener('popstate',()=>go(views.includes(location.hash.slice(1))?location.hash.slice(1):'home',false));
   function dlgHead(title){return `<div class="dialog-top"><h2 id="dialog-title">${html(title)}</h2><button class="close" data-click="close" aria-label="关闭">×</button></div>`}
@@ -10073,6 +11106,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
       <li><b>走进街坊生活。</b>装好阳台就能播种香料。划出车位后可以约菜农、陶匠或骑行队。第三天起能筹备电影夜市，打烊后开映，亲手送餐、拍合影。</li>
       <li><b>去河畔开客栈。</b>接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。平常熄灯结房钱。进「渡口大汛」可亲手搬箱、铺床、抛缆接人，守完四更也会迎来下一夜。</li>
+      <li><b>去柳汀船行掌舵。</b>选码头、配客货，看横流把船对准浮标。靠岸收船钱，送来的住客能在河畔客栈接待。到船坞摆舱具、换龙骨或亲手补船。</li>
       <li><b>在陶器工坊开窑。</b>按住泥坯边缘塑形，蘸釉在器身画纹，拉风箱烧过三段窑火。出窑后为作品落款，可以交付、陈列或送去店里使用。</li>
       <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
       <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)

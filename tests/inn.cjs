@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const script=new vm.Script(['estate','menu','events','specials','alley','inn','pottery','game']
+const script=new vm.Script(['estate','menu','events','specials','alley','inn','pottery','ferry','game']
   .map(name=>fs.readFileSync(path.join(__dirname,'../src',name+'.js'),'utf8')).join('\n'));
 const copy=x=>JSON.parse(JSON.stringify(x));
 function boot(seed){

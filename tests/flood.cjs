@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const files=['estate','menu','events','specials','alley','inn','pottery','game'];
+const files=['estate','menu','events','specials','alley','inn','pottery','ferry','game'];
 const script=new vm.Script(files.map(f=>fs.readFileSync(path.join(__dirname,'../src',f+'.js'),'utf8')).join('\n'));
 const copy=value=>JSON.parse(JSON.stringify(value));
 function boot(store={}){

@@ -26,7 +26,7 @@
   const isSpot=n=>Number.isInteger(n)&&n>=0&&n<4;
   const makeRoom=id=>({id,slots:[null,null,null,null],curtain:50,rate:'regular',stay:null,hold:null});
   const emptyFlood=()=>({count:0,marks:[],works:[],riderFriend:false,active:null});
-  const empty=()=>({open:false,night:1,rooms:[],gear:[],visits:{},cards:{},reputation:0,income:0,roomNights:0,last:null,past:[],flood:emptyFlood()});
+  const empty=()=>({open:false,night:1,rooms:[],gear:[],ferryGuests:{},ferryAway:null,visits:{},cards:{},reputation:0,income:0,roomNights:0,last:null,past:[],flood:emptyFlood()});
   const good=(message,memory)=>({ok:true,message,memory});
   const no=message=>({ok:false,message});
   const owned=(a,id)=>has(furniture,id)&&(furniture[id].price===0||a.gear.includes(id));
@@ -179,6 +179,7 @@
   }
   function restore(raw){
     const a=empty();
+    for(const id of guestIds)if(nat(raw?.ferryGuests?.[id])&&raw.ferryGuests[id]>0)a.ferryGuests[id]=raw.ferryGuests[id];
     if(raw?.open!==true)return a;
     a.open=true;
     if(nat(raw.night)&&raw.night>0)a.night=raw.night;
@@ -197,6 +198,8 @@
         nat(b.start)&&b.start>0&&b.start<=a.night&&a.night<b.start+b.length){
         r.stay={guest:b.guest,start:b.start,length:b.length,rate:b.rate,tray:has(trays,b.tray)?b.tray:null};occupied.add(b.guest);
         if(b.reserved===true)r.stay.reserved=true;
+        if(nat(b.ferryTrip)&&b.ferryTrip>0)r.stay.ferryTrip=b.ferryTrip;
+        delete a.ferryGuests[b.guest];
       }
     }
     const held=new Set();
@@ -223,12 +226,17 @@
     const offset=((a.night-1)*2)%guestIds.length;
     const ordered=guestIds.slice(offset).concat(guestIds.slice(0,offset));
     const continuing=a.rooms.filter(r=>r.stay&&r.stay.start<a.night).map(r=>r.stay.guest);
-    return ordered.filter(id=>!continuing.includes(id)).slice(0,3);
+    const landed=Object.keys(a.ferryGuests);
+    const regular=ordered.filter(id=>id!==a.ferryAway&&!continuing.includes(id)&&!landed.includes(id));
+    return landed.concat(regular.slice(0,Math.max(0,3-landed.length)));
   }
   function tomorrow(a){
     const offset=(a.night*2)%guestIds.length;
     const carried=a.rooms.filter(r=>r.stay&&r.stay.start+r.stay.length>a.night+1).map(r=>r.stay.guest);
-    return guestIds.slice(offset).concat(guestIds.slice(0,offset)).filter(id=>!carried.includes(id)).slice(0,3);
+    return guestIds.slice(offset).concat(guestIds.slice(0,offset)).filter(id=>id!==a.ferryAway&&!carried.includes(id)).slice(0,3);
+  }
+  function boardFromFerry(a,stay){
+    if(a.ferryGuests[stay.guest]){stay.ferryTrip=a.ferryGuests[stay.guest];delete a.ferryGuests[stay.guest]}
   }
   function conflictTomorrow(a,r,id){
     return a.rooms.some(q=>q.stay&&(q===r||q.stay.guest===id)&&q.stay.start+q.stay.length>a.night+1);
@@ -274,7 +282,7 @@
     for(const r of a.rooms){
       if(!r.hold||r.hold.night!==a.night)continue;
       const h=r.hold;
-      r.stay={guest:h.guest,start:a.night,length:1,rate:h.rate,tray:null,reserved:true};r.hold=null;
+      r.stay={guest:h.guest,start:a.night,length:1,rate:h.rate,tray:null,reserved:true};boardFromFerry(a,r.stay);r.hold=null;
     }
     const count=Object.keys(a.cards).length;
     let memory;
@@ -346,12 +354,13 @@
       if(rates[r.rate].value>budget(a,id))return no('这位旅客的预算是 '+budget(a,id)+' 枚，可以换一档房价。');
       if(![1,2].includes(p.length)||p.length===2&&!guests[id].long&&!a.visits[id])return no('来信上约的是一夜。');
       if(p.length===2&&hasPromise(a,r,id))return no('明夜已有预订，可以先接待一夜。');
-      r.stay={guest:id,start:a.night,length:p.length,rate:r.rate,tray:null};
+      r.stay={guest:id,start:a.night,length:p.length,rate:r.rate,tray:null};boardFromFerry(a,r.stay);
       return good(guests[id].name+'收下了'+rooms[r.id].name+'的钥匙。');
     }
     if(!r.stay)return no('等旅客入住后就能送晚安盘。');
     if(cmd==='cancel'){
       if(r.stay.start!==a.night||r.stay.reserved)return no('这把钥匙已经提前留给客人了。');
+      if(r.stay.ferryTrip)a.ferryGuests[r.stay.guest]=r.stay.ferryTrip;
       r.stay=null;return good('钥匙放回前台，可以重新安排今晚的房间。');
     }
     if(cmd==='tray'){

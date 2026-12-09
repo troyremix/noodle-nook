@@ -14,7 +14,7 @@
   const bowl=s=>s.guest.dishId==='broth'?'eggbowl':'bowl';
   const button=(txt,action,graphic='arrow',cls='')=>`<button class="action ${cls}" data-click="${action}">${txt}${icon(graphic)}</button>`;
   const evening=s=>['summary','ending'].includes(s.phase);
-  const views=['home','menu','shop','book','inn','pottery'];
+  const views=['home','menu','shop','book','inn','pottery','ferry'];
   let view=views.includes(location.hash.slice(1))?location.hash.slice(1):'home', modal=null, timer=0, sound=false, audioCtx;
   let camera='street', studioOptions={},motion=true;
   const boardPin=document.createElement('button');
@@ -158,13 +158,18 @@
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';
   }
   function render(){
-    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈',pottery:'陶器工坊'}[view];
+    const s=game.get();$('pageTitle').textContent={home:'今日营业',menu:'小馆菜单',shop:'布置与扩建',book:'小馆手记',inn:'河畔客栈',pottery:'陶器工坊',ferry:'柳汀船行'}[view];
     $('dateStrip').innerHTML=view==='inn'?`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(s.inn.night)} 夜`:`${icon('leaf')} 春日 <span>·</span> 第 ${pad(s.day)} 天`;$('wallet').textContent=s.coins;
     document.querySelectorAll('nav [data-nav]').forEach(b=>{b.classList.toggle('active',b.dataset.nav===view);b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')});
     $('home').hidden=view!=='home';$('storeSection').hidden=view!=='home';$('estateEditor').hidden=view!=='shop';$('journal').hidden=view!=='book';$('menuBoard').hidden=view!=='menu';$('signatureMenu').hidden=view!=='menu';
     $('alleySection').hidden=view!=='home';
     $('innPanel').hidden=view!=='inn';
     $('potteryPanel').hidden=view!=='pottery';
+    $('ferryPanel').hidden=view!=='ferry';
+    if(view==='ferry'){
+      const update=()=>{const f=game.get().ferry;$('dateStrip').textContent='柳汀水路 · 第 '+pad(f.trips+1)+' 班';updateBalances()};
+      update();window.FerryUI.render({host:$('ferryPanel'),game,chime,toast,onChange:update,motion});
+    }
     if(view==='pottery'){
       const update=()=>{const a=game.get().pottery;$('dateStrip').textContent='阿禾的窑院 · 已出窑 '+a.fired+' 件';updateBalances()};
       update();window.PotteryUI.render({host:$('potteryPanel'),game,chime,toast,onChange:update});
@@ -217,7 +222,7 @@
     if(view==='shop'){window.DecorEditor.render({host:$('estateEditor'),game,chime,toast,onChange:updateBalances,...studioOptions});studioOptions={}}
     $('saved').textContent=s.storageOK?'进度自动保存':'当前浏览器无法保存进度';paintAssets(document.querySelector('main'));
   }
-  function go(dest,historyMode=true){if(!views.includes(dest))return;window.StreetLife.stop();if(view==='shop'&&dest!=='shop')window.DecorEditor.destroy();if(view==='pottery'&&dest!=='pottery')window.PotteryUI.pause();view=dest;if(historyMode&&location.hash!=='#'+dest)history.pushState(null,'','#'+dest);render();window.scrollTo(0,0)}
+  function go(dest,historyMode=true){if(!views.includes(dest))return;window.StreetLife.stop();if(view==='ferry'&&dest!=='ferry')window.FerryUI.pause();if(view==='shop'&&dest!=='shop')window.DecorEditor.destroy();if(view==='pottery'&&dest!=='pottery')window.PotteryUI.pause();view=dest;if(historyMode&&location.hash!=='#'+dest)history.pushState(null,'','#'+dest);render();window.scrollTo(0,0)}
   function openStudio(options){if($('dialog').open)close();studioOptions=options;go('shop')}
   window.addEventListener('popstate',()=>go(views.includes(location.hash.slice(1))?location.hash.slice(1):'home',false));
   function dlgHead(title){return `<div class="dialog-top"><h2 id="dialog-title">${html(title)}</h2><button class="close" data-click="close" aria-label="关闭">×</button></div>`}
@@ -286,6 +291,7 @@
       <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
       <li><b>走进街坊生活。</b>装好阳台就能播种香料。划出车位后可以约菜农、陶匠或骑行队。第三天起能筹备电影夜市，打烊后开映，亲手送餐、拍合影。</li>
       <li><b>去河畔开客栈。</b>接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。平常熄灯结房钱。进「渡口大汛」可亲手搬箱、铺床、抛缆接人，守完四更也会迎来下一夜。</li>
+      <li><b>去柳汀船行掌舵。</b>选码头、配客货，看横流把船对准浮标。靠岸收船钱，送来的住客能在河畔客栈接待。到船坞摆舱具、换龙骨或亲手补船。</li>
       <li><b>在陶器工坊开窑。</b>按住泥坯边缘塑形，蘸釉在器身画纹，拉风箱烧过三段窑火。出窑后为作品落款，可以交付、陈列或送去店里使用。</li>
       <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
       <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
