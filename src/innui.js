@@ -5,7 +5,7 @@
   const ui={tab:'desk',room:'willow',guest:null,length:1,hand:null,card:null,bill:null,notice:'',reservations:false,nextRate:'regular'};
   let bound,shownNight;
   const amt=n=>n+' 枚';
-  const tabName={desk:'前台接待',bank:'河岸与修缮',book:'旅客留言簿',ledger:'晨间账本'};
+  const tabName={desk:'前台接待',flood:'渡口大汛',bank:'河岸与修缮',book:'旅客留言簿',ledger:'晨间账本'};
   function button(cmd,label,id='',options={}){
     return '<button type="button" data-inn="'+cmd+'" data-id="'+id+'" class="in-btn '+(options.cls||'')+'"'+
       (options.active!==undefined?' aria-pressed="'+options.active+'"':'')+(options.disabled?' disabled':'')+'>'+label+'</button>';
@@ -16,7 +16,7 @@
   function model(a,r,pottery){
     return {room:r?.id||'willow',rooms:a.rooms.length||1,night:a.night,weather:I.weather(a),
       slots:r?.slots||[],curtain:r?.curtain??50,guest:r?.stay?.guest||null,tray:r?.stay?.tray||null,
-      returning:!!a.visits[r?.stay?.guest],stamps:Object.keys(a.cards).length,
+      returning:!!a.visits[r?.stay?.guest],stamps:Object.keys(a.cards).length,watermark:a.flood.count>0,
       cup:r?.id==='willow'?window.Pottery.mounted(pottery,'cup'):null,vase:r?.id==='willow'?window.Pottery.mounted(pottery,'vase'):null};
   }
   function paint(host,a,r,pottery){
@@ -33,10 +33,11 @@
       '<figcaption><b>柳汀渡口</b><span>沿河往东 · 石桥下船</span></figcaption></figure>'+
       '<section class="in-welcome"><span class="in-postmark" aria-hidden="true">柳 汀<br>渡 口</span><h2>渡口捎来一把钥匙</h2>'+
       '<blockquote>临水那间已替你扫好。船到时，看看谁需要一张床。客人走后，记得翻翻他们留的字。<cite>守渡人　桂姨</cite></blockquote>'+
-      '<p>从一间柳岸间起步。客栈按住宿夜数经营，房钱和面馆共用。</p>'+button('open','接下客栈钥匙','',{cls:'in-primary'})+'</section></div>';
+      '<p>从一间柳岸间起步。客栈按住宿夜数经营，房钱和面馆共用。今夜桂姨还捎来一封汛前水报。</p>'+button('open','接下客栈钥匙','',{cls:'in-primary'})+
+      button('openFlood','接钥匙，去看汛情','',{cls:'fl-welcome-link'})+'</section></div>';
   }
   function toolbar(a){
-    return '<div class="in-toolbar"><div class="in-tabs" aria-label="客栈区域">'+Object.entries(tabName).map(([id,t])=>button('tab',t,id,{active:ui.tab===id})).join('')+
+    return '<div class="in-toolbar"><div class="in-tabs" aria-label="客栈区域">'+Object.entries(tabName).map(([id,t])=>button('tab',t,id,{active:ui.tab===id,disabled:!!a.flood.active&&['desk','bank'].includes(id)})).join('')+
       '</div><span class="in-rep">口碑 <b>'+a.reputation+'</b> <i>·</i> '+a.rooms.length+' 间客房</span></div>';
   }
   const xy=([x,y])=>'style="left:'+(x/4.8)+'%;top:'+(y/2.64)+'%"';
@@ -119,7 +120,7 @@
   function frontDesk(a,r){
     const occupied=a.rooms.filter(q=>q.stay),pending=occupied.filter(q=>!q.stay.tray);
     const hint=occupied.length?(pending.length?'待送晚安盘 · '+pending.map(q=>I.rooms[q.id].name).join('、'):'已为 '+occupied.length+' 间客房送好晚安盘。'):'先给一位旅客交钥匙，再送晚安盘。';
-    return '<div class="in-grid"><section class="in-roomcard">'+roomScene(a,r)+furnishings(a,r)+'</section>'+
+    return window.FloodUI.banner(a)+'<div class="in-grid"><section class="in-roomcard">'+roomScene(a,r)+furnishings(a,r)+'</section>'+
       (r.stay?servicePanel(a,r):arrivalPanel(a,r))+'</div><div class="in-nightbar"><div><b>第 '+a.night+' 夜交班</b><p>'+hint+'</p></div>'+
       button('settle','熄灯，结算今夜房钱',String(a.night),{cls:'in-primary',disabled:!occupied.length||pending.length>0})+'</div>'+reservations(a,r);
   }
@@ -157,9 +158,10 @@
     return '<div class="in-grid"><section class="in-panel"><div class="in-subhead"><h2>'+(last?'第 '+last.night+' 夜晨账':'第一张晨账')+'</h2>'+
       (last?'<b class="in-total">+'+amt(last.total)+'</b>':'')+'</div>'+
       (bills.length>1?'<div class="in-billpages">'+button('bill','前一夜',bills[at-1]?.night??'',{disabled:at===0})+'<span>近 '+bills.length+' 夜账页</span>'+button('bill','后一夜',bills[at+1]?.night??'',{disabled:at===bills.length-1})+'</div>':'')+
+      (last?.floodAid!==undefined?'<div class="fl-billrow"><span>渡口大汛 · 安置与护箱谢礼</span><b>+'+amt(last.floodAid)+'</b></div>':'')+
       (last?last.rows.map(r=>'<article class="in-ledgerrow">'+art('guest',r.guest)+'<div><b>'+I.rooms[r.room].name+' · '+I.guests[r.guest].name+'</b><p>房钱 '+r.rent+' ＋ 心意 '+r.tip+' 枚'+(r.returning?' · 含再访 3 枚':'')+(r.reserved?' · 含预订 4 枚':'')+'</p><small>合心 '+r.score+' / 5 · 口碑 +'+r.rep+' · '+(r.checkout?'已退房留印':'明晚连住')+'</small></div></article>').join(''):
         '<p>安顿好一位住客、送上晚安盘后，熄灯就能收到第一晚房钱。</p>')+keepsakes+button('tab','去前台接待','desk',{cls:'in-primary'})+'</section>'+
-      '<section class="in-panel"><h2>开业至今</h2><dl class="in-numbers"><div><dt>累计房钱与心意</dt><dd>'+amt(a.income)+'</dd></div><div><dt>累计住宿</dt><dd>'+a.roomNights+' 间夜</dd></div><div><dt>旅客印记</dt><dd>'+Object.keys(a.cards).length+' / 6</dd></div><div><dt>客栈口碑</dt><dd>'+a.reputation+'</dd></div></dl>'+
+      '<section class="in-panel"><h2>开业至今</h2><dl class="in-numbers"><div><dt>累计房钱与谢礼</dt><dd>'+amt(a.income)+'</dd></div><div><dt>累计住宿</dt><dd>'+a.roomNights+' 间夜</dd></div><div><dt>旅客印记</dt><dd>'+Object.keys(a.cards).length+' / 6</dd></div><div><dt>客栈口碑</dt><dd>'+a.reputation+'</dd></div></dl>'+
       button('tab','看河岸与修缮','bank')+' '+button('tab','翻旅客留言簿','book')+'</section></div>';
   }
   function render(options){
@@ -171,9 +173,11 @@
     shownNight=a.night;
     const old=host.contains(document.activeElement)?document.activeElement:null;
     const r=a.rooms.find(q=>q.id===ui.room)||a.rooms[0];if(r)ui.room=r.id;
-    const inner=!a.open?welcome():toolbar(a)+({desk:()=>frontDesk(a,r),bank:()=>bank(s),book:()=>book(a),ledger:()=>ledger(a)})[ui.tab]();
+    if(a.flood.active&&['desk','bank'].includes(ui.tab))ui.tab='flood';
+    const inner=!a.open?welcome():toolbar(a)+({desk:()=>frontDesk(a,r),flood:()=>window.FloodUI.panel(s),bank:()=>bank(s),book:()=>book(a),ledger:()=>ledger(a)})[ui.tab]();
     host.innerHTML=inner+'<p class="in-feedback" role="status">'+ui.notice+'</p>';
     paint(host,a,r,s.pottery);
+    window.FloodUI.paint(host,s,bound.motion);
     if(old?.dataset.inn){
       const next=[...host.querySelectorAll('[data-inn]')].find(b=>b.dataset.inn===old.dataset.inn&&b.dataset.id===old.dataset.id);
       if(next&&!next.disabled)next.focus({preventScroll:true});
@@ -183,7 +187,12 @@
     const result=bound.game.act('inn',{room:ui.room,at:shownNight,cmd,...fields});
     ui.notice=result.message;
     if(result.ok){
-      if(after)after();bound.chime(['settle','expand','open'].includes(cmd)?'day':'tap');
+      if(after)after();
+      const w=result.state.inn.flood.active;
+      if(cmd==='floodMove'||cmd==='floodStart'){
+        const sound=!w?'ebb':w.moves.length===I.flood.tides[w.profile].boat?'ferryBell':'watch';
+        bound.chime(sound);
+      }else bound.chime(['settle','expand','open'].includes(cmd)?'day':'tap');
     }else bound.toast(result.message);
     bound.onChange();draw();return result.ok;
   }
@@ -207,6 +216,10 @@
       const b=e.target.closest('button[data-inn]');if(!b||!host.contains(b)||b.disabled)return;
       if(e.detail&&suppress?.source===b&&performance.now()<suppress.until){e.preventDefault();return}
       const cmd=b.dataset.inn,id=b.dataset.id;
+      if(cmd==='fl-motion'){bound.toggleMotion();return}
+      if(cmd.startsWith('fl-')){
+        window.FloodUI.click(cmd,b,bound.game.get(),()=>{ui.notice='';draw()},act,night=>local(()=>{ui.bill=night;ui.tab='ledger'}));return;
+      }
       switch(cmd){
         case 'tab':local(()=>{ui.tab=id;ui.hand=null});break;
         case 'room':local(()=>{ui.room=id;ui.hand=null;ui.length=1});break;
@@ -222,6 +235,7 @@
         case 'unreserve':act(cmd,{night:Number(id)});break;
         case 'spot':case 'bed':applyTo(b,ui.hand);break;
         case 'open':act(cmd,{},()=>{ui.tab='desk';ui.room='willow'});break;
+        case 'openFlood':act('open',{},()=>{ui.tab='flood';ui.room='willow';ui.notice='桂姨把值更灯留在河堤。'});break;
         case 'rate':case 'buy':act(cmd,{id});break;
         case 'expand':act(cmd,{id},()=>{ui.room=id;ui.hand=null});break;
         case 'book':act(cmd,{guest:ui.guest,length:ui.length},()=>{ui.hand=null});break;
@@ -230,6 +244,7 @@
       }
     });
     host.addEventListener('input',e=>{
+      if(e.target.hasAttribute('data-fl-aim')){window.FloodUI.aimRope(e.target,bound.game.get().inn);return}
       if(!e.target.hasAttribute('data-inn-curtain'))return;
       const result=bound.game.act('inn',{cmd:'curtain',at:shownNight,room:ui.room,value:Number(e.target.value)});
       if(!result.ok){ui.notice=result.message;bound.onChange();draw();return}
