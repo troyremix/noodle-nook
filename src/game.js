@@ -10,6 +10,7 @@
   const alley = window.AlleyLife;
   const inn = window.RiverInn;
   const pottery = window.Pottery;
+  const ferry = window.RiverFerry;
   const upgrades = estate.items;
   const dishes = {
     scallion: {
@@ -209,7 +210,7 @@
       coins: 0, earnedToday: 0, totalServed: 0, lastReward: 0,
       upgrades: [], lampLit: false, extraSoup: false, completed: false,
       kitchen:freshDough(), receipt:null, receipts:[], ...menu.fresh(),eventLedger:events.empty(),houseSpecials:specials.empty(),signatureOrderId:null,alley:alley.empty(),
-      inn:inn.empty(), pottery:pottery.empty(), seatedOrder: false, eggOrder: false, album: [{
+      inn:inn.empty(), pottery:pottery.empty(), ferry:ferry.empty(), seatedOrder: false, eggOrder: false, album: [{
         id: 'open', day: 1, title: '第一次开门', text: '卷起门帘，擦亮第一只碗。巷口小馆今天开张。', upgrades: [], lampLit: false
       }]
     };
@@ -259,6 +260,7 @@
       events.restore(loaded,record);
       alley.restore(loaded,record.alley);
       loaded.inn=inn.restore(record.inn);
+      loaded.ferry=ferry.restore(record.ferry);ferry.syncInn(loaded);
       loaded.pottery=pottery.restore(record.pottery);
       const cycle=alley.combos[loaded.alley.job];
       if(loaded.phase==='cooking'&&record.menuTicket?.rider===true&&cycle&&loaded.menuTicket?.topping===cycle.topping&&loaded.menuTicket?.drink===cycle.drink)loaded.menuTicket.rider=true;
@@ -411,6 +413,12 @@
     const at=stage=>state.phase==='cooking'&&k.stage===stage;
     let message = '';
     switch (actionName) {
+      case 'ferry': {
+        const result=ferry.act(state,param);
+        if(!result.ok)return fail(result.message);
+        if(result.memory)remember(result.memory.id,result.memory.title,result.memory.text);
+        message=result.message;break;
+      }
       case 'pottery': {
         const result=pottery.act(state,param);
         if(!result.ok)return fail(result.message);

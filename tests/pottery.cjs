@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {prepareSides}=require('./helpers.cjs');
-const script=new vm.Script(['estate','menu','events','specials','alley','inn','pottery','game'].map(n=>
+const script=new vm.Script(['estate','menu','events','specials','alley','inn','pottery','ferry','game'].map(n=>
   fs.readFileSync(path.join(__dirname,'../src',n+'.js'),'utf8')).join('\n'));
 const copy=x=>JSON.parse(JSON.stringify(x));
 let raw=null,w;

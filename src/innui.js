@@ -75,7 +75,7 @@
     const under=I.rates[r.rate].value<=limit;
     return '<aside class="in-panel"><div class="in-subhead"><h2>渡口来信</h2><small>今夜 '+waiting.length+' 封</small></div><div class="in-arrivals">'+
       waiting.map(k=>'<button type="button" data-inn="guest" data-id="'+k+'" aria-pressed="'+(k===id)+'">'+art('guest',k)+'<b>'+I.guests[k].name+'</b></button>').join('')+'</div>'+
-      '<div class="in-letter"><b>'+g.work+' · '+g.name+'</b><p>“'+g.ask+'”</p><small>'+(a.visits[id]?'回头客 · ':'')+'每夜预算 '+amt(limit)+'</small></div>'+
+      '<div class="in-letter"><b>'+g.work+' · '+g.name+'</b><p>“'+g.ask+'”</p><small>'+(a.ferryGuests[id]?'船行第 '+a.ferryGuests[id]+' 班抵达 · ':'')+(a.visits[id]?'回头客 · ':'')+'每夜预算 '+amt(limit)+'</small></div>'+
       wishes(a,r,id)+'<fieldset class="in-choice"><legend>每夜房价</legend>'+Object.entries(I.rates).map(([k,v])=>button('rate',v.name+' '+v.value,k,{active:r.rate===k})).join('')+'</fieldset>'+
       (r.rate==='neighbor'?'<p class="in-hint">街坊价每间夜多得 1 点口碑。</p>':'')+
       (long?'<fieldset class="in-choice"><legend>留房夜数</legend>'+button('length','一夜','1',{active:ui.length===1})+button('length','连住两夜','2',{active:ui.length===2})+'</fieldset>':'')+
@@ -85,7 +85,7 @@
   function servicePanel(a,r){
     const stay=r.stay,id=stay.guest,g=I.guests[id],plan=I.care(a,r,id),met=plan.checks.filter(c=>c.hit).length;
     return '<aside class="in-panel"><div class="in-subhead"><h2>住客托付</h2><small>'+I.rates[stay.rate].value+' 枚 / 夜</small></div>'+
-      '<div class="in-resident">'+art('guest',id)+'<div><h3>'+g.name+'</h3><p>'+g.work+(a.visits[id]?' · 再访':'')+'</p><small>第 '+(a.night-stay.start+1)+' / '+stay.length+' 晚</small></div></div>'+
+      '<div class="in-resident">'+art('guest',id)+'<div><h3>'+g.name+'</h3><p>'+g.work+(stay.ferryTrip?' · 搭第 '+stay.ferryTrip+' 班船抵达':'')+(a.visits[id]?' · 再访':'')+'</p><small>第 '+(a.night-stay.start+1)+' / '+stay.length+' 晚</small></div></div>'+
       '<div class="in-letter"><p>“'+(a.night>stay.start?'昨晚住得踏实，今天想换一份'+I.trays[plan.tray]+'。':g.ask)+'”</p></div>'+
       wishes(a,r,id)+'<div class="in-subhead"><h3>准备晚安盘</h3><small>'+(stay.tray?'已送'+I.trays[stay.tray]:'待送床头')+'</small></div>'+
       '<div class="in-trays">'+Object.entries(I.trays).map(([k,v])=>'<button type="button" data-inn="pick" data-id="tray-'+k+'" data-carry="tray-'+k+'" aria-pressed="'+(ui.hand==='tray-'+k)+'">'+v+'</button>').join('')+'</div>'+

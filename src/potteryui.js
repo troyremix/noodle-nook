@@ -121,13 +121,14 @@
     const p=P.pieceById(a,ui.owned);
     let detail='<p class="pt-help">把出窑的器物收入作品柜，就能在这里安排它的去处。</p>';
     if(p){
-      const at=locationOf(a,p),home=P.forms[p.form].home;
+      const aboard=s.ferry?.voyage?.pieceId===p.id,at=aboard?'柳汀船行的货舱':locationOf(a,p),home=P.forms[p.form].home;
       const visit=p.form==='planter'?'<button class="pt-inline" data-alley="garden">去看香草园 ›</button>':
         '<button class="pt-inline" data-nav="'+(p.form==='bowl'?'home':'inn')+'">去看'+(p.form==='bowl'?'面馆餐桌':'柳岸间')+' ›</button>';
       detail='<div class="pt-object">'+thumb('owned',p.id,p.name)+'<div><h3>'+esc(p.name)+'</h3><p>'+P.glazes[p.glaze]+' · '+P.firingName(p.firing)+'</p><b>现放在'+at+'</b></div></div>'+
-        '<div class="pt-actions">'+btn('mount','送到'+home,p.id,{disabled:at===home,cls:'pt-main'})+
+        '<div class="pt-actions">'+(aboard?'<button data-nav="ferry">回船行交货 ›</button>':
+        btn('mount','送到'+home,p.id,{disabled:at===home,cls:'pt-main'})+
         btn('rack','摆上展架',p.id,{disabled:at==='窑院展架'||a.rack.length>=P.capacity(a)})+
-        (at==='库房'?btn('sellStored','赶集出售　+'+amt(P.market(p)),p.id):btn('store','收回库房',p.id))+'</div>'+
+        (at==='库房'?btn('sellStored','赶集出售　+'+amt(P.market(p)),p.id):btn('store','收回库房',p.id)))+'</div>'+
         (at===home?'<p class="pt-fine">'+({bowl:'下一碗面会用它盛上桌。',cup:'给柳岸间的住客送茶时，它会摆在床头。',vase:'推开柳岸间的门就能在窗边看到它。',planter:s.upgrades.includes('balcony')?'香草园的西盆换成了这件作品。':'花盆已备好，盖好观街阳台就能在里面种香草。'}[p.form])+visit+'</p>':'');
     }
     const letters=Object.keys(P.clients).filter(id=>a.seals[id]);

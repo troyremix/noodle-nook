@@ -38,6 +38,7 @@
   const offers=a=>{const ids=Object.keys(clients),i=(a.fired*2)%ids.length;return ids.slice(i).concat(ids.slice(0,i)).slice(0,3)};
   const pieceById=(a,id)=>a?.owned.find(p=>p.id===id);
   const mounted=(a,form)=>a?pieceById(a,a.mounted[form])||null:null;
+  const inStorage=(a,p)=>!!p&&!a.rack.includes(p.id)&&a.mounted[p.form]!==p.id;
   function guide(form,client){
     const f=forms[form],profile=f.guide.slice();let height=f.height;
     if(client==='child'){for(let i=1;i<profile.length;i++)profile[i]-=9;height-=4}
@@ -113,6 +114,11 @@
     s.coins+=base+bonus;a.income+=base+bonus;a.sales++;
     a.receipts.unshift({id:p.id,form:p.form,name:p.name,base,bonus,client});a.receipts=a.receipts.slice(0,12);
   }
+  function sellStored(s,p,bonus=0){
+    const a=s.pottery,base=market(p);
+    takePayment(s,p,base,bonus,null);a.owned=a.owned.filter(x=>x.id!==p.id);
+    return base+bonus;
+  }
   function act(s,q){
     const a=s.pottery,cmd=q?.cmd;
     if(cmd==='open'){
@@ -134,10 +140,11 @@
     }
     if(['mount','rack','store','sellStored'].includes(cmd)){
       const p=pieceById(a,q.id);if(!p)return no('这件作品已经交付，或还没有收入库房。');
+      if(s.ferry?.voyage?.pieceId===p.id)return no('这件作品正在船上，靠岸后由买家签收。');
       if(cmd==='rack'&&!a.rack.includes(p.id)&&a.rack.length>=capacity(a))return no('展位已满，先收回一件或加装长展架。');
       if(cmd==='sellStored'){
-        if(a.rack.includes(p.id)||a.mounted[p.form]===p.id)return no('先把使用中的作品收回库房，再交给赶集人。');
-        const base=market(p);takePayment(s,p,base,0,null);a.owned=a.owned.filter(x=>x.id!==p.id);return ok('「'+p.name+'」在集市售出，入账 '+base+' 枚。');
+        if(!inStorage(a,p))return no('先把使用中的作品收回库房，再交给赶集人。');
+        const base=sellStored(s,p);return ok('「'+p.name+'」在集市售出，入账 '+base+' 枚。');
       }
       releaseLocation(a,p.id);
       if(cmd==='mount')a.mounted[p.form]=p.id;
@@ -226,5 +233,5 @@
     d.rev++;return ok(message,memory);
   }
   function market(p){return forms[p.form].price+Math.round(p.firing/18)+(p.marks.length?2:0)}
-  window.Pottery={forms,clays,glazes,inks,tools,bands,zones,clients,upgrades,phases,empty,restore,act,pieceFrom,capacity,offers,mounted,pieceById,guide,target,report,refined,defaultName,market,firingName};
+  window.Pottery={forms,clays,glazes,inks,tools,bands,zones,clients,upgrades,phases,empty,restore,act,pieceFrom,capacity,offers,mounted,pieceById,inStorage,sellStored,guide,target,report,refined,defaultName,market,firingName};
 })();
