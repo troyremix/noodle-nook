@@ -48,6 +48,11 @@
         if(kind==='scoop')tone(650,.08,.14,'sine',.035);
         return;
       }
+      if(kind==='ferryBell'||kind==='watch'||kind==='ebb'){
+        const notes=kind==='ferryBell'?[349,698]:kind==='ebb'?[293.7,392,493.9]:[196,293.7];
+        notes.forEach((hz,i)=>{tone(hz,i*.15,.83,'sine',.055);tone(hz*2.01,i*.15,.42,'sine',.014)});
+        return;
+      }
       const notes={serve:[523,659,784],buy:[392,494,587,784],light:[659,880],cook:[294,392],start:[392,494],day:[330,392,494,660],tap:[523]};
       (notes[kind]||notes.tap).forEach((n,i)=>tone(n,i*.085,kind==='cook'?.12:.28,kind==='cook'?'triangle':'sine'))
     }catch{}
@@ -164,7 +169,7 @@
       const update=()=>{const a=game.get().pottery;$('dateStrip').textContent='阿禾的窑院 · 已出窑 '+a.fired+' 件';updateBalances()};
       update();window.PotteryUI.render({host:$('potteryPanel'),game,chime,toast,onChange:update});
     }
-    if(view==='inn')window.InnUI.render({host:$('innPanel'),game,chime,toast,onChange:()=>{const a=game.get().inn;updateBalances();$('dateStrip').innerHTML=`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(a.night)} 夜`;paintAssets($('dateStrip'))}});
+    if(view==='inn')window.InnUI.render({host:$('innPanel'),game,chime,toast,motion,toggleMotion,onChange:()=>{const a=game.get().inn;updateBalances();$('dateStrip').innerHTML=`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(a.night)} 夜`;paintAssets($('dateStrip'))}});
     if(view==='home'){
       if(camera==='home'&&!s.upgrades.includes('loft'))camera='street';
       const current=s.events?.current,withStory=current&&['offered','active'].includes(current.status);
@@ -280,7 +285,7 @@
       <li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li>
       <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
       <li><b>走进街坊生活。</b>装好阳台就能播种香料。划出车位后可以约菜农、陶匠或骑行队。第三天起能筹备电影夜市，打烊后开映，亲手送餐、拍合影。</li>
-      <li><b>去河畔开客栈。</b>在「河畔客栈」接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。熄灯才推进客栈一夜，房钱可以在两家店通用。</li>
+      <li><b>去河畔开客栈。</b>接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。平常熄灯结房钱。进「渡口大汛」可亲手搬箱、铺床、抛缆接人，守完四更也会迎来下一夜。</li>
       <li><b>在陶器工坊开窑。</b>按住泥坯边缘塑形，蘸釉在器身画纹，拉风箱烧过三段窑火。出窑后为作品落款，可以交付、陈列或送去店里使用。</li>
       <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
       <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
@@ -333,7 +338,7 @@
   document.addEventListener('click',e=>{const t=e.target.closest('[data-click],[data-nav],[data-project],[data-camera],[data-neighbors],[data-estate-room],[data-history],[data-world-detail],[data-sign],[data-alley],#sound,#motionButton');if(!t)return;
     if(t.dataset.alley){const type=t.dataset.alley;showDialog('alley',dlgHead(alleyUI.titles[type])+'<div id="alleyDesk"></div>');alleyUI.mount({type,host:$('alleyDesk'),game,onChange:render,day:Number(t.dataset.day),motion,chime});return}
     if(t.dataset.sign){openSignature(t.dataset.sign,Number(t.dataset.id));return}
-    if(t.id==='motionButton'){motion=!motion;try{localStorage.setItem('noodlenook.motion',motion?'on':'off')}catch{}render();return}
+    if(t.id==='motionButton'){toggleMotion();return}
     if(t.dataset.worldDetail){
       const kind=t.dataset.worldDetail;
       if(kind==='post'||kind==='florist'){openStudio({initialTab:'neighbors',initialNeighbor:kind});return}
@@ -350,6 +355,7 @@
     if(t.dataset.estateRoom){openStudio({initialTab:'home',initialView:'home'});return}
     if(t.dataset.history!==undefined){const i=Number(t.dataset.history);finishKitchen(game.get().receipts[i],true,i);return}handle(t.dataset.click)
   });
+  function toggleMotion(){motion=!motion;try{localStorage.setItem('noodlenook.motion',motion?'on':'off')}catch{}render()}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)window.StreetLife.stop();else if(view==='home'&&!$('dialog').open)scene($('world'),game.get(),camera)});
   window.addEventListener('pagehide',()=>window.StreetLife.stop());
   paintAssets(document.querySelector('.mast'));soundLabel();render()

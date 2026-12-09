@@ -52,5 +52,6 @@ for (const match of html.matchAll(/<script([^>]*)>[\s\S]*?<\/script>/gi)) {
 }
 if (!styles.length || !scripts.length) throw new Error("Missing game code or stylesheet");
 fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(output, html, "utf8");
+// Windows and Unix checkouts should produce the same downloadable game.
+fs.writeFileSync(output, html.replace(/\r\n/g, "\n"), "utf8");
 console.log("Bundled " + scripts.length + " scripts and " + styles.length + " stylesheet(s), " + fs.statSync(output).size + " bytes.");

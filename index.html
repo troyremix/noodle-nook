@@ -531,6 +531,92 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
 
 </style>
 <style>
+.fl-game{--river:#23464d;--night:#19393f;--rush:#f0c27b;--mist:#a6bcb2;--paper:#faf4e5;--reed:#736b54;--rule:#d4cbb4}
+.fl-layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(290px,.84fr);gap:0;border:1px solid #576b63;border-radius:9px;overflow:hidden;background:var(--night);box-shadow:0 4px 0 #344e4524}
+.fl-observatory{min-width:0;display:flex;flex-direction:column;color:#eee8d1;background:linear-gradient(145deg,#223f46,#19383f)}
+.fl-stage{position:relative;isolation:isolate;overflow:hidden;flex:none;width:100%;min-height:0;aspect-ratio:520/268;background:#28454e}
+.fl-picture,.fl-weather{width:100%;height:100%;position:absolute;inset:0;display:block;image-rendering:pixelated}
+.fl-weather{pointer-events:none}
+.fl-motion{position:absolute;bottom:8px;right:9px;display:grid;place-items:center;width:29px;height:26px;border:1px solid #a2b4a779;border-radius:3px;color:#efe6c7;background:#1e3942bd;font:700 12px/1 monospace}.fl-motion[hidden]{display:none}
+.fl-scenehead{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:clamp(12px,2vw,25px);background:linear-gradient(#102730a8,#10273000);pointer-events:none}
+.fl-scenehead small{display:block;color:#e7cc99;letter-spacing:.17em;font-size:11px;font-weight:700}
+.fl-scenehead h2,.fl-paper h3,.fl-after h4,.fl-log h4{font-family:"STSong","SimSun","Noto Serif CJK SC",serif}
+.fl-scenehead h2{margin:3px 0 0;color:#fff3d5;font-weight:800;font-size:clamp(24px,3.3vw,46px);letter-spacing:.13em;line-height:1.15;text-shadow:0 2px 0 #1f343a}
+.fl-weather-tag{display:flex;align-items:center;gap:7px;border:1px solid #a7c0ac72;border-radius:2px;color:#edead3;background:#18343dd1;font-size:11px;font-weight:bold;letter-spacing:.1em;padding:4px 8px}
+.fl-weather-tag i,.fl-pin i{display:inline-block;width:6px;height:6px;background:#efbd77;box-shadow:0 0 6px #efbd7780}
+.fl-pin{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:6px;transform:translate(-50%,-100%);background:#19363eea;border:1px solid #b2c2ad;color:#fff1cf;min-height:29px;border-radius:3px;padding:3px 9px;box-shadow:0 2px 0 #172e39aa;font-size:12px;font-weight:700;white-space:nowrap}
+.fl-pin:after{content:"";position:absolute;height:7px;width:1px;left:50%;top:100%;background:#d9c9a7}
+.fl-pin-room{left:18.5%;top:61%}.fl-pin-hall{left:43%;top:65%}.fl-pin-pier{left:73.5%;top:65%}
+.fl-pin:hover:not(:disabled),.fl-pin[aria-pressed=true]{color:#382e21;background:#f7ce89;border-color:#fff1d3}
+.fl-pin[aria-pressed=true] i{background:#47615b}.fl-pin:disabled{color:#e3e6d9;background:#28464bc9;border-color:#839592}.fl-pin:disabled i{background:#a6b3a8}
+.fl-tidebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(12px,2.2vw,29px);border-top:2px solid #93a394;background:#2c4c50}
+.fl-water,.fl-counts>div,.fl-letterhead,.fl-after h4,.fl-log h4{display:flex;align-items:center;gap:10px}
+.fl-icon{display:inline-block;width:22px;height:18px;flex:none;image-rendering:pixelated;color:inherit}
+.fl-water>.fl-icon{color:#e4c38a}.fl-water span,.fl-counts span{color:#cfdbcc;font-size:11px;line-height:1.4}
+.fl-water b{display:block;color:#fff0cf;font-size:15px;letter-spacing:.05em}
+.fl-clock{list-style:none;display:flex;padding:0;margin:0;align-items:center}
+.fl-clock li{position:relative;min-width:clamp(37px,4vw,56px);display:grid;justify-items:center;gap:5px;color:#b3c4b9;font-size:11px;line-height:1}
+.fl-clock li:before{content:"";position:absolute;top:4px;width:100%;right:50%;height:1px;background:#66817e}
+.fl-clock li:first-child:before{display:none}.fl-clock i{width:8px;height:8px;background:#2c4c50;border:1px solid #90a39a;z-index:1;transform:rotate(45deg)}
+.fl-clock .passed i{background:#9eb7a5}.fl-clock .current{color:#ffe3a9}.fl-clock .current i{border-color:#ffdfa3;background:#efbb74;box-shadow:0 0 0 3px #345359}
+.fl-counts{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:13px clamp(12px,2.1vw,28px) 15px;border-top:1px solid #67817a4a}
+.fl-counts>div{padding:0 14%;border-left:1px solid #67817a6b;white-space:nowrap;gap:10px}.fl-counts>div:first-child{padding-left:0;border-left:0}.fl-counts>div:last-child{padding-right:0}
+.fl-counts .fl-icon{color:#c3b88d}.fl-counts strong{display:block;margin-top:2px;font:700 22px/1.1 "Courier New",monospace;color:#fff0ce}
+.fl-counts small{font:normal 12px/1.1 "Microsoft YaHei",sans-serif;color:#c2cfc4}
+.fl-paper{min-width:0;display:flex;flex-direction:column;padding:clamp(16px,2vw,27px);background:radial-gradient(ellipse at 0 0,#fff9e9,transparent 75%),repeating-linear-gradient(0deg,#a99c7420 0,transparent 1px,transparent 4px),var(--paper);border-left:3px double #c3b59a;color:#32483e}
+.fl-letterhead{gap:8px;font-weight:800;font-size:13px;letter-spacing:.12em;border-bottom:1px solid #b8ad91;padding-bottom:10px;color:#6c5d40}
+.fl-letterhead .fl-icon{width:18px;height:15px;color:#96693d}.fl-letterhead small{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.04em;color:#756d58}
+.fl-paper h3{font-size:clamp(21px,2vw,28px);font-weight:800;letter-spacing:.035em;line-height:1.35;margin:13px 0 5px;color:#253e3e}
+.fl-story,.fl-hint,.fl-turnhint,.fl-after p{line-height:1.65;color:#5c6659;font-size:13px}
+.fl-facts{margin:12px 0 10px}.fl-facts>div{display:flex;justify-content:space-between;gap:7px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:13px}
+.fl-facts dt{color:#736c58;white-space:nowrap}.fl-facts dd{margin:0;font-weight:700;text-align:right}
+.fl-hint{margin:3px 0 14px}.fl-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#244e50;color:#fff1cf;border:1px solid #193f43;border-bottom:3px solid #163035;border-radius:4px;font-weight:800;font-size:15px;min-height:42px;padding:6px 13px;margin-top:auto}
+.fl-primary span{margin-left:auto;color:#e8c382}.fl-primary .fl-icon{color:#e3c58c;width:18px;height:15px}.fl-primary:hover:not(:disabled){background:#33625f}.fl-primary:disabled{color:#5e685e;background:#e6e4d5;border-color:#c5c6b6}.fl-primary:disabled .fl-icon,.fl-primary:disabled span{color:#7e8675}
+.fl-jobs{display:grid;gap:5px;margin:12px 0 10px}
+.fl-job,.fl-work{display:flex;align-items:center;gap:10px;text-align:left;background:#fffbee;border:1px solid #c9c1ab;border-radius:4px;padding:7px 10px;line-height:1.35;color:#334b47}
+.fl-job .fl-icon,.fl-work .fl-icon{color:#647b6c}.fl-job b,.fl-job small,.fl-work b,.fl-work small{display:block}.fl-job b,.fl-work b{font-size:14px}.fl-job small,.fl-work small{font-size:12px;color:#626f62}
+.fl-job em,.fl-work em{margin-left:auto;flex:none;font:700 11px/1.3 "Microsoft YaHei",sans-serif;color:#70664b;font-style:normal}
+.fl-job:hover:not(:disabled),.fl-work:hover:not(:disabled){border-color:#79968b;background:#faf6e4}.fl-job[aria-pressed=true]{border-color:#47746c;box-shadow:inset 3px 0 #47746c;background:#e4eddb}
+.fl-job[aria-pressed=true] em{color:#31564d}.fl-job[data-help=true]{background:#dee9e5;border-color:#5a817c}
+.fl-job:disabled,.fl-work:disabled{background:#eeeade;border-color:#d8d1bf;color:#71776b}.fl-job:disabled .fl-icon,.fl-work:disabled .fl-icon{color:#878c79}
+.fl-turnhint{margin-top:5px;font-size:11px;text-align:center}.fl-ally{display:flex;justify-content:space-between;align-items:center;border:1px dashed #88a198;color:#3d655b;padding:5px 8px;border-radius:3px;font-size:12px;margin:0 0 8px}.fl-ally small{font-size:10px}.fl-ally:disabled{color:#838a78}.fl-ally[aria-pressed=true]{background:#e1ebe0}
+.fl-hand{margin:-2px 0 9px;border:1px solid #b4c0ac;background:#e9edde;border-radius:4px;padding:8px 9px;color:#35554b}
+.fl-toolhead,.fl-cast>small{display:flex;gap:4px;justify-content:space-between;align-items:center}.fl-toolhead b{font-size:13px}.fl-toolhead small,.fl-cast>small{font-size:11px}
+.fl-casttrack{position:relative;height:31px;margin:4px 7px 2px;background:repeating-linear-gradient(90deg,#738e7e 0px,#738e7e 1px,transparent 1px,transparent 10%) left 8px/100% 6px no-repeat}
+.fl-casttrack:before{content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:#749186}
+.fl-ring{position:absolute;left:var(--ring);width:12%;height:13px;top:5px;transform:translateX(-50%);border:2px solid #51806c;border-radius:7px;background:#9abda66b}
+.fl-landing{position:absolute;left:var(--land);top:8px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:#f6c165;border:1px solid #9d6731}
+.fl-casttrack input{position:absolute;width:calc(100% + 16px);left:-8px;bottom:0;height:30px;margin:0;appearance:none;background:transparent;cursor:ew-resize}
+.fl-casttrack input::-webkit-slider-runnable-track{height:2px;background:transparent}.fl-casttrack input::-webkit-slider-thumb{appearance:none;width:16px;height:10px;margin-top:4px;border-radius:3px 3px 50% 50%;background:repeating-linear-gradient(55deg,#8f7248 0 2px,#d3b87d 2px 4px);border:1px solid #765c38}
+.fl-casttrack input::-moz-range-thumb{width:15px;height:10px;background:#c3a368;border:1px solid #765c38}
+.fl-casttrack input:focus-visible{outline:2px solid #bd8745;outline-offset:1px}.fl-cast>small b{font-weight:700;color:#3a6451}
+.fl-boxes{display:flex;gap:5px;margin-top:5px}.fl-boxes button{flex:1;padding:4px 3px;color:#53665a;background:#f6f5e7;border:1px solid #bbc5b2;border-radius:3px}.fl-boxes button b,.fl-boxes button small{display:block}.fl-boxes button b{font-size:12px}.fl-boxes button small{font-size:10px}.fl-boxes button[aria-pressed=true]{border-color:#466d60;background:#d6e5cc;box-shadow:inset 0 -2px #73917d}
+.fl-floor{display:flex;gap:6px;padding:7px 5px 2px}.fl-floor i{width:26px;height:12px;border:1px dashed #8a9c8b;border-radius:2px}.fl-floor i.planned,.fl-floor i.made{border-style:solid;background:linear-gradient(90deg,#f3e3bc 22%,#829583 24%,#bac7a6 33%)}.fl-floor i.planned{outline:1px dotted #7f9c86;outline-offset:2px}
+.fl-breakdown{font-size:12px;color:#676e5d;margin:-8px 0 12px}.fl-breakdown summary{cursor:pointer}.fl-breakdown p{margin:3px 0}
+.fl-payment{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:1px 0 15px;font-size:13px;color:#716648}.fl-payment b{color:#a05334;font-size:19px}.fl-payment small{color:#526951}
+.fl-after,.fl-log{border:1px solid var(--rule);border-radius:6px;background:#faf6ea;color:#334b46;margin-top:12px;padding:14px 17px}
+.fl-after h4,.fl-log h4{font-size:17px;margin:0 0 9px;letter-spacing:.06em}.fl-after h4 .fl-icon,.fl-log h4 .fl-icon{width:18px;height:15px;color:#7a795e}
+.fl-after{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}.fl-after>section+section{border-left:1px dashed var(--rule);padding-left:18px}
+.fl-worklist{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fl-work{padding:8px;gap:7px}.fl-work .fl-icon{width:17px;height:14px}.fl-work small{font-size:11px}
+.fl-marks{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}.fl-mark{border:1px solid #c8bba2;padding:3px 8px;border-radius:2px;font-weight:700;font-size:12px}.fl-mark[aria-pressed=true]{background:#eadbc1;border-color:#a68e6c}.fl-text{font-size:12px;color:#2b655b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fl-log ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:0}.fl-log li{border-left:2px solid #bcab82;padding-left:9px}.fl-log li b{color:#8a623b;font-size:11px;margin-right:6px}.fl-log li span{font-weight:700;font-size:13px}.fl-log li small{display:block;color:#697464;font-size:12px}
+.fl-invitation{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #47675f;border-radius:5px;background:linear-gradient(105deg,#294a50,#3e625f);color:#f7ebc9;padding:10px 15px;margin-bottom:12px}.fl-invitation:hover{background:#34585a}.fl-invitation .fl-icon{color:#e8bf7d;width:25px;height:21px}.fl-invitation b,.fl-invitation small{display:block}.fl-invitation b{font-family:"SimSun",serif;letter-spacing:.12em;font-size:17px}.fl-invitation small{font-size:12px;color:#d3dfcd}.fl-invitation strong{margin-left:auto;white-space:nowrap;font-size:13px}
+.fl-game button:focus-visible,.fl-invitation:focus-visible{outline:3px solid #cb8847;outline-offset:2px}.fl-welcome-link{margin-left:7px}.fl-billrow{display:flex;justify-content:space-between;align-items:center;background:#e6ece0;color:#30584e;padding:9px 12px;margin:8px 0;border-radius:4px;font-size:14px}
+@media(max-width:700px){#innPanel .in-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px}#innPanel .in-tabs .in-btn{flex:none;padding-inline:5px;font-size:12px}.in-toolbar .in-rep{margin-left:auto}}
+@media(min-width:701px) and (max-width:1000px){
+  .fl-layout{grid-template-columns:minmax(0,1fr)}.fl-observatory{display:grid;grid-template-columns:minmax(0,1fr) 155px;grid-template-rows:auto 1fr}
+  .fl-stage{grid-row:1/3;align-self:center}.fl-tidebar{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 11px 11px;border-top:0;border-left:1px solid #7e968a}.fl-clock li{min-width:31px;font-size:10px}
+  .fl-counts{display:flex;flex-direction:column;justify-content:space-evenly;gap:5px;padding:9px 14px;border-left:1px solid #526d64}.fl-counts>div,.fl-counts>div:first-child{padding:0;border:0}.fl-counts strong{font-size:18px}
+  .fl-paper{border-left:0;border-top:3px double #b7ad90;padding:16px 19px}.fl-paper:has(.fl-jobs){display:grid;grid-template-columns:1.03fr 1fr;gap:0 17px;align-items:start;grid-template-areas:"head head" "title story" "jobs hand" "jobs ally" "jobs go" "jobs note"}
+  .fl-paper:has(.fl-jobs) .fl-letterhead{grid-area:head}.fl-paper:has(.fl-jobs) h3{grid-area:title;margin-block:10px 5px}.fl-paper:has(.fl-jobs) .fl-story{grid-area:story;align-self:center;margin-top:5px}
+  .fl-jobs{grid-area:jobs;margin:5px 0 2px}.fl-hand{grid-area:hand;margin:5px 0 6px}.fl-ally{grid-area:ally}.fl-paper:has(.fl-jobs) .fl-primary{grid-area:go;margin-top:4px}.fl-turnhint{grid-area:note}
+  .fl-worklist{grid-template-columns:1fr}
+}
+@media(max-width:700px){.fl-layout{grid-template-columns:minmax(0,1fr)}.fl-stage{flex:none;aspect-ratio:520/268}.fl-paper{border-left:0;border-top:3px double #b7ad90;padding:14px}.fl-scenehead{padding:10px 12px}.fl-scenehead small{font-size:10px}.fl-scenehead h2{font-size:27px}.fl-weather-tag{font-size:10px;padding:3px 5px}.fl-pin{font-size:11px;padding:1px 6px;min-height:26px}.fl-tidebar{padding:7px 13px}.fl-water b{font-size:13px}.fl-clock li{min-width:32px}.fl-counts{padding:8px 12px}.fl-counts>div{gap:6px;padding-inline:8%}.fl-counts .fl-icon{width:17px;height:14px}.fl-counts strong{font-size:17px}.fl-counts small{font-size:10px}.fl-counts span{font-size:10px}
+  .fl-paper h3{font-size:22px;margin-top:8px}.fl-letterhead{padding-bottom:6px}.fl-story{font-size:13px}.fl-jobs{margin:8px 0;gap:4px}.fl-job{padding:6px 9px;min-height:43px}.fl-job b{font-size:13px}.fl-facts{margin:6px 0}.fl-facts>div{padding:5px 0}.fl-hint{margin-bottom:9px}.fl-after{grid-template-columns:1fr;gap:12px}.fl-after>section+section{border-left:0;border-top:1px dashed var(--rule);padding:10px 0 0}.fl-log ol{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-worklist{grid-template-columns:1fr}.fl-welcome-link{margin-left:0}.fl-turnhint{font-size:11px}}
+
+</style>
+<style>
 #potteryPanel{--pt-ink:#44372e;--pt-rust:#87462e;--pt-glaze:#35695e;--pt-rule:#d7c5ac;--pt-paper:#fff9ed;color:var(--pt-ink)}
 .pt-toolbar,.pt-tabs,.pt-totals,.pt-options,.pt-actions,.pt-pager,.pt-paperhead,.pt-firehead,.pt-object,.pt-ledger li,.pt-order-note,.pt-photo figcaption{display:flex;align-items:center}
 .pt-toolbar{justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--pt-rule);padding-bottom:12px;margin:0 0 16px}
@@ -1546,17 +1632,157 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   const nat=n=>Number.isSafeInteger(n)&&n>=0;
   const isSpot=n=>Number.isInteger(n)&&n>=0&&n<4;
   const makeRoom=id=>({id,slots:[null,null,null,null],curtain:50,rate:'regular',stay:null,hold:null});
-  const empty=()=>({open:false,night:1,rooms:[],gear:[],visits:{},cards:{},reputation:0,income:0,roomNights:0,last:null,past:[]});
+  const emptyFlood=()=>({count:0,marks:[],works:[],riderFriend:false,active:null});
+  const empty=()=>({open:false,night:1,rooms:[],gear:[],visits:{},cards:{},reputation:0,income:0,roomNights:0,last:null,past:[],flood:emptyFlood()});
   const good=(message,memory)=>({ok:true,message,memory});
   const no=message=>({ok:false,message});
   const owned=(a,id)=>has(furniture,id)&&(furniture[id].price===0||a.gear.includes(id));
   const budget=(a,id)=>guests[id].budget+(a.visits[id]?8:0);
   const weather=a=>['clear','mist','clear','rain','mist','clear','rain'][(a.night-1)%7];
+  const floodTides=[
+    {name:'春汛初至',boat:1,party:4,leak:2,levels:[0,1,2,3,0],forecast:'末班船约在二更靠岸。船家说，四位过河客都还在船上。'},
+    {name:'顶水来船',boat:0,party:5,leak:2,levels:[1,1,2,3,0],forecast:'逆水船提前到了，五个人正等在石埠。这一夜先忙哪头，由你定。'},
+    {name:'回水叠浪',boat:2,party:4,leak:1,levels:[0,2,3,3,0],forecast:'上游先来一股急水，船却要到三更才靠岸。先看好临河的木箱。'}
+  ];
+  const floodWatches=['初更','二更','三更','四更','破晓'];
+  const floodWorks={
+    sill:{name:'垫高门槛',price:18,detail:'临水的两口木箱晚一更进水。'},
+    cots:{name:'大堂折叠床',price:22,detail:'腾一次大堂，最多可以铺四个床位。'}
+  };
+  const lastFlood=a=>a.flood.marks.at(-1);
+  const nextFlood=a=>(lastFlood(a)?.night??-2)+3;
+  const trunkNames={painter:'画家的画匣',rider:'骑手的路书箱',binder:'婆婆的旧书箱',birder:'观鸟手记箱',musician:'琴师的谱箱',photographer:'摄影师的底片箱'};
+  const trunkName=w=>trunkNames[w.guest]||'渡口账匣';
+  function mooring(w,turn,aim){
+    const ebb=(w.profile+turn)%2===0;
+    const drift=(ebb?-1:1)*(6+(w.night+turn*3)%8);
+    const ring=25+(w.night*13+turn*11+w.profile*7)%52;
+    const landing=Number.isInteger(aim)?Math.max(0,Math.min(100,aim+drift)):null;
+    return {drift,ring,landing,hit:landing!==null&&Math.abs(landing-ring)<=6};
+  }
+  function forecastFlood(a){
+    const flood=a.flood,profile=flood.count%floodTides.length;
+    const waterside=a.rooms.filter(r=>r.id!=='attic'),occupied=waterside.filter(r=>r.stay);
+    const candidates=occupied.length?occupied:waterside;
+    const room=candidates[flood.count%candidates.length];
+    const rider=a.rooms.find(r=>r.stay?.guest==='rider');
+    return {night:a.night,profile,room:room?.id||'willow',guest:room?.stay?.guest||null,
+      rider:!!rider&&(flood.riderFriend||!!a.visits.rider&&rider.slots[1]==='rack'),
+      sill:flood.works.includes('sill'),cots:flood.works.includes('cots'),moves:[]};
+  }
+  function floodChoices(w,v){
+    const tide=floodTides[w.profile];
+    return {
+      room:v.dry+v.damaged<2||!!w.guest&&!v.evacuated,
+      hall:v.beds<tide.party,
+      pier:v.turn>=tide.boat&&v.roof<tide.party
+    };
+  }
+  function floodView(w){
+    const v={turn:0,dry:0,damaged:0,trunks:{keepsake:'waiting',quilt:'waiting'},evacuated:false,beds:0,roof:0,wet:0,helped:false};
+    const tide=floodTides[w.profile];
+    for(const move of w.moves){
+      for(const job of [move.job,move.help]){
+        if(job==='room'){
+          v.evacuated=true;
+          const box=(job===move.job&&move.box)||Object.keys(v.trunks).find(id=>v.trunks[id]==='waiting');
+          if(box&&v.trunks[box]==='waiting'){
+            v.trunks[box]='dry';v.dry++;
+            if(box==='quilt')v.beds=Math.min(tide.party,v.beds+1);
+          }
+        }
+        if(job==='hall')v.beds=Math.min(tide.party,v.beds+(w.cots?4:2));
+        if(job==='pier'){
+          const extra=job===move.job&&mooring(w,v.turn,move.aim).hit?1:0;
+          v.roof=Math.min(tide.party,v.roof+2+extra);
+        }
+      }
+      if(move.help)v.helped=true;
+      if(v.turn>=tide.boat)v.wet=Math.max(v.wet,tide.party-v.roof);
+      v.turn++;
+      if(v.turn>=tide.leak+Number(w.sill)&&v.turn<4&&v.dry+v.damaged<2){
+        const order=w.profile===1?['quilt','keepsake']:['keepsake','quilt'];
+        const box=order.find(id=>v.trunks[id]==='waiting');
+        v.trunks[box]='wet';v.damaged++;
+      }
+    }
+    v.sleep=Math.min(v.beds,v.roof);
+    v.level=tide.levels[v.turn];
+    v.dryGuests=Math.min(v.roof,tide.party-v.wet);
+    v.aid=v.roof*2+v.sleep*3+v.dry*4+v.dryGuests+(v.trunks.keepsake==='dry'?3:0);
+    v.rep=Number(v.roof>0)+Number(v.sleep===tide.party)+Number(v.dry===2);
+    return v;
+  }
+  function legalFloodMove(w,m){
+    if(!m||w.moves.length>=4)return false;
+    const v=floodView(w),options=floodChoices(w,v);
+    if(m.aim!=null&&(m.job!=='pier'||!nat(m.aim)||m.aim>100))return false;
+    if(m.box!=null&&(m.job!=='room'||!has(v.trunks,m.box)||v.trunks[m.box]!=='waiting'))return false;
+    if(m.job==='wait')return m.help===null&&!Object.values(options).some(Boolean);
+    if(!has(options,m.job)||!options[m.job])return false;
+    return m.help===null||w.rider&&!v.helped&&m.help!==m.job&&has(options,m.help)&&options[m.help];
+  }
+  function readWatch(raw,night,finished){
+    if(!raw||!nat(raw.night)||!raw.night||!nat(raw.profile)||!floodTides[raw.profile]||
+      !['willow','bridge'].includes(raw.room)||raw.guest!==null&&!has(guests,raw.guest)||!Array.isArray(raw.moves)||
+      (finished?raw.night>=night||raw.moves.length!==4:raw.night!==night||raw.moves.length>=4))return null;
+    const w={night:raw.night,profile:raw.profile,room:raw.room,guest:raw.guest,rider:raw.rider===true,
+      sill:raw.sill===true,cots:raw.cots===true,moves:[]};
+    for(const m of raw.moves){
+      if(!legalFloodMove(w,m))return null;
+      w.moves.push({job:m.job,help:m.help,...(m.aim==null?{}:{aim:m.aim}),...(m.box==null?{}:{box:m.box})});
+    }
+    return w;
+  }
+  function restoreFlood(a,raw){
+    const f=emptyFlood();
+    if(raw&&typeof raw==='object'){
+      f.riderFriend=raw.riderFriend===true;
+      if(Array.isArray(raw.works))f.works=Object.keys(floodWorks).filter(id=>raw.works.includes(id));
+      if(Array.isArray(raw.marks)){
+        for(const entry of raw.marks.slice(-8)){
+          const w=readWatch(entry,a.night,true);
+          if(w&&(!f.marks.length||w.night>=f.marks.at(-1).night+3))f.marks.push(w);
+        }
+      }
+      f.count=nat(raw.count)?Math.max(f.marks.length,raw.count):f.marks.length;
+      const active=readWatch(raw.active,a.night,false);
+      if(active&&a.rooms.some(r=>r.id===active.room)&&(!f.marks.length||active.night>=f.marks.at(-1).night+3))f.active=active;
+    }
+    if(a.cards.rider?.score===5)f.riderFriend=true;
+    return f;
+  }
+  function floodAct(s,p){
+    const a=s.inn,f=a.flood;
+    if(p.at!==a.night)return no('汛夜已经翻页，请看当前水报。');
+    if(p.cmd==='floodStart'){
+      if(f.active||a.night<nextFlood(a))return no('这一场汛夜已经交接。');
+      f.active=forecastFlood(a);
+      return good('值更灯已点亮。选一个地点，安排初更的差事。');
+    }
+    if(p.cmd==='floodBuild'){
+      if(f.active||!f.count||!has(floodWorks,p.id)||f.works.includes(p.id))return no('这项修缮现在不能动工。');
+      const work=floodWorks[p.id];
+      if(s.coins<work.price)return no('修缮还差 '+(work.price-s.coins)+' 枚。');
+      s.coins-=work.price;f.works.push(p.id);f.works=Object.keys(floodWorks).filter(k=>f.works.includes(k));
+      return good(work.name+'已完工。'+work.detail);
+    }
+    const w=f.active,move={job:p.job,help:p.help??null,...(p.aim==null?{}:{aim:p.aim}),...(p.box==null?{}:{box:p.box})};
+    if(!w||p.turn!==w.moves.length||!legalFloodMove(w,move))return no('请依照这一更的水位重新安排。');
+    w.moves.push(move);
+    if(w.moves.length<4)return good(floodWatches[w.moves.length]+'到了。再看一眼水尺。');
+    const result=settle(s,w.night,w);
+    f.active=null;f.count++;f.marks=[...f.marks,w].slice(-8);
+    if(f.count===1&&!result.memory)result.memory={id:'inn-first-flood',title:'门柱上的第一道水痕',text:'渡口的雷声歇了。你在门柱上刻下汛夜的水位，拾起大堂里还带着水汽的灯。'};
+    return result;
+  }
   function restoreBill(b){
-    if(!b||!nat(b.night)||b.night<1||!nat(b.total)||!Array.isArray(b.rows)||!b.rows.length||b.rows.length>3)return null;
+    if(!b||!nat(b.night)||b.night<1||!nat(b.total)||!Array.isArray(b.rows)||b.rows.length>3)return null;
+    const relief=nat(b.floodAid)?b.floodAid:null;
+    if(!b.rows.length&&relief===null)return null;
     if(!b.rows.every(r=>r&&has(guests,r.guest)&&has(rooms,r.room)&&nat(r.rent)&&nat(r.tip)&&nat(r.rep)&&nat(r.score)&&r.score<=5&&
-      typeof r.checkout==='boolean'&&typeof r.returning==='boolean')||b.rows.reduce((sum,r)=>sum+r.rent+r.tip,0)!==b.total)return null;
-    return {night:b.night,total:b.total,rows:b.rows.map(r=>({guest:r.guest,room:r.room,rent:r.rent,tip:r.tip,rep:r.rep,score:r.score,checkout:r.checkout,returning:r.returning,...(r.reserved===true?{reserved:true}:{})}))};
+      typeof r.checkout==='boolean'&&typeof r.returning==='boolean')||b.rows.reduce((sum,r)=>sum+r.rent+r.tip,relief||0)!==b.total)return null;
+    return {night:b.night,total:b.total,...(relief===null?{}:{floodAid:relief}),rows:b.rows.map(r=>({guest:r.guest,room:r.room,rent:r.rent,tip:r.tip,rep:r.rep,score:r.score,checkout:r.checkout,returning:r.returning,...(r.reserved===true?{reserved:true}:{})}))};
   }
   function restore(raw){
     const a=empty();
@@ -1597,6 +1823,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       const bills=raw.past.slice(-13).map(restoreBill).filter(b=>b&&b.night<a.night-1);
       a.past=bills.filter((b,i)=>bills.findIndex(old=>old.night===b.night)===i).sort((x,y)=>x.night-y.night);
     }
+    a.flood=restoreFlood(a,raw.flood);
     return a;
   }
   function arrivals(a){
@@ -1624,13 +1851,13 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       {name:'偏爱'+rooms[g.room].view,hit:r.id===g.room,tip:2}
     ]};
   }
-  function settle(s,night){
+  function settle(s,night,watch=null){
     const a=s.inn;
     if(night!==a.night)return no('这张夜账已经收好了。');
     const occupied=a.rooms.filter(r=>r.stay);
-    if(!occupied.length)return no('先接待一位旅客，再打夜账。');
+    if(!occupied.length&&!watch)return no('先接待一位旅客，再打夜账。');
     const waiting=occupied.find(r=>!r.stay.tray);
-    if(waiting)return no('给'+rooms[waiting.id].name+'送一份晚安盘，客人就能歇下了。');
+    if(waiting&&!watch)return no('给'+rooms[waiting.id].name+'送一份晚安盘，客人就能歇下了。');
     const prior=Object.keys(a.cards).length;
     const rows=occupied.map(r=>{
       const stay=r.stay,id=stay.guest,checks=care(a,r,id).checks.filter(c=>c.hit),score=checks.length;
@@ -1638,6 +1865,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       const reserved=stay.reserved===true&&stay.start===night;
       const rent=rates[stay.rate].value,tip=checks.reduce((n,c)=>n+c.tip,0)+(returning?3:0)+(reserved?4:0);
       const rep=1+Number(score>=3)+Number(stay.rate==='neighbor');a.reputation+=rep;
+      if(id==='rider'&&r.slots[1]==='rack')a.flood.riderFriend=true;
       if(checkout){
         a.visits[id]=(a.visits[id]||0)+1;
         if(!a.cards[id])a.cards[id]={night,room:r.id,score};
@@ -1645,9 +1873,11 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       }else stay.tray=null;
       return {guest:id,room:r.id,rent,tip,rep,score,checkout,returning,...(reserved?{reserved:true}:{})};
     });
-    const total=rows.reduce((n,r)=>n+r.rent+r.tip,0);
+    const flood=watch?floodView(watch):null;
+    const total=rows.reduce((n,r)=>n+r.rent+r.tip,flood?.aid||0);
+    if(flood)a.reputation+=flood.rep;
     if(a.last)a.past=a.past.concat(a.last).slice(-13);
-    a.last={night,total,rows};a.income+=total;s.coins+=total;a.roomNights+=rows.length;a.night++;
+    a.last={night,total,rows,...(flood?{floodAid:flood.aid}:{})};a.income+=total;s.coins+=total;a.roomNights+=rows.length;a.night++;
     for(const r of a.rooms){
       if(!r.hold||r.hold.night!==a.night)continue;
       const h=r.hold;
@@ -1657,7 +1887,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     let memory;
     if(prior<6&&count===6)memory={id:'inn-six',title:'河岸六客题匾',text:'六位旅客的印记凑齐了，客栈门前多了一方手写匾。'};
     else if(prior<3&&count>=3)memory={id:'inn-lantern',title:'门廊下的回客灯',text:'三位旅客留下了印记。河畔客栈亮起一盏回客灯。'};
-    else if(night===1)memory={id:'inn-first',title:'河畔客栈的第一夜',text:'你递出了第一把客房钥匙，晨账上记下 '+total+' 枚。'};
+    else if(night===1&&occupied.length)memory={id:'inn-first',title:'河畔客栈的第一夜',text:'你递出了第一把客房钥匙，晨账上记下 '+total+' 枚。'};
     return good('第 '+night+' 夜入账 '+total+' 枚。',memory);
   }
   function act(s,p){
@@ -1668,6 +1898,8 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       a.open=true;a.rooms.push(makeRoom('willow'));return good('柳岸间开门了。先看看渡口来信，替今晚的旅人留间房。');
     }
     if(!a.open)return no('先到渡口接下客栈钥匙。');
+    if(['floodStart','floodMove','floodBuild'].includes(cmd))return floodAct(s,p);
+    if(a.flood.active)return no('正在值汛。到「渡口大汛」交过四更再安排前台。');
     if(cmd==='settle')return settle(s,p.night);
     if(cmd==='expand'){
       const id=roomIds[a.rooms.length],plan=rooms[id];
@@ -1741,7 +1973,8 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     }
     return no('这项安排暂时用不了。');
   }
-  window.RiverInn={rooms,furniture,guests,places,trays,rates,empty,restore,arrivals,tomorrow,hasPromise,weather,budget,owned,care,act};
+  const flood={tides:floodTides,watches:floodWatches,works:floodWorks,forecast:forecastFlood,view:floodView,choices:floodChoices,nextNight:nextFlood,trunkName,mooring};
+  window.RiverInn={rooms,furniture,guests,places,trays,rates,empty,restore,arrivals,tomorrow,hasPromise,weather,budget,owned,care,act,flood};
 })();
 
 </script><script>
@@ -4769,6 +5002,9 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       planter(t,344,159);
     }
     innHouse(t,m);
+    if(m.watermark){
+      r(266,147,15,2,'#685541');r(267,147,12,1,'#e6be7b');r(277,145,1,5,'#d9ad65');
+    }
     willow(t,49,165,.93);
     p([[0,168],[36,162],[69,168],[89,167],[96,174],[73,181],[0,184]],'#667966');
     for(const [x,y] of [[5,171],[22,165],[34,171],[66,169],[77,171]])sprig(t,x,y,'#93a578');
@@ -5261,6 +5497,592 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     g.restore();
   }
   window.InnArt={paint,slots,bed};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const W=520,H=268;
+  const points={room:[96,166],hall:[223,166],pier:[374,178]};
+  const getTools=g=>window.EstateArt.tools(g);
+  const ramp=(g,y,h,colors)=>{
+    const gradient=g.createLinearGradient(0,y,0,y+h);
+    colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color));
+    g.fillStyle=gradient;g.fillRect(0,y,W,h);
+  };
+  function light(g,x,y,r,color){
+    const glow=g.createRadialGradient(x,y,0,x,y,r);
+    glow.addColorStop(0,color);glow.addColorStop(1,'rgba(247,176,91,0)');
+    g.fillStyle=glow;g.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function lantern(g,t,x,y,size=1){
+    const {r,l,o}=t;
+    light(g,x,y+4,16*size,'rgba(255,164,67,.26)');
+    l(x,y-9*size,x,y-2*size,'#5c4e41');
+    o(x,y+4*size,4*size,6*size,'#ad5f3d');
+    o(x,y+3*size,3*size,5*size,'#ed9a50');
+    r(x-2*size,y,3*size,6*size,'#ffdb87');
+    r(x-3*size,y-2*size,7*size,size,'#59493c');
+    r(x-3*size,y+9*size,7*size,size,'#664b3c');r(x,y+10*size,size,4*size,'#d89754');
+  }
+  function hills(t,base,rough,color){
+    const pts=[[-10,base]];
+    for(let x=-10;x<W+22;x+=7){
+      const y=base+Math.sin(x*.018+rough)*9+Math.sin(x*.053+rough*2)*4+
+        Math.sin(x*.127+rough)*2+Math.cos(x*.009+rough)*7;
+      pts.push([x,Math.round(y)]);
+    }
+    t.p([...pts,[W+20,151],[-10,151]],color);
+  }
+  function stormCloud(t,x,y,w,deep){
+    const {p,r}=t;
+    const top=[],bottom=[];
+    for(let j=0;j<=16;j++){
+      const a=j/16,bulge=Math.sin(a*Math.PI),xx=x+a*w;
+      top.push([xx,y-bulge*(10+Math.sin(j*1.7)*3)]);
+      bottom.push([xx,y+bulge*(5+Math.sin(j*.93)*3)]);
+    }
+    p(top.concat(bottom.reverse()),deep?'#294452':'#536f7899');
+    for(let j=0;j<13;j++){
+      const xx=x+w*(j+1)/15,yy=y+Math.sin((j+1)*Math.PI/15)*5;
+      r(xx,yy,4+(j*7)%12,1,deep?'#55717a70':'#8ba29d50');
+    }
+  }
+  function sky(g,t,dawn,level){
+    const {r,l,o,p}=t;
+    ramp(g,0,169,dawn?['#527b83','#b6b4a0','#edc698']:['#152d3e','#355868','#72908d']);
+    const mx=389,my=49;
+    const bloom=g.createRadialGradient(mx,my,4,mx,my,62);
+    bloom.addColorStop(0,dawn?'#ffd59372':'#d0d7ba43');bloom.addColorStop(1,'#d4cdab00');
+    g.fillStyle=bloom;g.fillRect(mx-63,my-63,126,126);
+    o(mx,my,13,13,dawn?'#f1cf99':'#a7bbb0');o(mx-1,my-2,11,10,dawn?'#ffdda0':'#b8c7b7');
+    for(let i=0;i<28;i++){
+      const x=(i*113)%572-32,y=11+(i*37)%71,w=13+(i*17)%48;
+      r(x,y,w,1,dawn?'#efcda668':'#a1b7b12e');
+      if(i%3===0)r(x+6,y+2,w*.6,2,dawn?'#c2b9a27a':'#263e4d48');
+    }
+    p([[311,50],[344,48],[362,49],[379,46],[394,47],[406,50],[433,51],[447,54],[408,53],[386,54],[355,52]],dawn?'#c3b99f':'#6c8788');
+    if(!dawn){
+      stormCloud(t,-38,32,151,true);stormCloud(t,83,18,170,true);stormCloud(t,255,29,117,false);
+      stormCloud(t,412-level*12,45+level,142,level>1);stormCloud(t,187,54,72,false);
+      for(let i=0;i<36;i++){const x=368+(i*13)%158;r(x-i%3,64+(i*11)%19,1,7+(i*3)%14,'#8ca6a312')}
+    }
+    hills(t,92,1,dawn?'#98a49c':'#668084');hills(t,110,3,dawn?'#849990':'#506e75');
+    hills(t,126,5,dawn?'#647f78':'#365760');
+    r(0,141,W,H-141,dawn?'#849c95':'#5b7980');
+    for(let i=0;i<19;i++){
+      const x=273+i*14+(i*5)%8,y=125+(i*11)%9;
+      r(x,y,9,6,'#34535a');p([[x-2,y],[x+2,y-3],[x+8,y-3],[x+11,y+1]],'#274750');
+      if(i%3!==1)r(x+2,y+2,2,2,'#d6ad70');
+    }
+    // Three arches carry the last lamps along the far bank.
+    const archY=x=>128-Math.sin((x-306)/223*Math.PI)*21;
+    for(let x=306;x<W;x++){
+      const y=Math.round(archY(x)),span=(x-306)%69;
+      const underside=151-Math.sin(Math.PI*span/69)*22;
+      r(x,y,1,Math.max(2,underside-y),dawn?'#6b827f':'#3e5d66');r(x,y,1,2,'#92a098');
+      r(x,underside-3,1,3,'#718887');if(span%8===1)r(x,underside-5,1,3,'#92a198');
+    }
+    for(let i=0;i<97;i++){
+      const x=308+(i*47)%211,y=Math.round(archY(x))+4+(i*13)%12;
+      const underside=151-Math.sin(Math.PI*((x-306)%69)/69)*22;
+      if(y+2<underside)r(x,y,2+(i*5)%5,1,i%4?'#8e9e932e':'#2d515c75');
+    }
+    for(let x=310;x<W;x+=13){
+      const y=archY(x);r(x,y-5,2,6,'#6d817d');l(x,y-4,x+13,archY(x+13)-4,'#778c85');
+    }
+    for(const x of [331,424,499]){const y=archY(x);r(x,y-11,1,11,'#53665e');r(x-1,y-12,3,4,'#edba77')}
+    ramp(g,149,H-149,dawn?['#789390','#9aab96','#527b7b']:['#587a81','#4d6f79','#315364']);
+    for(let i=0;i<130;i++)r((i*97)%W,150+(i*17+i%11)%65,3+i%13,1,i%3?'#a7bbb546':'#29495458');
+  }
+  function roof(t,x,y,w,h){
+    const {p,r,l}=t,edge=y+h;
+    p([[x-9,edge-5],[x+3,edge-4],[x+13,edge-9],[x+30,y+2],[x+31,y-1],[x+w-33,y],[x+w-18,edge-11],
+      [x+w-4,edge-5],[x+w+10,edge-8],[x+w+5,edge],[x+w-10,edge+4],[x+12,edge+5],[x-5,edge+1]],'#173039');
+    p([[x-6,edge-5],[x+6,edge-6],[x+19,edge-13],[x+31,y+1],[x+w-33,y+1],[x+w-19,edge-12],
+      [x+w-3,edge-6],[x+w+7,edge-8],[x+w-5,edge-1],[x+11,edge+1]],'#42616a');
+    const runs=Math.floor(w/6);
+    for(let i=0;i<runs;i++){
+      const q=i/runs,top=x+30+q*(w-62),foot=x+4+q*(w-8),bow=Math.abs(q-.5)*7;
+      l(top,y+2,foot,edge-bow,i%3?'#57747a':'#78918b');
+      l(top+2,y+3,foot+2,edge-bow,'#304c57');
+      r(foot,edge-bow+1,3,2,'#263f49');r(foot,edge-bow,2,1,'#88a19a');
+    }
+    for(let row=1;row<4;row++){
+      const k=row/4,pad=29*(1-k)+5;
+      l(x+pad,y+k*h,x+w-pad,y+k*h,'#4a656b');
+    }
+    r(x+28,y-2,w-57,2,'#80a097');r(x+30,y-3,w-61,1,'#9da99a');
+    for(let i=0;i<Math.floor(w/9);i++){
+      const k=i/Math.floor(w/9),xx=x+8+k*(w-14),yy=edge-Math.abs(k-.5)*6;
+      r(xx,yy,3,1,i%3?'#afbcac':'#899f99');r(xx+1,yy+1,1,2,'#587177');
+    }
+    p([[x+27,y],[x+22,y-5],[x+21,y-8],[x+24,y-7],[x+30,y-2]],'#637e7c');
+    p([[x+w-32,y],[x+w-25,y-7],[x+w-24,y-5],[x+w-28,y]],'#738c85');
+    l(x-9,edge-6,x-2,edge-4,'#b0ad91');l(x+w,edge-5,x+w+9,edge-8,'#acb29a');
+  }
+  function windowBay(g,t,x,y,w,h,lit){
+    const {r,l}=t;
+    r(x-2,y-2,w+4,h+5,'#2d3839');r(x,y,w,h,lit?'#c68c59':'#5f817f');
+    r(x+2,y+1,w-4,h*.54,lit?'#edbf79':'#829c91');r(x+3,y+2,w-6,2,lit?'#f8d498':'#9aada0');
+    for(let k=1;k<4;k++)r(x+Math.floor(k*w/4),y,2,h,lit?'#775b45':'#405c60');
+    for(const k of [.3,.7])r(x,y+Math.round(h*k),w,1,lit?'#8c694d':'#4d696a');
+    l(x-3,y+h+2,x+w+3,y+h+2,'#ae9676',2);
+    if(lit)light(g,x+w*.52,y+h*.5,w*.95,'rgba(246,169,79,.11)');
+  }
+  function willow(t,x,y){
+    const {p,o,l,r}=t;
+    p([[x-8,y],[x-3,y-44],[x-13,y-80],[x-9,y-90],[x+3,y-56],[x+13,y-83],[x+17,y-84],[x+7,y-43],[x+4,y]],'#263e40');
+    for(let i=0;i<23;i++){
+      const a=i*1.68,px=x+Math.cos(a)*(14+(i%3)*9),py=y-95+Math.sin(a)*11;
+      o(Math.round(px),Math.round(py),12+i%8,8+i%5,i%3?'#284a4a':'#355756');
+    }
+    for(let i=0;i<60;i++){
+      const sx=x-42+(i*29)%83,sy=y-103+(i*17)%22,h=14+(i*13)%47,lean=4+(i%5);
+      const c=['#355b55','#395f58','#51736a','#294d4c','#698578'][i%5];
+      l(sx,sy,sx-lean,sy+h*.7,c);l(sx-lean,sy+h*.7,sx-lean+2,sy+h,c);
+      for(let j=3;j<h;j+=6)r(sx-lean*j/h-2,sy+j,3,1,c);
+    }
+  }
+  function chest(t,x,y,wet){
+    const {r}=t;
+    r(x,y,14,8,'#473e34');r(x+1,y,12,5,wet?'#695f50':'#b88758');r(x+1,y-1,13,2,wet?'#84938a':'#dfb77a');
+    r(x+3,y,2,7,'#665c45');r(x+10,y,1,7,'#665c45');r(x+6,y+2,2,2,'#e2bf78');
+  }
+  function person(t,x,y,k,umbrella=false){
+    const {r,p,l}=t,coats=['#ba7857','#6d9992','#b19b68','#9a8090','#718eae'];
+    r(x-3,y-1,2,3,'#253c42');r(x+2,y-1,2,3,'#263c40');r(x-3,y-7,6,6,coats[k%5]);
+    r(x-2,y-11,5,4,'#cbae89');r(x-3,y-12,6,2,'#374644');r(x-4,y-6,2,4,coats[k%5]);
+    if(umbrella){
+      l(x+2,y-14,x+2,y-5,'#a69570');p([[x-10,y-12],[x-7,y-16],[x-1,y-19],[x+4,y-18],[x+11,y-12]],coats[k%5]);
+      r(x-10,y-12,21,1,'#465653');l(x,y-18,x-4,y-13,'#d0c29a');l(x+1,y-18,x+6,y-13,'#d1b894');
+      r(x-2,y-20,3,1,'#d5c39a');
+    }
+  }
+  function house(g,t,w,v){
+    const {r,l,p,text}=t;
+    // The taller booking hall sits behind a low, open-sided riverside wing.
+    r(161,81,118,82,'#81765f');p([[279,81],[299,91],[298,163],[279,170]],'#574f46');
+    r(165,82,110,28,'#a49778');r(168,103,105,4,'#7d745f');
+    windowBay(g,t,179,87,27,19,true);windowBay(g,t,221,87,28,19,true);
+    for(const x of [163,213,273])r(x,79,4,31,'#604f40');
+    roof(t,149,57,151,28);
+    r(70,127,91,41,'#958970');r(70,147,91,20,'#847b65');
+    for(let i=0;i<38;i++){const x=72+(i*37)%86,y=130+(i*17)%31;r(x,y,2+i%5,1,i%3?'#b8a68469':'#645e5157')}
+    windowBay(g,t,79,130,28,23,true);windowBay(g,t,118,131,25,17,false);
+    roof(t,55,101,117,27);
+    r(148,124,145,47,'#7e715e');r(154,130,132,35,'#454a43');
+    windowBay(g,t,164,131,24,22,true);windowBay(g,t,249,129,25,24,true);
+    r(199,126,39,39,'#493e35');r(203,127,30,36,'#9b7552');windowBay(g,t,206,130,22,16,true);
+    for(const x of [150,194,239,284]){r(x,124,4,44,'#5c4639');r(x,125,1,41,'#ae8964')}
+    roof(t,137,99,166,29);
+    r(187,119,61,13,'#504736');r(189,119,57,11,'#294b4e');r(190,120,55,1,'#aa9a70');
+    text('河 畔 客 栈',218,120,8,'#f1ce83');
+    for(const x of [152,194,243,285])lantern(g,t,x,132,.8);
+    for(const [x,y] of [[158,142],[278,142]]){r(x,y,3,11,'#514f40');r(x,y+1,3,2,'#c5a772');r(x,y+5,3,1,'#a58e64')}
+    for(let i=0;i<9;i++){const x=68+i*9;r(x,125+(i%2),2,2,'#afb3a06e');if(i%3===0)r(x,129,1,5,'#a6c0b76e')}
+    r(294,131,2,30,'#455550');r(296,150,6,2,'#9f9678');r(300,151,1,9,'#bfd0bd9c');
+    for(const x of [69,294]){r(x,158,9,5,'#645d47');r(x+1,157,7,1,'#ac936b');p([[x+3,157],[x,150],[x+4,153],[x+6,148],[x+7,156]],'#536d58')}
+    r(68,164,235,6,'#61584d');r(67,163,238,2,'#b39d7b');
+    for(let i=0;i<8;i++)r(71+i*30,170,4,9,'#4f534c');
+    // Visible contents follow dispatches throughout the night.
+    for(let i=0;i<2-v.dry;i++)chest(t,114+i*16,157,i<v.damaged);
+    for(let i=0;i<v.dry;i++)chest(t,258+i*16,99,false);
+    for(let i=0;i<v.beds;i++){const x=161+i*20;r(x,157,15,3,'#9da98f');r(x+1,156,4,2,'#d8c9a4');r(x,160,2,3,'#554b3d');r(x+13,160,2,3,'#554b3d')}
+    for(let i=0;i<v.roof;i++)person(t,177+i*18,163,i);
+    if(w.guest)person(t,v.evacuated?267:100,v.evacuated?101:163,1);
+    if(w.cots&&!v.beds){for(let i=0;i<3;i++)r(255,162-i*2,22,1,'#aeb59c')}
+  }
+  function stairs(t,w){
+    const {r,l,p}=t;
+    p([[0,195],[64,190],[262,177],[351,171],[355,188],[267,199],[0,217]],'#4c6464');
+    for(let i=0;i<63;i++){
+      const x=(i*53)%347,y=201-x*.065+(i%3)*3;
+      r(x,y,6+(i*7)%14,2,i%3?'#7d8780':'#687d78');r(x+1,y,6+i%8,1,'#9ba18a');
+    }
+    p([[0,174],[78,168],[263,168],[301,156],[337,167],[357,181],[322,191],[0,207]],'#68776f');
+    for(let i=0;i<102;i++){
+      const x=(i*89)%330,y=175+(i*17)%18;if(x>270&&y>184)continue;
+      r(x,y,3+(i*7)%14,1,i%3?'#afbaa282':'#455f5f73');
+    }
+    for(let i=0;i<12;i++){const x=75+i*14;l(x,181,x+8,182,'#bec0a15c');r(x+5,184,5,1,'#bec0a14c')}
+    for(let i=0;i<3;i++){
+      const x=252+i*10,y=180+i*10,wid=83-i*7;
+      p([[x,y],[x+wid,y-2],[x+wid+8,y+3],[x+6,y+6]],'#a4a38c');
+      p([[x+6,y+6],[x+wid+8,y+3],[x+wid+8,y+9],[x+6,y+12]],'#637876');
+      l(x+7,y+6,x+wid+7,y+3,'#cfbfa0');r(x+26,y+6,1,4,'#536b6c');
+    }
+    if(w.sill){r(75,164,66,3,'#c5ac83');r(76,167,64,2,'#7f725c')}
+  }
+  function boat(g,t,x,y,party){
+    const {r,l,p}=t;
+    p([[x-37,y-8],[x-23,y-4],[x+24,y-4],[x+42,y-11],[x+35,y-3],[x+22,y+2],[x-22,y+3],[x-32,y]],'#263e43');
+    p([[x-36,y-8],[x-21,y-5],[x+22,y-6],[x+39,y-10],[x+31,y-5],[x+21,y-3],[x-22,y]],'#b08962');
+    p([[x-16,y-7],[x-15,y-18],[x-9,y-23],[x+3,y-24],[x+14,y-19],[x+18,y-7]],'#596d66');
+    p([[x-14,y-8],[x-13,y-17],[x-7,y-21],[x+3,y-22],[x+12,y-17],[x+15,y-8]],'#ab9871');
+    for(const k of [-10,-4,3,9])l(x+k,y-20+Math.abs(k)*.21,x+k+4,y-8,'#736f57');
+    for(let i=0;i<Math.min(2,party);i++)person(t,x-24+i*7,y-5,i);
+    l(x+22,y-23,x+23,y-5,'#796851');lantern(g,t,x+21,y-20,.55);
+    l(x-25,y-15,x-12,y+7,'#bca37c',2);
+  }
+  function base(canvas,w,v,history){
+    const g=canvas.getContext('2d'),t=getTools(g),{r,l,p}=t;
+    const tide=window.RiverInn.flood.tides[w.profile],dawn=v.turn===4;
+    sky(g,t,dawn,v.level);willow(t,29,171);house(g,t,w,v);stairs(t,w);
+    const line=[213,201,191,181][v.level],depth=H-line;
+    ramp(g,line,depth,dawn?['#849b91','#668a86','#466c71']:['#52767c','#355966','#1f414e']);
+    g.save();g.globalAlpha=.30;
+    for(let i=1;i<depth;i+=2){
+      const shift=Math.round(Math.sin(i*.75)*Math.min(5,1+i*.07));
+      g.drawImage(canvas,0,line-i,W,2,shift,line+i,W,2);
+    }
+    g.restore();
+    for(let i=0;i<198;i++){
+      const xx=(i*107+Math.floor(i/7)*9)%W,yy=line+(i*31+i%9)%depth;
+      r(xx,yy,3+(i*11)%21,1,i%4?'#a3c0b341':'#193e4c71');
+    }
+    for(const [x,n] of [[96,23],[151,36],[218,56],[243,39],[284,32]]){
+      for(let j=0;j<n;j+=3)r(x+Math.sin(j*1.7)*j*.17,line+j,2+((j*3+x)%9),1,j%2?'#f5c784ae':'#e0aa7388');
+    }
+    for(let i=0;i<19;i++)r(260+(i*17)%81,line+(i*7)%5,2+i%4,1,'#c1d4c1b0');
+    // The stone treads disappear individually as the river climbs the gauge.
+    const gx=331;r(gx-2,161,5,line-159,'#525249');r(gx-1,161,3,line-160,'#d7c398');
+    for(let i=0;i<3;i++){const y=201-i*10;if(y<=line){r(gx-1,y,4,2,'#9b5745');l(308+i*5,y,327,y,'#d1ceb36e')}}
+    if(history||dawn){r(333,180,8,1,'#d39b60');r(339,178,1,4,'#d39b60')}
+    p([[343,172],[376,167],[401,182],[367,191]],'#4f5149');
+    p([[342,170],[376,165],[401,179],[367,187]],'#a38b6c');
+    for(let i=0;i<7;i++)l(344+i*5,171-i*.7,367+i*5,185-i*.9,i%2?'#cab391':'#7c7362');
+    for(const [x,y] of [[345,169],[373,165],[395,180],[369,185]]){r(x-1,y-4,3,line-y+5,'#585d51');r(x-1,y-5,4,2,'#c1ab85')}
+    r(361,144,2,34,'#615e4c');l(361,144,374,143,'#a08c69',2);lantern(g,t,372,149,.8);
+    const atPier=v.turn>=tide.boat&&!dawn;
+    const boatX=dawn?451:atPier?411:464,boatY=dawn?176:atPier?line+6:155;
+    if(!atPier){g.save();g.translate(boatX,boatY);g.scale(.57,.57);boat(g,t,0,0,dawn?0:2);g.restore()}
+    else boat(g,t,boatX,boatY,0);
+    if(atPier){for(let i=0;i<tide.party-v.roof;i++)person(t,354+i*7,174+(i%2)*5,i,true)}
+    if(atPier){l(386,180,boatX-27,boatY-4,'#b5a383');r(385,178,2,5,'#6d715e')}
+    for(let i=0;i<28;i++){
+      const x=i%2?W-27+(i*9)%39:(i*7)%30-9,y=H-1-(i%5);
+      const h=8+(i*7)%26;l(x,y,x-3,y-h,'#305557',2);l(x-2,y-h*.5,x-9,y-h-4,'#436863');
+    }
+  }
+  let frame=0,repaint=null,previous=null;
+  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;repaint=null}
+  function paint(stage,w,v,chosen,helper,history,motion){
+    stop();
+    const scene=stage?.querySelector('.fl-picture'),layer=stage?.querySelector('.fl-weather');
+    if(!scene||!layer)return;
+    scene.width=layer.width=W;scene.height=layer.height=H;
+    base(scene,w,v,history);
+    const g=layer.getContext('2d'),t=getTools(g),start=performance.now();
+    const moving=motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const line=[213,201,191,181][v.level],dawn=v.turn===4;
+    let former=null,oldLine=line;
+    if(moving&&previous?.night===w.night&&previous.turn+1===v.turn){
+      const old=window.RiverInn.flood.view({...w,moves:w.moves.slice(0,-1)});
+      former=document.createElement('canvas');former.width=W;former.height=H;base(former,w,old,history);
+      oldLine=[213,201,191,181][old.level];
+    }
+    previous={night:w.night,turn:v.turn};
+    function route(job,seconds,other){
+      if(!points[job])return;
+      const startX=215,startY=171,[xx,yy]=points[job],dx=xx-startX,dy=yy-startY;
+      const color=other?'#a3dac3':'#ffda90',steps=Math.ceil(Math.abs(dx)/7)+2;
+      for(let i=0;i<steps;i++){
+        const k=(i+.4)/steps;
+        t.r(startX+dx*k,startY+dy*k-Math.sin(k*Math.PI)*3,2,1,color);
+      }
+      const progress=moving?Math.min(1,seconds*1.65):1;
+      person(t,Math.round(startX+dx*progress),Math.round(startY+dy*progress),other?1:0);
+    }
+    function carryHome(job,seconds,other){
+      if(!moving||!points[job]||seconds>1.4)return;
+      const [fromX,fromY]=points[job],k=Math.min(1,seconds/1.4);
+      const toX=job==='room'?263:job==='hall'?185:222,toY=job==='room'?103:165;
+      const x=Math.round(fromX+(toX-fromX)*k),y=Math.round(fromY+(toY-fromY)*k+Math.sin(k*Math.PI*10)*1.2);
+      person(t,x,y,other?1:0);
+      if(job==='room')chest(t,x+2,y-9,false);
+      if(job==='pier'){person(t,x+8,y+2,2,true);person(t,x+16,y+2,3)}
+    }
+    function castLine(aim){
+      const cast=window.RiverInn.flood.mooring(w,v.turn,aim);
+      const xEye=391,yEye=line-1,xEnd=xEye+(cast.landing-cast.ring)*.78;
+      const tint=cast.hit?'#f8cf81':'#d5bc8b';
+      let x=366,y=168;
+      for(let i=1;i<=15;i++){
+        const k=i/15,xx=366+(xEnd-366)*k,yy=168+(yEye-168)*k-14*Math.sin(Math.PI*k);
+        t.l(x,y,xx,yy,tint);x=xx;y=yy;
+      }
+      t.o(xEye,yEye,5,3,'#f5cf80');t.o(xEye,yEye,3,1,'#516963');
+      if(!cast.hit){t.r(xEnd-1,yEye-1,3,3,'#ffe1a1');t.r(xEnd-4,yEye+2,8,1,'#b2d6ce')}
+    }
+    function draw(now){
+      const s=moving?(now-start)/1000:0;g.clearRect(0,0,W,H);
+      if(former&&s<1.2){
+        const k=s/1.2,edge=Math.round(oldLine+(line-oldLine)*k);
+        if(dawn){g.globalAlpha=(1-k)*.85;g.drawImage(former,0,0);g.globalAlpha=1}
+        else if(edge>line){g.drawImage(former,0,line,W,edge-line,0,line,W,edge-line);t.r(264,edge,57,1,'#c3d8c0a8')}
+      }else former=null;
+      if(!dawn){
+        const density=67+v.level*23;
+        for(let i=0;i<density;i++){
+          const speed=45+(i%3)*23,yy=(i*53+s*speed)%(H+16)-8;
+          const xx=((i*113-s*speed*.32)%(W+15)+W+15)%(W+15);
+          t.l(xx,yy,xx-2-v.level*.4,yy+5+(i%4),'#d0e1d6'+['44','74','52'][i%3]);
+        }
+        for(let i=0;i<11;i++){
+          const x=67+(i*37)%225,roofY=x<140?129:131,drop=(s*(28+i)+i*11)%30;
+          t.r(x,roofY+drop,1,1+i%3,'#d1dfcf83');
+        }
+      }
+      for(let i=0;i<(dawn?8:27);i++){
+        const phase=(s*.84+i*.263)%1,x=8+(i*89)%503,y=line+3+(i*23)%(H-line-5);
+        g.globalAlpha=(1-phase)*.78;t.r(x-phase*5,y,1+phase*8,1,'#a7c7be');g.globalAlpha=1;
+      }
+      route(chosen,s,false);route(helper,s,true);
+      if(chosen==='pier')castLine(Number(stage.dataset.cast||50));
+      if(!chosen&&w.moves.length){const lastMove=w.moves.at(-1);carryHome(lastMove.job,s,false);carryHome(lastMove.help,s,true)}
+    }
+    let last=-110;
+    function loop(now){
+      if(!stage.isConnected||stage.closest('[hidden]')){frame=0;return}
+      if(!document.hidden&&now-last>=95){draw(now);last=now}
+      frame=requestAnimationFrame(loop);
+    }
+    repaint=()=>draw(performance.now());draw(start);if(moving)frame=requestAnimationFrame(loop);
+  }
+  window.FloodArt={paint,stop,updateCast(){if(repaint)repaint()}};
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const I=window.RiverInn,F=I.flood;
+  const jobNames={room:'撤房搬箱',hall:'腾堂铺床',pier:'提灯接船',wait:'守水候潮'};
+  const waterNames=['水在阶下','漫过一阶','漫过二阶','漫过三阶'];
+  let primary=null,support=null,pickingHelp=false,stageKey='',showNight=null,aim=50,box=null;
+  const icon=id=>'<canvas class="fl-icon" data-fl-icon="'+id+'" aria-hidden="true"></canvas>';
+  const watchCard=(a,night)=>a.flood.marks.find(w=>w.night===night);
+  function model(a){
+    const latest=a.flood.marks.at(-1),active=a.flood.active;
+    const mark=watchCard(a,showNight)||(a.night<F.nextNight(a)?latest:null);
+    const w=active||mark||F.forecast(a),mode=active?'live':mark?'report':'forecast',v=F.view(w);
+    const key=mode+'-'+w.night+'-'+v.turn;
+    if(key!==stageKey){primary=null;support=null;pickingHelp=false;aim=50;box=null;stageKey=key}
+    return {w,v,mode,tide:F.tides[w.profile],room:I.rooms[w.room].name,options:F.choices(w,v)};
+  }
+  const btn=(cmd,body,id='',attrs='')=>'<button type="button" data-inn="fl-'+cmd+'" data-id="'+id+'" '+attrs+'>'+body+'</button>';
+  function banner(a){
+    if(!a.flood.active&&a.night<F.nextNight(a))return '';
+    return '<button type="button" data-inn="tab" data-id="flood" class="fl-invitation">'+icon('lamp')+'<span><b>'+
+      (a.flood.active?'汛夜还亮着灯':'渡口大汛')+'</b><small>'+(a.flood.active?'回到河堤继续值更':'桂姨捎来水报，今夜可以接班守渡。')+
+      '</small></span><strong>'+(a.flood.active?'继续值更':'查看水报')+' →</strong></button>';
+  }
+  function workLabels(m){
+    const {w,v,tide,room,options}=m,left=2-v.dry-v.damaged;
+    return {
+      room:{site:room,now:options.room?(w.guest&&!v.evacuated?'接'+I.guests[w.guest].name+'上楼'+(left?'，带走一箱':''):'搬一口木箱上楼'):'木箱已清点',
+        number:left+' 箱待搬'},
+      hall:{site:'大堂',now:options.hall?'铺开 '+Math.min(w.cots?4:2,tide.party-v.beds)+' 张'+(w.cots?'折叠床':'地铺'):'床位已备齐',number:v.beds+' / '+tide.party+' 床'},
+      pier:{site:'石埠',now:v.turn<tide.boat?F.watches[tide.boat]+'靠岸':options.pier?'领 '+Math.min(2,tide.party-v.roof)+' 位旅客进屋':'船客已进屋',
+        number:v.turn<tide.boat?'船在河上':(tide.party-v.roof)+' 人等候'}
+    };
+  }
+  function scene(m){
+    const {w,v,mode,tide}=m,live=mode==='live',done=mode==='report',labels=workLabels(m);
+    const marker=id=>btn('pin','<i></i><span>'+labels[id].site+'</span>',id,'class="fl-pin fl-pin-'+id+'" aria-label="'+
+      jobNames[id]+' · '+labels[id].site+'" aria-pressed="'+(primary===id||support===id)+'" '+(!m.options[id]||pickingHelp&&primary===id?'disabled':''));
+    const steps=F.watches.slice(0,4).map((n,i)=>'<li class="'+(i<v.turn?'passed':i===v.turn?'current':'')+'"'+(i===v.turn?' aria-current="step"':'')+'><i></i>'+n+'</li>').join('');
+    return '<section class="fl-observatory"><div class="fl-stage">'+
+      '<canvas class="fl-picture" role="img" aria-label="'+(done?'雨后的':tide.name+'中的')+'柳汀渡口，'+waterNames[v.level]+'"></canvas>'+
+      '<canvas class="fl-weather" aria-hidden="true"></canvas><header class="fl-scenehead"><div><small>柳汀渡口 · 第 '+w.night+' 夜</small><h2>渡口大汛</h2></div>'+
+      '<span class="fl-weather-tag"><i></i>'+(done?'雨歇':live?F.watches[v.turn]+'值守':'汛夜将至')+'</span></header>'+
+      (live?['room','hall','pier'].map(marker).join(''):'')+btn('motion','Ⅱ','','class="fl-motion" aria-label="暂停雨景动画"')+'</div>'+
+      '<div class="fl-tidebar"><div class="fl-water">'+icon('tide')+'<span>石阶水尺<b>'+waterNames[v.level]+'</b></span></div>'+
+      '<ol class="fl-clock" aria-label="四更进度">'+steps+'</ol></div>'+
+      '<div class="fl-counts">'+stat('pier','进屋船客',v.roof,tide.party,'人')+stat('hall','铺好床位',v.beds,tide.party,'张')+stat('room','搬妥木箱',v.dry,2,'箱')+'</div></section>';
+  }
+  function stat(id,name,n,total,unit){
+    return '<div>'+icon(id)+'<span>'+name+'<strong>'+n+'<small> / '+total+' '+unit+'</small></strong></span></div>';
+  }
+  function fact(name,value){return '<div><dt>'+name+'</dt><dd>'+value+'</dd></div>'}
+  function forecast(m){
+    const {w,tide,room}=m;
+    return '<div class="fl-letterhead">'+icon('lamp')+'<span>桂姨的水报</span><small>今夜待交班</small></div><h3>'+tide.name+'</h3>'+
+      '<p class="fl-story">'+tide.forecast+'</p><dl class="fl-facts">'+
+      fact('石埠来船',F.watches[tide.boat]+' · '+tide.party+' 位渡客')+
+      fact('先浸的房',room+' · '+F.watches[tide.leak+Number(w.sill)-1]+'末进水')+
+      fact('值更人手',w.rider?'掌柜、熟客阿澄':'掌柜一人')+'</dl>'+
+      '<p class="fl-hint">一夜四更，每更亲手做一件事。选好地点再动身，河水才会涨落。</p>'+
+      btn('start',icon('lamp')+'接灯，开始值更 <span>→</span>','','class="fl-primary" data-night="'+w.night+'"');
+  }
+  function selectedBox(v){
+    return v.trunks[box]==='waiting'?box:Object.keys(v.trunks).find(id=>v.trunks[id]==='waiting')||null;
+  }
+  function castText(w,v,hit){
+    const left=F.tides[w.profile].party-v.roof;
+    return (hit?'套中系船环':'缆绳靠岸')+' · 可接 '+Math.min(left,hit?3:2)+' 人';
+  }
+  function handwork(m){
+    const {w,v,tide}=m;
+    if(primary==='room'&&selectedBox(v)){
+      return '<div class="fl-hand"><div class="fl-toolhead"><b>带哪口箱子上楼</b><small>一趟一箱</small></div><div class="fl-boxes">'+
+        ['keepsake','quilt'].filter(id=>v.trunks[id]==='waiting').map(id=>btn('box','<b>'+(id==='quilt'?'铺盖箱':F.trunkName(w))+'</b>'+
+        '<small>'+(id==='quilt'?'拆出一张干铺':'护住托付，另谢 3 枚')+'</small>',id,'aria-pressed="'+(selectedBox(v)===id)+'"')).join('')+'</div></div>';
+    }
+    if(primary==='pier'){
+      const cast=F.mooring(w,v.turn,aim);
+      return '<div class="fl-hand fl-cast"><div class="fl-toolhead"><b>抛一道引船缆</b><small>水流 '+(cast.drift<0?'←':'→')+' '+Math.abs(cast.drift)+' 格</small></div>'+
+        '<div class="fl-casttrack" style="--ring:'+cast.ring+'%;--land:'+cast.landing+'%"><i class="fl-ring"></i><i class="fl-landing"></i>'+
+        '<input type="range" min="0" max="100" step="1" value="'+aim+'" data-fl-aim aria-label="抛缆落点，移动绳结使金点进入绿环"></div>'+
+        '<small>拖绳结，让金点入绿环。<b data-fl-cast-result aria-live="polite">'+castText(w,v,cast.hit)+'</b></small></div>';
+    }
+    if(primary==='hall'){
+      const more=Math.min(w.cots?4:2,tide.party-v.beds);
+      return '<div class="fl-hand"><div class="fl-toolhead"><b>把茶桌靠到墙边</b><small>本更新增 '+more+' 床</small></div><div class="fl-floor" aria-hidden="true">'+
+        Array.from({length:tide.party},(_,i)=>'<i class="'+(i<v.beds?'made':i<v.beds+more?'planned':'')+'"></i>').join('')+'</div></div>';
+    }
+    return '';
+  }
+  function dispatch(m){
+    const {w,v,tide,room,options}=m,items=workLabels(m);
+    const choices=Object.keys(items).map(id=>{
+      const it=items[id],assigned=primary===id?'掌柜':support===id?'阿澄':'';
+      return btn('job',icon(id)+'<span><b>'+jobNames[id]+'</b><small>'+it.now+'</small></span><em>'+(assigned||it.number)+'</em>',id,
+        'class="fl-job" aria-pressed="'+!!assigned+'"'+(support===id?' data-help="true"':'')+(options[id]&&!(pickingHelp&&primary===id)?'':' disabled'));
+    }).join('');
+    const urgent=v.turn===tide.boat?'船铃响了':v.turn===3?'天亮前的最后一更':v.turn===0?'院门外，雨来了':v.level>=2?'河水漫到了门边':'雨声渐密';
+    const nextLeak=tide.leak+Number(w.sill);
+    const hint=v.turn<tide.boat?F.watches[tide.boat]+'见船灯，先在岸上做准备。':
+      v.turn===tide.boat?'船已靠岸，等过这一更的人会淋湿。':v.dry+v.damaged<2&&v.turn+1>=nextLeak&&v.turn<3?
+        room+'还有木箱，下一阵雨会打湿一箱。':v.roof>v.beds?'进屋的人比床位多，有人还得坐着过夜。':'看一眼石阶，安排手边的活。';
+    const any=Object.values(options).some(Boolean),selected=any?primary:'wait';
+    const help=w.rider&&!v.helped?btn('help',(pickingHelp?'请点阿澄要去的地点':support?'阿澄 · '+jobNames[support]+'　×':'请阿澄搭一把手')+
+      '<small>今夜一次</small>','','class="fl-ally" aria-pressed="'+(pickingHelp||!!support)+'"'+(!primary||!Object.keys(options).some(id=>id!==primary&&options[id])?' disabled':'')):'';
+    return '<div class="fl-letterhead">'+icon('lamp')+'<span>'+F.watches[v.turn]+'值更</span><small>'+tide.name+'</small></div>'+
+      '<h3>'+urgent+'</h3><p class="fl-story">'+hint+'</p><div class="fl-jobs">'+choices+'</div>'+handwork(m)+help+
+      btn('go',icon('lamp')+(selected?(selected==='wait'?'守到下一更':jobNames[selected]+'，动身'):'选一个值守地点')+' <span>→</span>','',
+        'class="fl-primary" data-turn="'+v.turn+'" data-night="'+w.night+'"'+(!selected||pickingHelp?' disabled':''))+
+      '<small class="fl-turnhint">'+(w.rider&&v.helped?'阿澄已帮过一更。':'')+(v.turn===3?'这更结束便破晓，房钱与谢礼一起入账。':'点地图或差事可改选，动身后才过一更。')+'</small>';
+  }
+  function report(m,a){
+    const {w,v,tide}=m,full=v.sleep===tide.party;
+    const people=v.roof===tide.party?'最后一位船客也进了屋。':(tide.party-v.roof)+' 位船客在埠头等到了天亮。';
+    const rooms=w.guest?(v.evacuated?I.guests[w.guest].name+'也已转到楼上。':I.guests[w.guest].name+'留在原房等雨停。'):'';
+    return '<div class="fl-letterhead">'+icon('sun')+'<span>退水晨记</span><small>第 '+w.night+' 夜</small></div>'+
+      '<h3>'+(full?'一屋灯火到天明':v.dry===2?'木箱里，纸页仍干':'河退了，门柱留痕')+'</h3>'+
+      '<p class="fl-story">'+people+rooms+'</p><dl class="fl-facts">'+
+      fact('船客',v.roof+' 人进屋，'+v.sleep+' 人睡上床')+fact('雨里等过',v.wet+' 人淋湿')+
+      fact('木箱',v.dry+' 箱搬妥，'+v.damaged+' 箱受潮'+(2-v.dry-v.damaged?'，余下留在原处':''))+
+      '</dl><div class="fl-payment"><span>渡口谢礼 <b>+'+v.aid+' 枚</b></span><small>口碑 +'+v.rep+'</small></div>'+
+      '<details class="fl-breakdown"><summary>谢礼明细</summary><p>接人 '+(v.roof*2)+' 枚 · 入床 '+(v.sleep*3)+' 枚 · 干衣 '+v.dryGuests+' 枚 · 护箱 '+(v.dry*4)+' 枚'+
+      (v.trunks.keepsake==='dry'?' · 托付 3 枚':'')+'</p></details>'+
+      ([...a.past,a.last].some(b=>b?.night===w.night)?btn('bill','翻看这一夜的晨账 <span>→</span>',String(w.night),'class="fl-primary"'):'');
+  }
+  function history(m){
+    if(!m.v.turn)return '';
+    const {w}=m,tide=m.tide;
+    const rows=w.moves.map((move,i)=>{
+      const now=F.view({...w,moves:w.moves.slice(0,i+1)}),before=F.view({...w,moves:w.moves.slice(0,i)});
+      const details=[];
+      if(now.dry>before.dry)details.push('一箱搬上楼');
+      if(move.job==='pier'&&F.mooring(w,i,move.aim).hit)details.push('缆绳套中');
+      if(w.guest&&now.evacuated&&!before.evacuated)details.push(I.guests[w.guest].name+'上楼');
+      if(now.beds>before.beds)details.push('铺床 '+(now.beds-before.beds)+' 张');
+      if(now.roof>before.roof)details.push((now.roof-before.roof)+' 人进屋');
+      if(now.damaged>before.damaged)details.push('一箱受潮');
+      if(now.wet>before.wet)details.push((now.wet-before.wet)+' 人淋湿');
+      if(i+1===tide.boat)details.push('末班船靠岸');
+      if(move.help)details.push('阿澄搭手');
+      return '<li><b>'+F.watches[i]+'</b><span>'+jobNames[move.job]+'</span><small>'+(details.join(' · ')||'在廊下听雨')+'</small></li>';
+    });
+    return '<section class="fl-log"><h4>'+icon('book')+'值更簿</h4><ol>'+rows.reverse().join('')+'</ol></section>';
+  }
+  function aftermath(a,s,m){
+    if(!a.flood.count||m.mode==='live')return '';
+    const buttons=Object.entries(F.works).map(([id,item])=>{
+      const built=a.flood.works.includes(id),short=Math.max(0,item.price-s.coins);
+      return btn('build',icon(id==='sill'?'tide':'hall')+'<span><b>'+item.name+'</b><small>'+item.detail+'</small></span><em>'+
+        (built?'已修好':short?'差 '+short+' 枚':item.price+' 枚')+'</em>',id,'class="fl-work" data-night="'+a.night+'"'+(built||short?' disabled':''));
+    }).join('');
+    const historic=a.flood.marks.slice().reverse().map(mark=>btn('mark','第 '+mark.night+' 夜',String(mark.night),
+      'class="fl-mark" aria-pressed="'+(m.mode==='report'&&m.w.night===mark.night)+'"')).join('');
+    const next=F.nextNight(a),link=a.night>=next?btn('forecast','看今夜水报 →','','class="fl-text"'):
+      '<button type="button" data-inn="tab" data-id="desk" class="fl-text">去前台过夜 →</button>';
+    return '<div class="fl-after"><section><h4>'+icon('tide')+'汛后修缮</h4><div class="fl-worklist">'+buttons+
+      '</div></section><section><h4>'+icon('book')+'门柱水痕</h4><div class="fl-marks">'+historic+'</div><p>下一场汛夜 · 第 '+next+' 夜　'+link+'</p></section></div>';
+  }
+  function panel(s){
+    const a=s.inn,m=model(a);
+    return '<div class="fl-game"><div class="fl-layout">'+scene(m)+'<aside class="fl-paper">'+
+      (m.mode==='forecast'?forecast(m):m.mode==='live'?dispatch(m):report(m,a))+'</aside></div>'+
+      history(m)+aftermath(a,s,m)+'</div>';
+  }
+  const glyphs={
+    pier:['00000100000','00001110000','00011110000','00000100000','01000100010','01111111110','00111111100','00000000000','01100110010'],
+    room:['00011111000','00010001000','01111111110','01010001010','01111111110','01010101010','01010001010','01111111110','00000000000'],
+    hall:['01000000000','01000000000','01011000000','01111011110','01000111110','01111111110','01000000010','01000000010','00000000000'],
+    tide:['00111000000','00011000000','00111000000','00011000000','00111000000','00011000000','01101100110','00000000000','01100110010'],
+    lamp:['00001110000','00011011000','00010001000','00111111100','00010001000','00010101000','00010101000','00111111100','00001110000'],
+    sun:['00000100000','00100000100','00001110000','00011111000','01011111010','00011111000','00001110000','00100000100','00000100000'],
+    book:['01111011110','01001110010','01000100010','01010101010','01000100010','01010101010','01000100010','01111111110','00000100000']
+  };
+  function paintIcons(host){
+    for(const c of host.querySelectorAll('[data-fl-icon]')){
+      const rows=glyphs[c.dataset.flIcon];if(!rows)continue;
+      c.width=11;c.height=9;const g=c.getContext('2d');g.fillStyle=getComputedStyle(c).color;
+      rows.forEach((row,y)=>[...row].forEach((pixel,x)=>{if(pixel==='1')g.fillRect(x,y,1,1)}));
+    }
+  }
+  function paint(host,s,motion){
+    paintIcons(host);const stage=host.querySelector('.fl-stage');
+    if(!stage){window.FloodArt.stop();return}
+    const m=model(s.inn);
+    stage.dataset.cast=String(aim);
+    const control=stage.querySelector('.fl-motion'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    control.hidden=reduced;control.textContent=motion?'Ⅱ':'▶';control.title=control.ariaLabel=motion?'暂停雨景动画':'播放雨景动画';
+    control.setAttribute('aria-pressed',String(motion&&!reduced));
+    window.FloodArt.paint(stage,m.w,m.v,primary,support,s.inn.flood.count,motion);
+  }
+  function click(cmd,b,s,redraw,act,openBill){
+    const id=b.dataset.id,m=model(s.inn),night=Number(b.dataset.night);
+    switch(cmd){
+      case 'fl-start':act('floodStart',{at:night},()=>{showNight=null});break;
+      case 'fl-build':act('floodBuild',{at:night,id});break;
+      case 'fl-mark':showNight=Number(id);redraw();break;
+      case 'fl-forecast':showNight=null;redraw();break;
+      case 'fl-bill':openBill(Number(id));break;
+      case 'fl-pin':case 'fl-job':
+        if(m.mode!=='live'||!m.options[id])return;
+        if(pickingHelp){
+          if(id===primary)return;
+          support=id;pickingHelp=false;
+        }else{
+          primary=id;
+          if(support===id)support=null;
+        }
+        redraw();break;
+      case 'fl-help':
+        if(support){support=null;pickingHelp=false}
+        else pickingHelp=!pickingHelp;
+        redraw();break;
+      case 'fl-box':box=id;redraw();break;
+      case 'fl-go':
+        act('floodMove',{at:night,turn:Number(b.dataset.turn),job:primary||'wait',help:support,
+          aim:primary==='pier'?aim:null,box:primary==='room'?selectedBox(m.v):null},()=>{showNight=null});break;
+    }
+  }
+  function aimRope(input,a){
+    const w=a.flood.active;if(!w||primary!=='pier')return;
+    aim=Number(input.value);
+    const v=F.view(w),cast=F.mooring(w,v.turn,aim),hand=input.closest('.fl-cast');
+    hand.querySelector('.fl-casttrack').style.setProperty('--land',cast.landing+'%');
+    const result=castText(w,v,cast.hit);
+    hand.querySelector('[data-fl-cast-result]').textContent=result;
+    input.setAttribute('aria-valuetext','抛出 '+aim+' 格，'+result);
+    const stage=input.closest('.fl-layout').querySelector('.fl-stage');
+    stage.dataset.cast=String(aim);window.FloodArt.updateCast();
+  }
+  window.FloodUI={banner,panel,paint,click,aimRope};
 })();
 
 </script><script>
@@ -7685,7 +8507,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   const ui={tab:'desk',room:'willow',guest:null,length:1,hand:null,card:null,bill:null,notice:'',reservations:false,nextRate:'regular'};
   let bound,shownNight;
   const amt=n=>n+' 枚';
-  const tabName={desk:'前台接待',bank:'河岸与修缮',book:'旅客留言簿',ledger:'晨间账本'};
+  const tabName={desk:'前台接待',flood:'渡口大汛',bank:'河岸与修缮',book:'旅客留言簿',ledger:'晨间账本'};
   function button(cmd,label,id='',options={}){
     return '<button type="button" data-inn="'+cmd+'" data-id="'+id+'" class="in-btn '+(options.cls||'')+'"'+
       (options.active!==undefined?' aria-pressed="'+options.active+'"':'')+(options.disabled?' disabled':'')+'>'+label+'</button>';
@@ -7696,7 +8518,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   function model(a,r,pottery){
     return {room:r?.id||'willow',rooms:a.rooms.length||1,night:a.night,weather:I.weather(a),
       slots:r?.slots||[],curtain:r?.curtain??50,guest:r?.stay?.guest||null,tray:r?.stay?.tray||null,
-      returning:!!a.visits[r?.stay?.guest],stamps:Object.keys(a.cards).length,
+      returning:!!a.visits[r?.stay?.guest],stamps:Object.keys(a.cards).length,watermark:a.flood.count>0,
       cup:r?.id==='willow'?window.Pottery.mounted(pottery,'cup'):null,vase:r?.id==='willow'?window.Pottery.mounted(pottery,'vase'):null};
   }
   function paint(host,a,r,pottery){
@@ -7713,10 +8535,11 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       '<figcaption><b>柳汀渡口</b><span>沿河往东 · 石桥下船</span></figcaption></figure>'+
       '<section class="in-welcome"><span class="in-postmark" aria-hidden="true">柳 汀<br>渡 口</span><h2>渡口捎来一把钥匙</h2>'+
       '<blockquote>临水那间已替你扫好。船到时，看看谁需要一张床。客人走后，记得翻翻他们留的字。<cite>守渡人　桂姨</cite></blockquote>'+
-      '<p>从一间柳岸间起步。客栈按住宿夜数经营，房钱和面馆共用。</p>'+button('open','接下客栈钥匙','',{cls:'in-primary'})+'</section></div>';
+      '<p>从一间柳岸间起步。客栈按住宿夜数经营，房钱和面馆共用。今夜桂姨还捎来一封汛前水报。</p>'+button('open','接下客栈钥匙','',{cls:'in-primary'})+
+      button('openFlood','接钥匙，去看汛情','',{cls:'fl-welcome-link'})+'</section></div>';
   }
   function toolbar(a){
-    return '<div class="in-toolbar"><div class="in-tabs" aria-label="客栈区域">'+Object.entries(tabName).map(([id,t])=>button('tab',t,id,{active:ui.tab===id})).join('')+
+    return '<div class="in-toolbar"><div class="in-tabs" aria-label="客栈区域">'+Object.entries(tabName).map(([id,t])=>button('tab',t,id,{active:ui.tab===id,disabled:!!a.flood.active&&['desk','bank'].includes(id)})).join('')+
       '</div><span class="in-rep">口碑 <b>'+a.reputation+'</b> <i>·</i> '+a.rooms.length+' 间客房</span></div>';
   }
   const xy=([x,y])=>'style="left:'+(x/4.8)+'%;top:'+(y/2.64)+'%"';
@@ -7799,7 +8622,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   function frontDesk(a,r){
     const occupied=a.rooms.filter(q=>q.stay),pending=occupied.filter(q=>!q.stay.tray);
     const hint=occupied.length?(pending.length?'待送晚安盘 · '+pending.map(q=>I.rooms[q.id].name).join('、'):'已为 '+occupied.length+' 间客房送好晚安盘。'):'先给一位旅客交钥匙，再送晚安盘。';
-    return '<div class="in-grid"><section class="in-roomcard">'+roomScene(a,r)+furnishings(a,r)+'</section>'+
+    return window.FloodUI.banner(a)+'<div class="in-grid"><section class="in-roomcard">'+roomScene(a,r)+furnishings(a,r)+'</section>'+
       (r.stay?servicePanel(a,r):arrivalPanel(a,r))+'</div><div class="in-nightbar"><div><b>第 '+a.night+' 夜交班</b><p>'+hint+'</p></div>'+
       button('settle','熄灯，结算今夜房钱',String(a.night),{cls:'in-primary',disabled:!occupied.length||pending.length>0})+'</div>'+reservations(a,r);
   }
@@ -7837,9 +8660,10 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     return '<div class="in-grid"><section class="in-panel"><div class="in-subhead"><h2>'+(last?'第 '+last.night+' 夜晨账':'第一张晨账')+'</h2>'+
       (last?'<b class="in-total">+'+amt(last.total)+'</b>':'')+'</div>'+
       (bills.length>1?'<div class="in-billpages">'+button('bill','前一夜',bills[at-1]?.night??'',{disabled:at===0})+'<span>近 '+bills.length+' 夜账页</span>'+button('bill','后一夜',bills[at+1]?.night??'',{disabled:at===bills.length-1})+'</div>':'')+
+      (last?.floodAid!==undefined?'<div class="fl-billrow"><span>渡口大汛 · 安置与护箱谢礼</span><b>+'+amt(last.floodAid)+'</b></div>':'')+
       (last?last.rows.map(r=>'<article class="in-ledgerrow">'+art('guest',r.guest)+'<div><b>'+I.rooms[r.room].name+' · '+I.guests[r.guest].name+'</b><p>房钱 '+r.rent+' ＋ 心意 '+r.tip+' 枚'+(r.returning?' · 含再访 3 枚':'')+(r.reserved?' · 含预订 4 枚':'')+'</p><small>合心 '+r.score+' / 5 · 口碑 +'+r.rep+' · '+(r.checkout?'已退房留印':'明晚连住')+'</small></div></article>').join(''):
         '<p>安顿好一位住客、送上晚安盘后，熄灯就能收到第一晚房钱。</p>')+keepsakes+button('tab','去前台接待','desk',{cls:'in-primary'})+'</section>'+
-      '<section class="in-panel"><h2>开业至今</h2><dl class="in-numbers"><div><dt>累计房钱与心意</dt><dd>'+amt(a.income)+'</dd></div><div><dt>累计住宿</dt><dd>'+a.roomNights+' 间夜</dd></div><div><dt>旅客印记</dt><dd>'+Object.keys(a.cards).length+' / 6</dd></div><div><dt>客栈口碑</dt><dd>'+a.reputation+'</dd></div></dl>'+
+      '<section class="in-panel"><h2>开业至今</h2><dl class="in-numbers"><div><dt>累计房钱与谢礼</dt><dd>'+amt(a.income)+'</dd></div><div><dt>累计住宿</dt><dd>'+a.roomNights+' 间夜</dd></div><div><dt>旅客印记</dt><dd>'+Object.keys(a.cards).length+' / 6</dd></div><div><dt>客栈口碑</dt><dd>'+a.reputation+'</dd></div></dl>'+
       button('tab','看河岸与修缮','bank')+' '+button('tab','翻旅客留言簿','book')+'</section></div>';
   }
   function render(options){
@@ -7851,9 +8675,11 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     shownNight=a.night;
     const old=host.contains(document.activeElement)?document.activeElement:null;
     const r=a.rooms.find(q=>q.id===ui.room)||a.rooms[0];if(r)ui.room=r.id;
-    const inner=!a.open?welcome():toolbar(a)+({desk:()=>frontDesk(a,r),bank:()=>bank(s),book:()=>book(a),ledger:()=>ledger(a)})[ui.tab]();
+    if(a.flood.active&&['desk','bank'].includes(ui.tab))ui.tab='flood';
+    const inner=!a.open?welcome():toolbar(a)+({desk:()=>frontDesk(a,r),flood:()=>window.FloodUI.panel(s),bank:()=>bank(s),book:()=>book(a),ledger:()=>ledger(a)})[ui.tab]();
     host.innerHTML=inner+'<p class="in-feedback" role="status">'+ui.notice+'</p>';
     paint(host,a,r,s.pottery);
+    window.FloodUI.paint(host,s,bound.motion);
     if(old?.dataset.inn){
       const next=[...host.querySelectorAll('[data-inn]')].find(b=>b.dataset.inn===old.dataset.inn&&b.dataset.id===old.dataset.id);
       if(next&&!next.disabled)next.focus({preventScroll:true});
@@ -7863,7 +8689,12 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     const result=bound.game.act('inn',{room:ui.room,at:shownNight,cmd,...fields});
     ui.notice=result.message;
     if(result.ok){
-      if(after)after();bound.chime(['settle','expand','open'].includes(cmd)?'day':'tap');
+      if(after)after();
+      const w=result.state.inn.flood.active;
+      if(cmd==='floodMove'||cmd==='floodStart'){
+        const sound=!w?'ebb':w.moves.length===I.flood.tides[w.profile].boat?'ferryBell':'watch';
+        bound.chime(sound);
+      }else bound.chime(['settle','expand','open'].includes(cmd)?'day':'tap');
     }else bound.toast(result.message);
     bound.onChange();draw();return result.ok;
   }
@@ -7887,6 +8718,10 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       const b=e.target.closest('button[data-inn]');if(!b||!host.contains(b)||b.disabled)return;
       if(e.detail&&suppress?.source===b&&performance.now()<suppress.until){e.preventDefault();return}
       const cmd=b.dataset.inn,id=b.dataset.id;
+      if(cmd==='fl-motion'){bound.toggleMotion();return}
+      if(cmd.startsWith('fl-')){
+        window.FloodUI.click(cmd,b,bound.game.get(),()=>{ui.notice='';draw()},act,night=>local(()=>{ui.bill=night;ui.tab='ledger'}));return;
+      }
       switch(cmd){
         case 'tab':local(()=>{ui.tab=id;ui.hand=null});break;
         case 'room':local(()=>{ui.room=id;ui.hand=null;ui.length=1});break;
@@ -7902,6 +8737,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
         case 'unreserve':act(cmd,{night:Number(id)});break;
         case 'spot':case 'bed':applyTo(b,ui.hand);break;
         case 'open':act(cmd,{},()=>{ui.tab='desk';ui.room='willow'});break;
+        case 'openFlood':act('open',{},()=>{ui.tab='flood';ui.room='willow';ui.notice='桂姨把值更灯留在河堤。'});break;
         case 'rate':case 'buy':act(cmd,{id});break;
         case 'expand':act(cmd,{id},()=>{ui.room=id;ui.hand=null});break;
         case 'book':act(cmd,{guest:ui.guest,length:ui.length},()=>{ui.hand=null});break;
@@ -7910,6 +8746,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       }
     });
     host.addEventListener('input',e=>{
+      if(e.target.hasAttribute('data-fl-aim')){window.FloodUI.aimRope(e.target,bound.game.get().inn);return}
       if(!e.target.hasAttribute('data-inn-curtain'))return;
       const result=bound.game.act('inn',{cmd:'curtain',at:shownNight,room:ui.room,value:Number(e.target.value)});
       if(!result.ok){ui.notice=result.message;bound.onChange();draw();return}
@@ -8998,6 +9835,11 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
         if(kind==='scoop')tone(650,.08,.14,'sine',.035);
         return;
       }
+      if(kind==='ferryBell'||kind==='watch'||kind==='ebb'){
+        const notes=kind==='ferryBell'?[349,698]:kind==='ebb'?[293.7,392,493.9]:[196,293.7];
+        notes.forEach((hz,i)=>{tone(hz,i*.15,.83,'sine',.055);tone(hz*2.01,i*.15,.42,'sine',.014)});
+        return;
+      }
       const notes={serve:[523,659,784],buy:[392,494,587,784],light:[659,880],cook:[294,392],start:[392,494],day:[330,392,494,660],tap:[523]};
       (notes[kind]||notes.tap).forEach((n,i)=>tone(n,i*.085,kind==='cook'?.12:.28,kind==='cook'?'triangle':'sine'))
     }catch{}
@@ -9114,7 +9956,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       const update=()=>{const a=game.get().pottery;$('dateStrip').textContent='阿禾的窑院 · 已出窑 '+a.fired+' 件';updateBalances()};
       update();window.PotteryUI.render({host:$('potteryPanel'),game,chime,toast,onChange:update});
     }
-    if(view==='inn')window.InnUI.render({host:$('innPanel'),game,chime,toast,onChange:()=>{const a=game.get().inn;updateBalances();$('dateStrip').innerHTML=`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(a.night)} 夜`;paintAssets($('dateStrip'))}});
+    if(view==='inn')window.InnUI.render({host:$('innPanel'),game,chime,toast,motion,toggleMotion,onChange:()=>{const a=game.get().inn;updateBalances();$('dateStrip').innerHTML=`${icon('leaf')} 柳汀渡口 <span>·</span> 第 ${pad(a.night)} 夜`;paintAssets($('dateStrip'))}});
     if(view==='home'){
       if(camera==='home'&&!s.upgrades.includes('loft'))camera='street';
       const current=s.events?.current,withStory=current&&['offered','active'].includes(current.status);
@@ -9230,7 +10072,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
       <li><b>挂推荐牌。</b>翻开菜单，给一款浇头和一款饮品挂上推荐牌。客人会按喜好点单，已经接下的单子照旧做。</li>
       <li><b>接街坊的委托。</b>营业台和手记都能接单。时限按结账桌数推进，关游戏不会耗时。达成目标时，谢礼直接存进钱包，纪念物收进手记。</li>
       <li><b>走进街坊生活。</b>装好阳台就能播种香料。划出车位后可以约菜农、陶匠或骑行队。第三天起能筹备电影夜市，打烊后开映，亲手送餐、拍合影。</li>
-      <li><b>去河畔开客栈。</b>在「河畔客栈」接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。熄灯才推进客栈一夜，房钱可以在两家店通用。</li>
+      <li><b>去河畔开客栈。</b>接下钥匙，看旅客来信，摆家具、定房价、送晚安盘。平常熄灯结房钱。进「渡口大汛」可亲手搬箱、铺床、抛缆接人，守完四更也会迎来下一夜。</li>
       <li><b>在陶器工坊开窑。</b>按住泥坯边缘塑形，蘸釉在器身画纹，拉风箱烧过三段窑火。出窑后为作品落款，可以交付、陈列或送去店里使用。</li>
       <li><b>把小馆盖起来。</b>每天接三桌，用收入买灯、布置门前、扩建二楼或规划车位。到手记里看改造前后的街景和最近的出餐单。</li></ol>
       <p class="skinny">关上后厨会暂停炉火。进度保存在当前浏览器里。</p><div class="modal-actions">${button('知道了','close','check')}</div>`)
@@ -9283,7 +10125,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
   document.addEventListener('click',e=>{const t=e.target.closest('[data-click],[data-nav],[data-project],[data-camera],[data-neighbors],[data-estate-room],[data-history],[data-world-detail],[data-sign],[data-alley],#sound,#motionButton');if(!t)return;
     if(t.dataset.alley){const type=t.dataset.alley;showDialog('alley',dlgHead(alleyUI.titles[type])+'<div id="alleyDesk"></div>');alleyUI.mount({type,host:$('alleyDesk'),game,onChange:render,day:Number(t.dataset.day),motion,chime});return}
     if(t.dataset.sign){openSignature(t.dataset.sign,Number(t.dataset.id));return}
-    if(t.id==='motionButton'){motion=!motion;try{localStorage.setItem('noodlenook.motion',motion?'on':'off')}catch{}render();return}
+    if(t.id==='motionButton'){toggleMotion();return}
     if(t.dataset.worldDetail){
       const kind=t.dataset.worldDetail;
       if(kind==='post'||kind==='florist'){openStudio({initialTab:'neighbors',initialNeighbor:kind});return}
@@ -9300,6 +10142,7 @@ dialog[data-mode="alley"] {width:min(650px,calc(100% - 22px))}
     if(t.dataset.estateRoom){openStudio({initialTab:'home',initialView:'home'});return}
     if(t.dataset.history!==undefined){const i=Number(t.dataset.history);finishKitchen(game.get().receipts[i],true,i);return}handle(t.dataset.click)
   });
+  function toggleMotion(){motion=!motion;try{localStorage.setItem('noodlenook.motion',motion?'on':'off')}catch{}render()}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)window.StreetLife.stop();else if(view==='home'&&!$('dialog').open)scene($('world'),game.get(),camera)});
   window.addEventListener('pagehide',()=>window.StreetLife.stop());
   paintAssets(document.querySelector('.mast'));soundLabel();render()
